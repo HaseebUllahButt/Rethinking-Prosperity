@@ -1,4 +1,4 @@
-*.xls
+﻿*.xls
 *.xlsx
 *.csv
 *.xls
@@ -6,3 +6,4 @@
 .hello
 *.json
 readme.md
+project-datasets-guide.md
