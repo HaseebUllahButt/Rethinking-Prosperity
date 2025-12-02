@@ -1,0 +1,1 @@
+The maddison dataset had only the GDP per capita without populatin numbers which isn't ideal for an accurate plot as it weighs each country equally without weighting the population so we standardize the country names between the 2 dataets combine them and make a visualzation out of them along with comparisons 

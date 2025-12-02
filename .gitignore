@@ -3,7 +3,7 @@
 *.csv
 *.xls
 *.xlsx
-.hello
+.venv
 *.json
 readme.md
 project-datasets-guide.md
