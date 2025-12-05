@@ -1,6 +1,6 @@
 import pandas as pd
 
-wdi_path = '/home/haseeb/Downloads/WDI_CSV/data/raw/WDI/WDICSV.csv'
+wdi_path = '../data/raw/WDI/WDICSV.csv'
 
 target_countries = [
     'POL', 'ISL', 'DEU', 'SWE', 'USA', 'GBR', 'IND', 'PAK', 'BGD', 'CHN', 'JPN', 'KOR'

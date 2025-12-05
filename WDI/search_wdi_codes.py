@@ -1,6 +1,6 @@
 import csv
 
-wdi_series_path = '/home/haseeb/Downloads/WDI_CSV/data/raw/WDI/WDISeries.csv'
+wdi_series_path = '../data/raw/WDI/WDISeries.csv'
 
 keywords = {
     'Health': ['out-of-pocket', 'health expenditure', 'private health'],

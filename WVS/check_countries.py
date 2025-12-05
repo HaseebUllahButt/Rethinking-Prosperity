@@ -1,7 +1,7 @@
 import pandas as pd
 
-oecd_path = '/home/haseeb/Downloads/WDI_CSV/data/raw/OECD-WellBeing.csv'
-wvs_path = '/home/haseeb/Downloads/WDI_CSV/data/raw/WVS.csv'
+oecd_path = '../data/raw/OECD-WellBeing.csv'
+wvs_path = '../data/raw/WVS.csv'
 
 target_countries = {
     'POL': 'Poland', 'ISL': 'Iceland', # Group 1

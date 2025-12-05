@@ -3,8 +3,8 @@ import numpy as np
 import os
 
 # --- Configuration ---
-WDI_PATH = '/home/haseeb/Downloads/WDI_CSV/data/raw/WDI/WDICSV.csv'
-OUTPUT_PATH = '/home/haseeb/Downloads/WDI_CSV/data/processed/final_dataset_global.csv'
+WDI_PATH = '../data/raw/WDI/WDICSV.csv'
+OUTPUT_PATH = '../data/processed/final_dataset_global.csv'
 
 # WDI Series Codes
 VAR_HEALTH_OOP = 'SH.XPD.OOPC.CH.ZS' # Out-of-pocket exp (% of current health exp) -> ISI (Inverse)

@@ -1,6 +1,6 @@
 import pandas as pd
 
-wvs_path = '/home/haseeb/Downloads/WDI_CSV/data/raw/WVS.csv'
+wvs_path = '../data/raw/WVS.csv'
 
 target_countries = {
     'POL', 'ISL', 'DEU', 'SWE', 'USA', 'GBR', 'IND', 'PAK', 'BGD', 'CHN', 'JPN', 'KOR'
