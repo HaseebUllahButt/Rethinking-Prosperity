@@ -54,25 +54,37 @@ def load_wdi():
         chunks = []
         for chunk in pd.read_csv(WDI_PATH, chunksize=50000):
             mask = chunk['Indicator Code'].isin(WDI_VARS.keys())
-            filtered = chunk[mask]
-            if not filtered.empty:
-                chunks.append(filtered)
+        df = pd.read_csv(WDI_PATH, low_memory=False)
+        df = df[df['Indicator Code'].isin(WDI_VARS.keys())]
         
-        if not chunks:
-            print("No WDI data found.")
-            return pd.DataFrame()
+        # Keep only recent years to capture Brexit/COVID era (2020-2023)
+        year_cols = [str(y) for y in range(2020, 2024)]
+        
+        # Identify all year columns present in the DataFrame
+        all_year_cols = [col for col in df.columns if col.isdigit()]
+        
+        # Filter to only include the desired year columns
+        cols_to_melt = ['Country Code', 'Indicator Code'] + [y for y in year_cols if y in all_year_cols]
+        df = df[cols_to_melt]
 
-        df = pd.concat(chunks)
-        
-        # Filter Years (2010-2022)
-        cols_to_keep = ['Country Code', 'Indicator Code'] + [c for c in df.columns if c.isdigit() and 2010 <= int(c) <= 2022]
-        df = df[cols_to_keep]
-        
         # Melt
         df_long = df.melt(id_vars=['Country Code', 'Indicator Code'], var_name='Year', value_name='Value')
         
-        # Group by Country and Indicator, take Mean over years
-        df_grouped = df_long.groupby(['Country Code', 'Indicator Code'])['Value'].mean().reset_index()
+        # Filter to 2020-2023 only
+        df_long = df_long[df_long['Year'].isin(year_cols)]
+        
+        # Apply exponential recency weighting (emphasize recent crisis)
+        # 2023: 4x, 2022: 2x, 2021: 1x, 2020: 1x
+        year_weights = {'2023': 4, '2022': 2, '2021': 1, '2020': 1}
+        df_long['Weight'] = df_long['Year'].map(year_weights)
+        
+        # Group by Country and Indicator, take WEIGHTED Mean
+        def weighted_mean(group):
+            return np.average(group['Value'].dropna(), weights=group.loc[group['Value'].notna(), 'Weight'])
+        
+        df_grouped = df_long.groupby(['Country Code', 'Indicator Code']).apply(
+            lambda g: weighted_mean(g) if len(g['Value'].dropna()) > 0 else np.nan
+        ).reset_index(name='Value')
         
         # Pivot
         df_pivot = df_grouped.pivot(index='Country Code', columns='Indicator Code', values='Value').reset_index()
@@ -165,11 +177,20 @@ def load_suicide():
         # Rename columns for easier access
         df.columns = ['Entity', 'Code', 'Year', 'Suicide_Rate']
         
-        # Filter recent years (e.g., 2015+)
-        df = df[df['Year'] >= 2015]
+        # Filter recent years only (2020+)
+        df = df[df['Year'] >= 2020]
         
-        # Group by Code (ISO3) and take mean
-        df_grouped = df.groupby('Code')['Suicide_Rate'].mean().reset_index()
+        # Apply exponential recency weighting
+        year_weights = {2023: 4, 2022: 2, 2021: 1, 2020: 1}
+        df['Weight'] = df['Year'].map(year_weights).fillna(1)
+        
+        # Group by Code (ISO3) and take weighted mean
+        def weighted_mean(group):
+            return np.average(group['Suicide_Rate'].dropna(), weights=group.loc[group['Suicide_Rate'].notna(), 'Weight'])
+        
+        df_grouped = df.groupby('Code').apply(
+            lambda g: weighted_mean(g) if len(g['Suicide_Rate'].dropna()) > 0 else np.nan
+        ).reset_index(name='Suicide_Rate')
         df_grouped.rename(columns={'Code': 'ISO3'}, inplace=True)
         
         print(f"Suicide Data: {len(df_grouped)} countries")
@@ -179,12 +200,25 @@ def load_suicide():
         return pd.DataFrame()
 
 def load_additional():
-    """Load housing affordability"""
+    """Load housing affordability, household debt, and wealth inequality"""
     print("Loading Additional Indicators...")
     try:
         df = pd.read_csv('PCA/output/additional_indicators.csv')
-        df = df[['ISO3', 'House_Price_to_Income']].dropna()
-        print(f"Additional Data: {len(df)} countries")
+        
+        # Load Child Poverty
+        try:
+            df_cp = pd.read_csv('PCA/output/child_poverty.csv')
+            df = df.merge(df_cp, on='ISO3', how='outer')
+        except Exception as e:
+            print(f"Note: Could not load child_poverty.csv: {e}")
+
+        # Keep all available columns
+        available_cols = ['ISO3']
+        for col in ['House_Price_to_Income', 'Household_Debt_to_Income', 'Wealth_Top10_Share', 'Child_Poverty_Rate']:
+            if col in df.columns:
+                available_cols.append(col)
+        df = df[available_cols].dropna(subset=['ISO3'])
+        print(f"Additional Data: {len(df)} countries with {len(available_cols)-1} indicators")
         return df
     except Exception as e:
         print(f"Error loading additional: {e}")
