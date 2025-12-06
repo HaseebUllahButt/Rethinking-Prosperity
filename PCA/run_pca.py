@@ -14,7 +14,7 @@ OUTPUT_PLOT = 'PCA/output/country_grouping.png'
 
 # Variables
 # Institutional: Health OOP (Inv), Edu, Unemp (Inv), Gini (Inv), Beds, Suicide (Inv)
-INST_VARS = ['Edu_Pub_Exp_GDP', 'Gini_Index', 'Hospital_Beds_Per_1000', 'Suicide_Rate', 'Homicide_Rate']
+INST_VARS = ['Edu_Pub_Exp_GDP', 'Gini_Index', 'Hospital_Beds_Per_1000', 'Suicide_Rate', 'Homicide_Rate', 'Corruption_Control', 'Poverty_Rate', 'Infant_Mortality_Rate', 'House_Price_to_Income']
 SOC_VARS = ['Family_Importance_Raw', 'Family_Trust_Raw', 'Avg_HH_Size', 'One_Person_HH_Perc']
 
 # Key Countries to Label
@@ -37,6 +37,9 @@ def run_analysis():
     df_proc['Gini_Index'] = -df_proc['Gini_Index']
     df_proc['Suicide_Rate'] = -df_proc['Suicide_Rate']
     df_proc['Homicide_Rate'] = -df_proc['Homicide_Rate']
+    df_proc['Poverty_Rate'] = -df_proc['Poverty_Rate']
+    df_proc['Infant_Mortality_Rate'] = -df_proc['Infant_Mortality_Rate']
+    df_proc['House_Price_to_Income'] = -df_proc['House_Price_to_Income']  # Higher = worse affordability
     # Beds: High = Good. Keep.
     # Edu: High = Good. Keep.
     
@@ -107,17 +110,17 @@ def run_analysis():
 
     
     # --- Classification ---
-    inst_med = df['Institutional_Support_Index'].median()
+    inst_threshold = df['Institutional_Support_Index'].quantile(0.60)  # 60th percentile for selectivity
     soc_med = df['Societal_Buffer_Index'].median()
     
     def classify(row):
         inst = row['Institutional_Support_Index']
         soc = row['Societal_Buffer_Index']
-        if inst >= inst_med and soc >= soc_med:
+        if inst >= inst_threshold and soc >= soc_med:
             return 'Ideal (High Inst, High Soc)'
-        elif inst >= inst_med and soc < soc_med:
+        elif inst >= inst_threshold and soc < soc_med:
             return 'Paradox (High Inst, Low Soc)'
-        elif inst < inst_med and soc < soc_med:
+        elif inst < inst_threshold and soc < soc_med:
             return 'High Cost Cap (Low Inst, Low Soc)'
         else:
             return 'Traditional (Low Inst, High Soc)'
@@ -137,7 +140,7 @@ def run_analysis():
                      iso, fontsize=9, fontweight='bold')
              
     plt.axhline(y=soc_med, color='gray', linestyle='--')
-    plt.axvline(x=inst_med, color='gray', linestyle='--')
+    plt.axvline(x=inst_threshold, color='gray', linestyle='--')
     plt.title('Country Grouping: Institutional Support vs Societal Buffer')
     plt.xlabel('Institutional Support Index (PCA)')
     plt.ylabel('Societal Buffer Index (PCA)')

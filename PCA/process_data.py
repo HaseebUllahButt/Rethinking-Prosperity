@@ -18,6 +18,9 @@ VAR_UNEMP = 'SL.UEM.TOTL.ZS'         # Unemployment (% of labor force) -> High =
 VAR_GINI = 'SI.POV.GINI'             # Gini Index -> High = Low Support
 VAR_BEDS = 'SH.MED.BEDS.ZS'          # Hospital beds (per 1,000) -> High = High Support
 VAR_HOMICIDE = 'VC.IHR.PSRC.P5'      # Intentional Homicides (per 100,000) -> High = Low Support
+VAR_CORRUPTION = 'CC.EST'            # Control of Corruption (-2.5 to 2.5, higher = less corruption = better)
+VAR_POVERTY = 'SI.POV.DDAY'          # Poverty headcount ratio at $2.15 a day -> High = Low Support
+VAR_INFANT_MORT = 'SP.DYN.IMRT.IN'   # Infant mortality rate (per 1,000 live births) -> High = Low Support
 
 # WDI Mapping
 WDI_VARS = {
@@ -26,7 +29,10 @@ WDI_VARS = {
     VAR_UNEMP: 'Unemployment_Rate',
     VAR_GINI: 'Gini_Index',
     VAR_BEDS: 'Hospital_Beds_Per_1000',
-    VAR_HOMICIDE: 'Homicide_Rate'
+    VAR_HOMICIDE: 'Homicide_Rate',
+    VAR_CORRUPTION: 'Corruption_Control',
+    VAR_POVERTY: 'Poverty_Rate',
+    VAR_INFANT_MORT: 'Infant_Mortality_Rate'
 }
 
 # WVS Mapping
@@ -172,16 +178,30 @@ def load_suicide():
         print(f"Error loading Suicide: {e}")
         return pd.DataFrame()
 
+def load_additional():
+    """Load housing affordability"""
+    print("Loading Additional Indicators...")
+    try:
+        df = pd.read_csv('PCA/output/additional_indicators.csv')
+        df = df[['ISO3', 'House_Price_to_Income']].dropna()
+        print(f"Additional Data: {len(df)} countries")
+        return df
+    except Exception as e:
+        print(f"Error loading additional: {e}")
+        return pd.DataFrame()
+
 def process():
     df_wdi = load_wdi()
     df_wvs = load_wvs()
     df_hh = load_hh()
     df_suicide = load_suicide()
+    df_add = load_additional()
     
     print("Merging Data...")
     df_merged = pd.merge(df_wdi, df_wvs, on='ISO3', how='outer')
     df_merged = pd.merge(df_merged, df_hh, on='ISO3', how='outer')
     df_merged = pd.merge(df_merged, df_suicide, on='ISO3', how='outer')
+    df_merged = pd.merge(df_merged, df_add, on='ISO3', how='outer')
     
     print(f"Merged Shape: {df_merged.shape}")
     
