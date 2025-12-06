@@ -1,44 +1,80 @@
-# DV Project 
-## Concepts:
-Side Visualization: A visualization which demonstrates a correlation with our main factors
-E.g: Obesity increasing over time (correlated to and is reasonable to beleive is it caused by detiorating mental health)
+# Country Welfare Classification Analysis
 
-What to demonstrate(High Level): Material Progress vs Happiness 
+## Quick Start
+```bash
+bash RUN.sh
+```
 
-As to compare whether one time period has a "high" in some index we need a comparison point. The high or low in these indexes are relative. In our pursuit, we will compare the present era with the post WW2 era. 
+## Project Structure
+```
+WDI_CSV/
+├── data/
+│   ├── raw/              # Original downloaded data
+│   │   ├── WDI/         # World Bank WDI data
+│   │   ├── OECD/        # OECD datasets
+│   │   ├── WVS/         # World Values Survey
+│   │   └── other/       # Suicide, household data
+│   ├── processed/        # Cleaned & merged datasets
+│   └── manual/          # Manually created data
+├── scripts/
+│   ├── 01_data_processing/  # Data cleaning & merging
+│   ├── 02_analysis/         # PCA classification
+│   ├── 03_visualization/    # Generate plots
+│   └── 04_utilities/        # Helper scripts
+└── outputs/
+    ├── classifications/     # Final country groupings (CSV)
+    ├── visualizations/      # Plots (PNG)
+    └── reports/            # Documentation
 
-Data Range Post WW2 Boom -> Modern Day
-Roughly 1950 - 2022, some metrics will be 1960 onwards as data is limited 
+```
 
-##Reason:
-Data availability
-Decent comparison possibilities 
+## Main Outputs
 
-Post WW2 experience great increase in GDP per capita, Spending per capita, Income
-Side Viz: Car ownership, Non essential expenditure(luxury affordances as caused by higher income or social comparison theory), internet access, clean water, gas etc 
+**4-Category Classification** (Primary):
+1. **High Cost Capitalism** - USA, UK, Canada, Australia, Spain
+2. **Traditional** - India, Pakistan, Bangladesh
+3. **Paradox** - Japan, Korea, Sweden, Germany, Italy
+4. **Ideal** - Turkey (rare)
 
-##Intro:
-GDP per capita – 1950–2023
-Urbanization - 1950 - 2022
+**Files:**
+- `outputs/classifications/global_classification.csv` - Full data with scores
+- `outputs/classifications/country_classification.csv` - Country → Category mapping
+- `outputs/visualizations/country_grouping.png` - Main quadrant plot
 
-## Side Viz Options
+## Supplementary Outputs
 
-## Technical Setup
+**5-Category Analysis** (Optional - splits Paradox):
+- `outputs/classifications/supplementary_5category.csv`
+- `outputs/visualizations/supplementary/` - Additional plots
 
-### Prerequisites
-- Python 3.x
-- VS Code with Jupyter extension
+## Methodology
 
-### Installation
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+**Institutional Support Index** (composite of):
+- Education expenditure, Healthcare beds, Corruption control
+- Poverty rate, Gini index, Infant mortality
+- Housing affordability, Household debt, Child poverty
 
-### Usage
-1. Open `data_exploration_and_merge.ipynb`.
-2. Run all cells to process the raw data in `data/raw/`.
-3. The merged dataset will be saved to `data/processed/merged_pop_gdp.csv`.
+**Societal Buffer Index** (composite of):
+- Family importance, Family trust
+- Average household size, Single-person households
 
+**Classification**: Countries grouped by median/percentile thresholds on both indices
 
+## Data Sources
+- World Bank WDI
+- OECD (housing, debt, work hours)
+- World Values Survey
+- WHO Suicide Database  
+- World Inequality Database
 
+## Requirements
+```bash
+python 3.8+
+pandas, numpy, matplotlib, seaborn, scikit-learn, pycountry
+```
+
+## Manual Overrides
+- **UK**: Manually classified as "High Cost Capitalism" despite borderline score (see methodology documentation)
+
+## Contact
+For questions about methodology or data sources, see `outputs/reports/methodology.md`
