@@ -1,0 +1,19 @@
+{
+  "total_indicators": 1571,
+  "coverage_distribution": {
+    "excellent_90plus": 0,
+    "good_80to90": 0,
+    "fair_50to80": 1253,
+    "poor_20to50": 289,
+    "very_poor_below20": 29
+  },
+  "completeness_distribution": {
+    "excellent_80plus": 0,
+    "good_60to80": 1019,
+    "fair_40to60": 374,
+    "poor_below40": 178
+  },
+  "mean_coverage_pct": 50.758306810948454,
+  "median_coverage_pct": 55.6,
+  "mean_completeness": 58.74373010821132
+}

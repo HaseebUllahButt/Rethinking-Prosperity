@@ -1,0 +1,122 @@
+{
+  "integrity": {
+    "missing_values": 0,
+    "duplicates": 0,
+    "outliers": {
+      "ECONOMIC_GROWTH_PC1": 1,
+      "ECONOMIC_GROWTH_PC2": 2,
+      "ECONOMIC_GROWTH_PC3": 2,
+      "ECONOMIC_GROWTH_PC4": 2,
+      "ECONOMIC_GROWTH_PC5": 1,
+      "ECONOMIC_GROWTH_PC6": 0,
+      "ECONOMIC_GROWTH_PC7": 0,
+      "ECONOMIC_GROWTH_PC8": 1
+    }
+  },
+  "distributions": {
+    "ECONOMIC_GROWTH_PC1": {
+      "mean": -6.272760089132135e-16,
+      "std": 12.025225687873167,
+      "skewness": 3.4476480695178195,
+      "kurtosis": 11.540031038223109
+    },
+    "ECONOMIC_GROWTH_PC2": {
+      "mean": 4.4408920985006264e-17,
+      "std": 7.3778295152081395,
+      "skewness": 1.0171940592946944,
+      "kurtosis": 0.9568118000584769
+    },
+    "ECONOMIC_GROWTH_PC3": {
+      "mean": 7.105427357601002e-16,
+      "std": 7.01721842572951,
+      "skewness": -0.6421385689492263,
+      "kurtosis": -0.12215981208454751
+    },
+    "ECONOMIC_GROWTH_PC4": {
+      "mean": -1.6653345369377347e-17,
+      "std": 6.247878877506516,
+      "skewness": 1.7384827118223234,
+      "kurtosis": 2.4084767921036203
+    },
+    "ECONOMIC_GROWTH_PC5": {
+      "mean": 7.549516567451064e-16,
+      "std": 5.298243031527138,
+      "skewness": -0.7257644528992543,
+      "kurtosis": 0.7831229675526998
+    },
+    "ECONOMIC_GROWTH_PC6": {
+      "mean": -8.881784197001253e-17,
+      "std": 4.960933267213172,
+      "skewness": -0.18689150016585393,
+      "kurtosis": -0.6713789848399312
+    },
+    "ECONOMIC_GROWTH_PC7": {
+      "mean": 3.552713678800501e-16,
+      "std": 4.630035639134955,
+      "skewness": -0.22574648089654603,
+      "kurtosis": -0.8351541147666448
+    },
+    "ECONOMIC_GROWTH_PC8": {
+      "mean": 4.4408920985006264e-17,
+      "std": 4.307221009325919,
+      "skewness": -0.09260726496343606,
+      "kurtosis": 0.491621642981372
+    }
+  },
+  "correlations": {
+    "strong_pairs": [],
+    "max_correlation": 4.4062874683804364e-16
+  },
+  "variance": {
+    "ECONOMIC_GROWTH_PC1": 144.6060528442847,
+    "ECONOMIC_GROWTH_PC2": 54.43236835547637,
+    "ECONOMIC_GROWTH_PC3": 49.24135443439774,
+    "ECONOMIC_GROWTH_PC4": 39.035990467992086,
+    "ECONOMIC_GROWTH_PC5": 28.07137922112587,
+    "ECONOMIC_GROWTH_PC6": 24.61085888174236,
+    "ECONOMIC_GROWTH_PC7": 21.437230019659832,
+    "ECONOMIC_GROWTH_PC8": 18.552152823178588
+  },
+  "normality": {
+    "ECONOMIC_GROWTH_PC1": {
+      "statistic": 0.5383663041239283,
+      "p_value": 7.209127031193383e-07,
+      "normal": false
+    },
+    "ECONOMIC_GROWTH_PC2": {
+      "statistic": 0.8973240102655257,
+      "p_value": 0.03675029934715178,
+      "normal": false
+    },
+    "ECONOMIC_GROWTH_PC3": {
+      "statistic": 0.9431278345380529,
+      "p_value": 0.2745494183522872,
+      "normal": true
+    },
+    "ECONOMIC_GROWTH_PC4": {
+      "statistic": 0.7844969281011908,
+      "p_value": 0.0005119680954380239,
+      "normal": false
+    },
+    "ECONOMIC_GROWTH_PC5": {
+      "statistic": 0.9556755229357967,
+      "p_value": 0.4614613476151428,
+      "normal": true
+    },
+    "ECONOMIC_GROWTH_PC6": {
+      "statistic": 0.967826208022297,
+      "p_value": 0.7084722430760394,
+      "normal": true
+    },
+    "ECONOMIC_GROWTH_PC7": {
+      "statistic": 0.9674091236670999,
+      "p_value": 0.6995021915868557,
+      "normal": true
+    },
+    "ECONOMIC_GROWTH_PC8": {
+      "statistic": 0.9575839214662673,
+      "p_value": 0.4967848688336026,
+      "normal": true
+    }
+  }
+}

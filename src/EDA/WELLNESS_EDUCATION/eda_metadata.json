@@ -1,0 +1,122 @@
+{
+  "integrity": {
+    "missing_values": 0,
+    "duplicates": 0,
+    "outliers": {
+      "WELLNESS_EDUCATION_PC1": 2,
+      "WELLNESS_EDUCATION_PC2": 2,
+      "WELLNESS_EDUCATION_PC3": 2,
+      "WELLNESS_EDUCATION_PC4": 0,
+      "WELLNESS_EDUCATION_PC5": 1,
+      "WELLNESS_EDUCATION_PC6": 2,
+      "WELLNESS_EDUCATION_PC7": 0,
+      "WELLNESS_EDUCATION_PC8": 1
+    }
+  },
+  "distributions": {
+    "WELLNESS_EDUCATION_PC1": {
+      "mean": -1.887379141862766e-16,
+      "std": 6.1492289453285185,
+      "skewness": -0.5812863313801222,
+      "kurtosis": -0.3635062947700374
+    },
+    "WELLNESS_EDUCATION_PC2": {
+      "mean": -9.610368056911511e-17,
+      "std": 4.0737834060847815,
+      "skewness": -0.66305625128095,
+      "kurtosis": 0.5761306739960976
+    },
+    "WELLNESS_EDUCATION_PC3": {
+      "mean": 8.881784197001253e-17,
+      "std": 3.8704790681131382,
+      "skewness": 0.23582358691461994,
+      "kurtosis": 0.49277877937832715
+    },
+    "WELLNESS_EDUCATION_PC4": {
+      "mean": 1.3322676295501878e-16,
+      "std": 3.7004050510604123,
+      "skewness": 0.1156661873075296,
+      "kurtosis": -0.5150812769554212
+    },
+    "WELLNESS_EDUCATION_PC5": {
+      "mean": 4.4408920985006264e-17,
+      "std": 3.2409113167581087,
+      "skewness": 0.8437190057880225,
+      "kurtosis": 0.9891810681318747
+    },
+    "WELLNESS_EDUCATION_PC6": {
+      "mean": 6.328271240363392e-16,
+      "std": 3.021719508107857,
+      "skewness": 0.5831080385136329,
+      "kurtosis": -0.11701501090075217
+    },
+    "WELLNESS_EDUCATION_PC7": {
+      "mean": 1.249000902703301e-16,
+      "std": 2.8061546750671997,
+      "skewness": -0.03214071911384488,
+      "kurtosis": -0.678506801236479
+    },
+    "WELLNESS_EDUCATION_PC8": {
+      "mean": 9.992007221626409e-17,
+      "std": 2.754801159831814,
+      "skewness": -0.4866544670932046,
+      "kurtosis": -0.2447585614379011
+    }
+  },
+  "correlations": {
+    "strong_pairs": [],
+    "max_correlation": 5.884551702346664e-16
+  },
+  "variance": {
+    "WELLNESS_EDUCATION_PC1": 37.81301662206608,
+    "WELLNESS_EDUCATION_PC2": 16.59571123969172,
+    "WELLNESS_EDUCATION_PC3": 14.980608216701945,
+    "WELLNESS_EDUCATION_PC4": 13.692997541913414,
+    "WELLNESS_EDUCATION_PC5": 10.503506163090778,
+    "WELLNESS_EDUCATION_PC6": 9.13078878567959,
+    "WELLNESS_EDUCATION_PC7": 7.8745040604015015,
+    "WELLNESS_EDUCATION_PC8": 7.588929430210708
+  },
+  "normality": {
+    "WELLNESS_EDUCATION_PC1": {
+      "statistic": 0.9347300307929257,
+      "p_value": 0.19033191524471493,
+      "normal": true
+    },
+    "WELLNESS_EDUCATION_PC2": {
+      "statistic": 0.9263643300348815,
+      "p_value": 0.13141716615264626,
+      "normal": true
+    },
+    "WELLNESS_EDUCATION_PC3": {
+      "statistic": 0.9347001740186119,
+      "p_value": 0.19008163880166584,
+      "normal": true
+    },
+    "WELLNESS_EDUCATION_PC4": {
+      "statistic": 0.9801332274145342,
+      "p_value": 0.9358101939036463,
+      "normal": true
+    },
+    "WELLNESS_EDUCATION_PC5": {
+      "statistic": 0.9511546298279296,
+      "p_value": 0.3849573823740673,
+      "normal": true
+    },
+    "WELLNESS_EDUCATION_PC6": {
+      "statistic": 0.941108715987652,
+      "p_value": 0.2516138483207595,
+      "normal": true
+    },
+    "WELLNESS_EDUCATION_PC7": {
+      "statistic": 0.9809377584060062,
+      "p_value": 0.9456247506003872,
+      "normal": true
+    },
+    "WELLNESS_EDUCATION_PC8": {
+      "statistic": 0.9425752345626558,
+      "p_value": 0.2680904476931938,
+      "normal": true
+    }
+  }
+}

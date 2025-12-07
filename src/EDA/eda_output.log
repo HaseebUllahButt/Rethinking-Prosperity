@@ -1,0 +1,72 @@
+======================================================================
+DEEP EXPLORATORY DATA ANALYSIS
+Comprehensive analysis for each indicator category
+======================================================================
+
+======================================================================
+EDA: ECONOMIC_GROWTH
+======================================================================
+Components shape: (20, 8)
+Loadings shape: (459, 8)
+
+1. Data Integrity
+----------------------------------------------------------------------
+  ✓ No missing values
+  ✓ No duplicates
+  Outliers found in 6 components
+
+2. Univariate Distributions
+----------------------------------------------------------------------
+  ✓ Distribution analysis complete
+  ✓ Distribution plots saved
+
+3. Correlations & Relationships
+----------------------------------------------------------------------
+  Strong correlations: 0
+  ✓ Correlation heatmap saved
+
+4. Component Loadings Analysis
+----------------------------------------------------------------------
+  ✓ Loadings analysis complete
+  ✓ Loadings heatmap saved
+
+5. Country Profiles
+----------------------------------------------------------------------
+  ✓ Country profiles analyzed
+  ✓ Country profiles heatmap saved
+
+6. Variance & Stability
+----------------------------------------------------------------------
+  ✓ Variance analysis complete
+
+7. Normality Tests
+----------------------------------------------------------------------
+  Normal distributions: 5/8
+
+Summary
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/salar/DV-Project/src/EDA/perform_deep_eda.py", line 535, in <module>
+    main()
+  File "/home/salar/DV-Project/src/EDA/perform_deep_eda.py", line 526, in main
+    eda.run_full_eda(components_file, loadings_file)
+  File "/home/salar/DV-Project/src/EDA/perform_deep_eda.py", line 488, in run_full_eda
+    self.export_report()
+  File "/home/salar/DV-Project/src/EDA/perform_deep_eda.py", line 471, in export_report
+    json.dump(self.metadata, f, indent=2)
+  File "/usr/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "/usr/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable

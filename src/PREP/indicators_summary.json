@@ -1,0 +1,27 @@
+{
+  "total_indicators": 1678,
+  "datasets_analyzed": 7,
+  "economic_growth_indicators": 591,
+  "human_wellness_indicators": 877,
+  "category_breakdown": {
+    "ECONOMIC_GROWTH": 591,
+    "WELLNESS_DEMOGRAPHICS": 642,
+    "WELLNESS_LIVING_CONDITIONS": 73,
+    "WELLNESS_EDUCATION": 185,
+    "UNCATEGORIZED": 393,
+    "WELLNESS_SAFETY": 26,
+    "WELLNESS_ENVIRONMENT": 89,
+    "WELLNESS_HEALTH": 112,
+    "WELLNESS_SOCIAL": 44,
+    "WELLNESS_SUBJECTIVE_WELLBEING": 12
+  },
+  "datasets": {
+    "Maddison GDP": 1,
+    "Maddison Population": 1,
+    "WDI": 1516,
+    "WHO Suicide": 0,
+    "WPP Demographics": 61,
+    "WUP Urbanization": 28,
+    "OECD Wellbeing": 71
+  }
+}

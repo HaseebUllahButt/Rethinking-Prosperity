@@ -1,0 +1,57 @@
+{
+  "integrity": {
+    "missing_values": 0,
+    "duplicates": 0,
+    "outliers": {
+      "WELLNESS_SOCIAL_PC1": 0,
+      "WELLNESS_SOCIAL_PC2": 1,
+      "WELLNESS_SOCIAL_PC3": 0
+    }
+  },
+  "distributions": {
+    "WELLNESS_SOCIAL_PC1": {
+      "mean": -2.220446049250313e-16,
+      "std": 3.7605226456154868,
+      "skewness": 0.3219141302803539,
+      "kurtosis": -1.2626840008985212
+    },
+    "WELLNESS_SOCIAL_PC2": {
+      "mean": -4.4408920985006264e-17,
+      "std": 1.9542298649184906,
+      "skewness": 0.9061180748635693,
+      "kurtosis": 0.19588101460368268
+    },
+    "WELLNESS_SOCIAL_PC3": {
+      "mean": 4.4408920985006264e-17,
+      "std": 1.8419138732536893,
+      "skewness": -0.17955005410416677,
+      "kurtosis": -1.324794487264796
+    }
+  },
+  "correlations": {
+    "strong_pairs": [],
+    "max_correlation": 5.486916664518667e-16
+  },
+  "variance": {
+    "WELLNESS_SOCIAL_PC1": 14.1415305681869,
+    "WELLNESS_SOCIAL_PC2": 3.8190143649393424,
+    "WELLNESS_SOCIAL_PC3": 3.392646716484408
+  },
+  "normality": {
+    "WELLNESS_SOCIAL_PC1": {
+      "statistic": 0.9196639415492704,
+      "p_value": 0.09762047582613888,
+      "normal": true
+    },
+    "WELLNESS_SOCIAL_PC2": {
+      "statistic": 0.9114670347054046,
+      "p_value": 0.06797659123986903,
+      "normal": true
+    },
+    "WELLNESS_SOCIAL_PC3": {
+      "statistic": 0.9308203879218762,
+      "p_value": 0.16013244214561367,
+      "normal": true
+    }
+  }
+}

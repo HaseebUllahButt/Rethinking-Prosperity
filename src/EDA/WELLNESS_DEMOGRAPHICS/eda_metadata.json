@@ -1,0 +1,122 @@
+{
+  "integrity": {
+    "missing_values": 0,
+    "duplicates": 0,
+    "outliers": {
+      "WELLNESS_DEMOGRAPHICS_PC1": 0,
+      "WELLNESS_DEMOGRAPHICS_PC2": 1,
+      "WELLNESS_DEMOGRAPHICS_PC3": 0,
+      "WELLNESS_DEMOGRAPHICS_PC4": 0,
+      "WELLNESS_DEMOGRAPHICS_PC5": 0,
+      "WELLNESS_DEMOGRAPHICS_PC6": 1,
+      "WELLNESS_DEMOGRAPHICS_PC7": 0,
+      "WELLNESS_DEMOGRAPHICS_PC8": 0
+    }
+  },
+  "distributions": {
+    "WELLNESS_DEMOGRAPHICS_PC1": {
+      "mean": 8.881784197001253e-17,
+      "std": 11.490511329008775,
+      "skewness": 0.39404380857906135,
+      "kurtosis": -0.8616789465902155
+    },
+    "WELLNESS_DEMOGRAPHICS_PC2": {
+      "mean": -2.1649348980190552e-16,
+      "std": 8.78119751130004,
+      "skewness": 2.304173488542897,
+      "kurtosis": 5.84194780882806
+    },
+    "WELLNESS_DEMOGRAPHICS_PC3": {
+      "mean": 0.0,
+      "std": 6.919799571371129,
+      "skewness": -0.3834780355478237,
+      "kurtosis": 0.02468309860658291
+    },
+    "WELLNESS_DEMOGRAPHICS_PC4": {
+      "mean": -1.7763568394002506e-16,
+      "std": 6.382537752969816,
+      "skewness": -0.3567158048019826,
+      "kurtosis": -0.6641906517079588
+    },
+    "WELLNESS_DEMOGRAPHICS_PC5": {
+      "mean": -1.2212453270876723e-16,
+      "std": 5.639337475923042,
+      "skewness": -0.17873639335686828,
+      "kurtosis": -0.12280921988731741
+    },
+    "WELLNESS_DEMOGRAPHICS_PC6": {
+      "mean": -4.662936703425658e-16,
+      "std": 5.096938795052021,
+      "skewness": -0.6553572079114203,
+      "kurtosis": 0.5101698424746508
+    },
+    "WELLNESS_DEMOGRAPHICS_PC7": {
+      "mean": 0.0,
+      "std": 4.897133460772699,
+      "skewness": -0.2446908648646971,
+      "kurtosis": -1.1017690094890418
+    },
+    "WELLNESS_DEMOGRAPHICS_PC8": {
+      "mean": -7.549516567451064e-16,
+      "std": 4.497925786381694,
+      "skewness": -0.29288943945392787,
+      "kurtosis": -0.030667810199319856
+    }
+  },
+  "correlations": {
+    "strong_pairs": [],
+    "max_correlation": 4.2965763356844953e-16
+  },
+  "variance": {
+    "WELLNESS_DEMOGRAPHICS_PC1": 132.03185060207903,
+    "WELLNESS_DEMOGRAPHICS_PC2": 77.109429732462,
+    "WELLNESS_DEMOGRAPHICS_PC3": 47.88362610794806,
+    "WELLNESS_DEMOGRAPHICS_PC4": 40.73678816808499,
+    "WELLNESS_DEMOGRAPHICS_PC5": 31.802127167350058,
+    "WELLNESS_DEMOGRAPHICS_PC6": 25.97878508050635,
+    "WELLNESS_DEMOGRAPHICS_PC7": 23.9819161326196,
+    "WELLNESS_DEMOGRAPHICS_PC8": 20.231336379797384
+  },
+  "normality": {
+    "WELLNESS_DEMOGRAPHICS_PC1": {
+      "statistic": 0.9513771874640379,
+      "p_value": 0.3884800177133254,
+      "normal": true
+    },
+    "WELLNESS_DEMOGRAPHICS_PC2": {
+      "statistic": 0.7485247674964204,
+      "p_value": 0.00016221419410819695,
+      "normal": false
+    },
+    "WELLNESS_DEMOGRAPHICS_PC3": {
+      "statistic": 0.9769313865470995,
+      "p_value": 0.8886507833138086,
+      "normal": true
+    },
+    "WELLNESS_DEMOGRAPHICS_PC4": {
+      "statistic": 0.9585114819137879,
+      "p_value": 0.5145586431531106,
+      "normal": true
+    },
+    "WELLNESS_DEMOGRAPHICS_PC5": {
+      "statistic": 0.9627086105538221,
+      "p_value": 0.59926469058149,
+      "normal": true
+    },
+    "WELLNESS_DEMOGRAPHICS_PC6": {
+      "statistic": 0.9501068376186833,
+      "p_value": 0.36871432778288593,
+      "normal": true
+    },
+    "WELLNESS_DEMOGRAPHICS_PC7": {
+      "statistic": 0.9494997564268471,
+      "p_value": 0.359560371394264,
+      "normal": true
+    },
+    "WELLNESS_DEMOGRAPHICS_PC8": {
+      "statistic": 0.9812948731115475,
+      "p_value": 0.9496996313356098,
+      "normal": true
+    }
+  }
+}

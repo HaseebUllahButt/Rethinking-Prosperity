@@ -1,0 +1,169 @@
+======================================================================
+PRINCIPAL COMPONENT ANALYSIS
+Dimensionality Reduction for Indicator Categories
+======================================================================
+
+Loading indicator coverage data...
+Indicators with ≥50% coverage: 1208
+
+======================================================================
+PROCESSING WDI INDICATORS
+======================================================================
+
+Loading categorized indicators...
+  ECONOMIC_GROWTH: 459 indicators with ≥50% coverage
+  WELLNESS_HEALTH: 93 indicators with ≥50% coverage
+  WELLNESS_EDUCATION: 146 indicators with ≥50% coverage
+  WELLNESS_SOCIAL: 26 indicators with ≥50% coverage
+  WELLNESS_ENVIRONMENT: 74 indicators with ≥50% coverage
+  WELLNESS_LIVING_CONDITIONS: 57 indicators with ≥50% coverage
+  WELLNESS_DEMOGRAPHICS: 498 indicators with ≥50% coverage
+
+Loading WDI dataset...
+
+======================================================================
+PCA: ECONOMIC_GROWTH
+======================================================================
+  Valid indicators after filtering: 459
+  Indicators: 459
+  Components to preserve 75% variance: 8
+
+  Explained Variance by Component:
+    ECONOMIC_GROWTH_PC1: 29.9%
+    ECONOMIC_GROWTH_PC2: 11.3%
+    ECONOMIC_GROWTH_PC3: 10.2%
+    ECONOMIC_GROWTH_PC4: 8.1%
+    ECONOMIC_GROWTH_PC5: 5.8%
+    ECONOMIC_GROWTH_PC6: 5.1%
+    ECONOMIC_GROWTH_PC7: 4.4%
+    ECONOMIC_GROWTH_PC8: 3.8%
+  Total Variance Explained: 78.6%
+
+======================================================================
+PCA: WELLNESS_HEALTH
+======================================================================
+  Valid indicators after filtering: 93
+  Indicators: 93
+  Components to preserve 75% variance: 6
+
+  Explained Variance by Component:
+    WELLNESS_HEALTH_PC1: 35.6%
+    WELLNESS_HEALTH_PC2: 14.1%
+    WELLNESS_HEALTH_PC3: 11.3%
+    WELLNESS_HEALTH_PC4: 6.9%
+    WELLNESS_HEALTH_PC5: 5.4%
+    WELLNESS_HEALTH_PC6: 5.1%
+  Total Variance Explained: 78.5%
+
+======================================================================
+PCA: WELLNESS_EDUCATION
+======================================================================
+  Valid indicators after filtering: 146
+  Indicators: 146
+  Components to preserve 75% variance: 8
+
+  Explained Variance by Component:
+    WELLNESS_EDUCATION_PC1: 24.6%
+    WELLNESS_EDUCATION_PC2: 10.8%
+    WELLNESS_EDUCATION_PC3: 9.7%
+    WELLNESS_EDUCATION_PC4: 8.9%
+    WELLNESS_EDUCATION_PC5: 6.8%
+    WELLNESS_EDUCATION_PC6: 5.9%
+    WELLNESS_EDUCATION_PC7: 5.1%
+    WELLNESS_EDUCATION_PC8: 4.9%
+  Total Variance Explained: 76.9%
+
+======================================================================
+PCA: WELLNESS_SOCIAL
+======================================================================
+  Valid indicators after filtering: 26
+  Indicators: 26
+  Components to preserve 75% variance: 3
+
+  Explained Variance by Component:
+    WELLNESS_SOCIAL_PC1: 51.7%
+    WELLNESS_SOCIAL_PC2: 14.0%
+    WELLNESS_SOCIAL_PC3: 12.4%
+  Total Variance Explained: 78.0%
+
+======================================================================
+PCA: WELLNESS_ENVIRONMENT
+======================================================================
+  Valid indicators after filtering: 73
+  Indicators: 73
+  Components to preserve 75% variance: 4
+
+  Explained Variance by Component:
+    WELLNESS_ENVIRONMENT_PC1: 49.3%
+    WELLNESS_ENVIRONMENT_PC2: 16.5%
+    WELLNESS_ENVIRONMENT_PC3: 5.5%
+    WELLNESS_ENVIRONMENT_PC4: 5.3%
+  Total Variance Explained: 76.7%
+
+======================================================================
+PCA: WELLNESS_LIVING_CONDITIONS
+======================================================================
+  Valid indicators after filtering: 57
+  Indicators: 57
+  Components to preserve 75% variance: 6
+
+  Explained Variance by Component:
+    WELLNESS_LIVING_CONDITIONS_PC1: 29.8%
+    WELLNESS_LIVING_CONDITIONS_PC2: 17.1%
+    WELLNESS_LIVING_CONDITIONS_PC3: 10.3%
+    WELLNESS_LIVING_CONDITIONS_PC4: 8.1%
+    WELLNESS_LIVING_CONDITIONS_PC5: 6.0%
+    WELLNESS_LIVING_CONDITIONS_PC6: 5.2%
+  Total Variance Explained: 76.6%
+
+======================================================================
+PCA: WELLNESS_DEMOGRAPHICS
+======================================================================
+  Valid indicators after filtering: 498
+  Indicators: 498
+  Components to preserve 75% variance: 8
+
+  Explained Variance by Component:
+    WELLNESS_DEMOGRAPHICS_PC1: 25.2%
+    WELLNESS_DEMOGRAPHICS_PC2: 14.7%
+    WELLNESS_DEMOGRAPHICS_PC3: 9.1%
+    WELLNESS_DEMOGRAPHICS_PC4: 7.8%
+    WELLNESS_DEMOGRAPHICS_PC5: 6.1%
+    WELLNESS_DEMOGRAPHICS_PC6: 5.0%
+    WELLNESS_DEMOGRAPHICS_PC7: 4.6%
+    WELLNESS_DEMOGRAPHICS_PC8: 3.9%
+  Total Variance Explained: 76.3%
+
+======================================================================
+EXPORTING RESULTS
+======================================================================
+✓ All components: all_principal_components.csv
+  Shape: (20, 43)
+  Saved: ECONOMIC_GROWTH_scree_plot.png
+  Saved: WELLNESS_HEALTH_scree_plot.png
+  Saved: WELLNESS_EDUCATION_scree_plot.png
+  Saved: WELLNESS_SOCIAL_scree_plot.png
+  Saved: WELLNESS_ENVIRONMENT_scree_plot.png
+  Saved: WELLNESS_LIVING_CONDITIONS_scree_plot.png
+  Saved: WELLNESS_DEMOGRAPHICS_scree_plot.png
+Traceback (most recent call last):
+  File "/home/salar/DV-Project/src/PCA/perform_pca_analysis.py", line 494, in <module>
+    main()
+  File "/home/salar/DV-Project/src/PCA/perform_pca_analysis.py", line 481, in main
+    pca_analyzer.export_results('.')
+  File "/home/salar/DV-Project/src/PCA/perform_pca_analysis.py", line 316, in export_results
+    json.dump(summary, f, indent=2)
+  File "/usr/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "/usr/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable

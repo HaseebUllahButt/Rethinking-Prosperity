@@ -1,0 +1,70 @@
+{
+  "integrity": {
+    "missing_values": 0,
+    "duplicates": 0,
+    "outliers": {
+      "WELLNESS_ENVIRONMENT_PC1": 3,
+      "WELLNESS_ENVIRONMENT_PC2": 0,
+      "WELLNESS_ENVIRONMENT_PC3": 0,
+      "WELLNESS_ENVIRONMENT_PC4": 2
+    }
+  },
+  "distributions": {
+    "WELLNESS_ENVIRONMENT_PC1": {
+      "mean": 9.992007221626409e-17,
+      "std": 6.157891026075956,
+      "skewness": 3.766457160566858,
+      "kurtosis": 13.075028020067354
+    },
+    "WELLNESS_ENVIRONMENT_PC2": {
+      "mean": 6.217248937900876e-16,
+      "std": 3.563589902976349,
+      "skewness": -0.16413023019702708,
+      "kurtosis": -1.1047889365439254
+    },
+    "WELLNESS_ENVIRONMENT_PC3": {
+      "mean": 4.2188474935755947e-16,
+      "std": 2.0598540938602135,
+      "skewness": 0.7281579268444259,
+      "kurtosis": 0.569459377625678
+    },
+    "WELLNESS_ENVIRONMENT_PC4": {
+      "mean": 2.7755575615628915e-18,
+      "std": 2.0244417811479973,
+      "skewness": 1.588048718604608,
+      "kurtosis": 5.085978616156513
+    }
+  },
+  "correlations": {
+    "strong_pairs": [],
+    "max_correlation": 7.92446290718858e-16
+  },
+  "variance": {
+    "WELLNESS_ENVIRONMENT_PC1": 37.919621889026786,
+    "WELLNESS_ENVIRONMENT_PC2": 12.699172996594987,
+    "WELLNESS_ENVIRONMENT_PC3": 4.242998887992681,
+    "WELLNESS_ENVIRONMENT_PC4": 4.098364525257676
+  },
+  "normality": {
+    "WELLNESS_ENVIRONMENT_PC1": {
+      "statistic": 0.4210596589316573,
+      "p_value": 6.621179829522512e-08,
+      "normal": false
+    },
+    "WELLNESS_ENVIRONMENT_PC2": {
+      "statistic": 0.9525155080981561,
+      "p_value": 0.40689463071455806,
+      "normal": true
+    },
+    "WELLNESS_ENVIRONMENT_PC3": {
+      "statistic": 0.9402421160133779,
+      "p_value": 0.24231983017014003,
+      "normal": true
+    },
+    "WELLNESS_ENVIRONMENT_PC4": {
+      "statistic": 0.80868764994504,
+      "p_value": 0.0011676418175804732,
+      "normal": false
+    }
+  }
+}
