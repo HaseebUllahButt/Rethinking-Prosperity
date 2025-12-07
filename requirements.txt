@@ -1,0 +1,6 @@
+ipykernel
+ipython
+matplotlib
+pandas
+seaborn
+numpy
