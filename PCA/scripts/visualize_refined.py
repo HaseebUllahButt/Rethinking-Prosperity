@@ -1,12 +1,37 @@
+from pathlib import Path
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import numpy as np
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+PCA_DIR = SCRIPT_DIR.parent
+DATA_DIR = PCA_DIR / 'data'
+OUTPUT_DIR = PCA_DIR / 'outputs'
+CLASSIFICATIONS_DIR = OUTPUT_DIR / 'classifications'
+SUPPLEMENTARY_DIR = OUTPUT_DIR / 'supplementary'
+
+CLASSIFICATIONS_DIR.mkdir(parents=True, exist_ok=True)
+SUPPLEMENTARY_DIR.mkdir(parents=True, exist_ok=True)
+
+CLASSIFICATION_PATH = CLASSIFICATIONS_DIR / 'global_classification_refined.csv'
+STRAIN_PATH = DATA_DIR / 'developmental_strain.csv'
+REFINED_PLOT_PATH = SUPPLEMENTARY_DIR / 'refined_classification_5cat.png'
+FERTILITY_WORKHOURS_PATH = SUPPLEMENTARY_DIR / 'fertility_vs_workhours.png'
+
+
+def _assert_file(path: Path, label: str) -> None:
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Expected {label} at {path} – confirm upstream PCA scripts completed successfully"
+        )
+
 print("Creating visualizations for refined 5-category classification...")
 
 # Load refined classifications
-df = pd.read_csv('data/global_classification_refined.csv')
+_assert_file(CLASSIFICATION_PATH, 'refined classification table')
+df = pd.read_csv(CLASSIFICATION_PATH)
 
 # Set style
 sns.set_style("whitegrid")
@@ -33,19 +58,21 @@ for group, color in colors.items():
                c=color, label=group, alpha=0.7, s=100, edgecolors='white', linewidth=1.5)
 
 # Label key countries
-key_countries = ['USA', 'GBR', 'CAN', 'AUS', 'JPN', 'KOR', 'SWE', 'DEU', 
+key_countries = ['USA', 'GBR', 'CAN', 'AUS', 'JPN', 'KOR', 'SWE', 'DEU',
                  'IND', 'CHN', 'ITA', 'ESP', 'FRA']
-texts = []
+
 for iso in key_countries:
     row = df[df['ISO3'] == iso]
     if not row.empty:
-        # Use simpler annotation preventing overlap
-        ax1.annotate(iso, 
-                    (row['Institutional_Support_Index'].values[0], 
-                     row['Societal_Buffer_Index'].values[0]),
-                    fontsize=10, fontweight='bold',
-                    xytext=(5, 5), textcoords='offset points',
-                    bbox=dict(boxstyle='round,pad=0.3', facecolor='white', alpha=0.8))
+        ax1.annotate(
+            iso,
+            (row['Institutional_Support_Index'].values[0], row['Societal_Buffer_Index'].values[0]),
+            fontsize=10,
+            fontweight='bold',
+            xytext=(5, 5),
+            textcoords='offset points',
+            bbox=dict(boxstyle='round,pad=0.3', facecolor='white', alpha=0.8),
+        )
 
 # Add quadrant lines
 inst_threshold = df['Institutional_Support_Index'].quantile(0.70)
@@ -55,7 +82,7 @@ ax1.axhline(y=soc_median, color='gray', linestyle='--', alpha=0.5, linewidth=2)
 
 ax1.set_xlabel('Institutional Support Index →', fontsize=14, fontweight='bold')
 ax1.set_ylabel('Societal Buffer Index →', fontsize=14, fontweight='bold')
-ax1.set_title('5-Category Global Welfare Typology\n(Refined with Developmental Strain)', 
+ax1.set_title('5-Category Global Welfare Typology\n(Refined with Developmental Strain)',
              fontsize=16, fontweight='bold', pad=20)
 ax1.legend(loc='best', fontsize=10, framealpha=0.95)
 ax1.grid(True, alpha=0.3)
@@ -63,53 +90,121 @@ ax1.grid(True, alpha=0.3)
 # Plot 2: Strain Index for former Paradox countries
 paradox_countries = df[df['Group'].str.contains('Paradox|Strain')].copy()
 
-# Load strain indicators
 try:
-    strain_data = pd.read_csv('data/developmental_strain.csv')
-    paradox_countries = paradox_countries.merge(strain_data, on='ISO3', how='left')
-    
-    # Recalculate strain index 
+    _assert_file(STRAIN_PATH, 'developmental strain dataset')
+    strain_data = pd.read_csv(STRAIN_PATH)
+    paradox_countries = paradox_countries.merge(strain_data, on='ISO3', how='left', suffixes=('', '_strain'))
+
+    # Prefer the freshly merged strain metrics whenever present
+    for column in ('Fertility_Rate', 'Work_Hours_Annual'):
+        aux_column = f"{column}_strain"
+        if aux_column in paradox_countries.columns:
+            if column in paradox_countries.columns:
+                paradox_countries[column] = paradox_countries[column].fillna(paradox_countries[aux_column])
+            else:
+                paradox_countries[column] = paradox_countries[aux_column]
+            paradox_countries.drop(columns=[aux_column], inplace=True)
+
+    # Recalculate strain index, fall back gracefully if statistics are missing
     has_fert = paradox_countries['Fertility_Rate'].notna()
+    has_hours = paradox_countries['Work_Hours_Annual'].notna()
+    has_suicide = paradox_countries['Suicide_Rate'].notna()
+
     if has_fert.sum() > 1:
         fert_mean = paradox_countries.loc[has_fert, 'Fertility_Rate'].mean()
         fert_std = paradox_countries.loc[has_fert, 'Fertility_Rate'].std()
-        paradox_countries.loc[has_fert, 'Strain_Index'] = -(paradox_countries.loc[has_fert, 'Fertility_Rate'] - fert_mean) / fert_std
-        
-        paradox_countries = paradox_countries[paradox_countries['Strain_Index'].notna()].sort_values('Strain_Index', ascending=True)
-        
-        # Color by new group
-        colors_list = [colors[g] for g in paradox_countries['Group']]
-        
-        y_pos = np.arange(len(paradox_countries))
-        ax2.barh(y_pos, paradox_countries['Strain_Index'], color=colors_list, alpha=0.8, edgecolors='white', linewidth=1.5)
+        paradox_countries.loc[has_fert, 'Fertility_Z'] = -(paradox_countries.loc[has_fert, 'Fertility_Rate'] - fert_mean) / fert_std
+    else:
+        paradox_countries['Fertility_Z'] = 0
+
+    if has_hours.sum() > 1:
+        hours_mean = paradox_countries.loc[has_hours, 'Work_Hours_Annual'].mean()
+        hours_std = paradox_countries.loc[has_hours, 'Work_Hours_Annual'].std()
+        paradox_countries.loc[has_hours, 'Hours_Z'] = (paradox_countries.loc[has_hours, 'Work_Hours_Annual'] - hours_mean) / hours_std
+    else:
+        paradox_countries['Hours_Z'] = 0
+
+    if has_suicide.sum() > 1:
+        suicide_mean = paradox_countries.loc[has_suicide, 'Suicide_Rate'].mean()
+        suicide_std = paradox_countries.loc[has_suicide, 'Suicide_Rate'].std()
+        paradox_countries.loc[has_suicide, 'Suicide_Z'] = (paradox_countries.loc[has_suicide, 'Suicide_Rate'] - suicide_mean) / suicide_std
+    else:
+        paradox_countries['Suicide_Z'] = 0
+
+    paradox_countries['Strain_Index'] = (
+        0.50 * paradox_countries['Fertility_Z'].fillna(0)
+        + 0.30 * paradox_countries['Suicide_Z'].fillna(0)
+        + 0.20 * paradox_countries['Hours_Z'].fillna(0)
+    )
+
+    usable = paradox_countries[paradox_countries['Strain_Index'].notna()].sort_values('Strain_Index', ascending=False)
+
+    if usable.empty:
+        ax2.text(
+            0.5,
+            0.5,
+            'Insufficient data for strain plot',
+            ha='center',
+            va='center',
+            transform=ax2.transAxes,
+            fontsize=14,
+        )
+    else:
+        colors_list = [colors.get(group, '#7f8c8d') for group in usable['Group']]
+
+        y_pos = np.arange(len(usable))
+        ax2.barh(
+            y_pos,
+            usable['Strain_Index'],
+            color=colors_list,
+            alpha=0.8,
+            edgecolor='white',
+            linewidth=1.5,
+        )
         ax2.set_yticks(y_pos)
-        ax2.set_yticklabels(paradox_countries['ISO3'], fontsize=9)
+        ax2.set_yticklabels(usable['ISO3'], fontsize=9)
+        ax2.invert_yaxis()
         ax2.set_xlabel('Developmental Strain Index →', fontsize=12, fontweight='bold')
-        ax2.set_title('Developmental Strain Index\n(splits former "Paradox" category)', 
-                     fontsize=14, fontweight='bold', pad=15)
-        ax2.axvline(x=paradox_countries['Strain_Index'].median(), color='red', 
-                   linestyle='--', linewidth=2, label='Median (split point)')
+        ax2.set_title(
+            'Developmental Strain Index\n(splits former "Paradox" category)',
+            fontsize=14,
+            fontweight='bold',
+            pad=15,
+        )
+        ax2.axvline(
+            x=usable['Strain_Index'].median(),
+            color='red',
+            linestyle='--',
+            linewidth=2,
+            label='Median (split point)',
+        )
         ax2.legend()
         ax2.grid(True, alpha=0.3, axis='x')
-        
-        # Add annotation for highest
-        highest = paradox_countries.iloc[-1]
-        ax2.annotate(f"Highest: {highest['ISO3']}\nTFR={highest['Fertility_Rate']:.2f}", 
-                    xy=(highest['Strain_Index'], len(paradox_countries)-1),
-                    xytext=(highest['Strain_Index']+0.3, len(paradox_countries)-1),
-                    fontsize=8, bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))
-    else:
-        ax2.text(0.5, 0.5, 'Insufficient data for strain plot', 
-                ha='center', va='center', transform=ax2.transAxes, fontsize=14)
+
+        # Annotate the highest-strain country for quick reference
+        highest = usable.iloc[0]
+        highest_y = 0
+        ax2.annotate(
+            f"Highest: {highest['ISO3']}\nTFR={highest['Fertility_Rate']:.2f}",
+            xy=(highest['Strain_Index'], highest_y),
+            xytext=(highest['Strain_Index'] + 0.3, highest_y),
+            fontsize=8,
+            bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7),
+        )
 except Exception as e:
-    ax2.text(0.5, 0.5, f'Could not load strain data:\n{str(e)}', 
-            ha='center', va='center', transform=ax2.transAxes, fontsize=12)
+    ax2.text(
+        0.5,
+        0.5,
+        f'Could not load strain data:\n{str(e)}',
+        ha='center',
+        va='center',
+        transform=ax2.transAxes,
+        fontsize=12,
+    )
 
 plt.tight_layout()
-import os
-os.makedirs('outputs/supplementary', exist_ok=True)
-plt.savefig('outputs/supplementary/refined_classification_5cat.png', dpi=300, bbox_inches='tight')
-print("✅ Saved: outputs/supplementary/refined_classification_5cat.png")
+plt.savefig(REFINED_PLOT_PATH, dpi=300, bbox_inches='tight')
+print(f"✅ Saved: {REFINED_PLOT_PATH.relative_to(PCA_DIR.parent)}")
 
 # --- SUPPLEMENTARY: Fertility vs Work Hours scatter ---
 fig2, ax = plt.subplots(figsize=(12, 8))
@@ -145,8 +240,8 @@ ax.legend(loc='best', fontsize=9, framealpha=0.95)
 ax.grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig('PCA/output/fertility_vs_workhours.png', dpi=300, bbox_inches='tight')
-print("✅ Saved: PCA/output/fertility_vs_workhours.png")
+plt.savefig(FERTILITY_WORKHOURS_PATH, dpi=300, bbox_inches='tight')
+print(f"✅ Saved: {FERTILITY_WORKHOURS_PATH.relative_to(PCA_DIR.parent)}")
 
 # --- SUMMARY TABLE for presentation ---
 print("\n" + "="*80)
@@ -164,4 +259,6 @@ summary = df.groupby('Group').agg({
 summary.columns = ['N Countries', 'Avg Inst Index', 'Avg Soc Index', 'Avg Fertility', 'Avg Suicide']
 print(summary.to_string())
 
-print("\n✅ All visualizations saved to PCA/output/")
+print("\n✅ All visualizations saved to:")
+print(f"- {REFINED_PLOT_PATH.relative_to(PCA_DIR.parent)}")
+print(f"- {FERTILITY_WORKHOURS_PATH.relative_to(PCA_DIR.parent)}")

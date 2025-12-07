@@ -35,14 +35,6 @@ if [ -f "scripts/create_clean_viz.py" ]; then
     python3 scripts/create_clean_viz.py
     echo "   ✅ Visualizations generated"
 fi
-
-# Also run notebook if it exists
-if [ -f "notebooks/PCA_Analysis.ipynb" ]; then
-    echo "📊 Executing Analysis Notebook..."
-    jupyter nbconvert --to notebook --execute notebooks/PCA_Analysis.ipynb \
-        --output ../outputs/PCA_Analysis_executed.ipynb 2>&1
-fi
-
 echo ""
 echo "✅ PCA Classification Pipeline Complete!"
 echo "📁 Outputs in outputs/classifications/ and outputs/supplementary/"

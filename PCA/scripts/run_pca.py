@@ -1,16 +1,34 @@
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 from sklearn.impute import KNNImputer
-import os
 
-# --- Configuration ---
-INPUT_PATH = '../../data/processed/merged_data.csv'
-OUTPUT_PATH = '../../outputs/classifications/global_classification.csv'
-OUTPUT_PLOT = '../../outputs/visualizations/country_grouping.png'
+SCRIPT_DIR = Path(__file__).resolve().parent
+PCA_DIR = SCRIPT_DIR.parent
+DATA_DIR = PCA_DIR / 'data'
+OUTPUT_DIR = PCA_DIR / 'outputs'
+CLASSIFICATIONS_DIR = OUTPUT_DIR / 'classifications'
+VISUALIZATIONS_DIR = OUTPUT_DIR / 'visualizations'
+
+INPUT_PATH = DATA_DIR / 'merged_data.csv'
+OUTPUT_PATH = CLASSIFICATIONS_DIR / 'global_classification.csv'
+OUTPUT_PLOT = VISUALIZATIONS_DIR / 'country_grouping.png'
+
+
+def _assert_file(path: Path, label: str) -> None:
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Expected {label} at {path} – regenerate the PCA inputs or update the configuration"
+        )
+
+
+def _prepare_output_dirs() -> None:
+    CLASSIFICATIONS_DIR.mkdir(parents=True, exist_ok=True)
+    VISUALIZATIONS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Variables
 # Institutional: Health OOP (Inv), Edu, Unemp (Inv), Gini (Inv), Beds, Suicide (Inv)
@@ -22,6 +40,7 @@ KEY_COUNTRIES = ['USA', 'GBR', 'DEU', 'SWE', 'ITA', 'ESP', 'IND', 'PAK', 'CHN', 
 
 def run_analysis():
     print("Loading Data...")
+    _assert_file(INPUT_PATH, 'merged PCA dataset')
     df = pd.read_csv(INPUT_PATH)
     
     df = df.dropna(subset=INST_VARS, how='all')
@@ -146,6 +165,7 @@ def run_analysis():
             return 'Traditional (Low Inst, High Soc)'
             
     df['Group'] = df.apply(classify, axis=1)
+    _prepare_output_dirs()
     df.to_csv(OUTPUT_PATH, index=False)
     
     # --- Plotting ---
@@ -155,9 +175,14 @@ def run_analysis():
     for iso in KEY_COUNTRIES:
         row = df[df['ISO3'] == iso]
         if not row.empty:
-            plt.text(row['Institutional_Support_Index'].values[0], 
-                     row['Societal_Buffer_Index'].values[0], 
-                     iso, fontsize=9, fontweight='bold')
+            plt.text(
+                row['Institutional_Support_Index'].values[0],
+                row['Societal_Buffer_Index'].values[0],
+                iso,
+                fontsize=9,
+                fontweight='bold',
+                color='black',
+            )
              
     plt.axhline(y=soc_med, color='gray', linestyle='--')
     plt.axvline(x=inst_threshold, color='gray', linestyle='--')
@@ -166,7 +191,8 @@ def run_analysis():
     plt.ylabel('Societal Buffer Index (PCA)')
     plt.grid(True, alpha=0.3)
     plt.savefig(OUTPUT_PLOT)
-    print(f"Saved plot to {OUTPUT_PLOT}")
+    print(f"Classification table saved to {OUTPUT_PATH.relative_to(PCA_DIR.parent)}")
+    print(f"Saved plot to {OUTPUT_PLOT.relative_to(PCA_DIR.parent)}")
 
 if __name__ == "__main__":
     run_analysis()

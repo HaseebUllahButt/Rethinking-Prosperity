@@ -1,11 +1,33 @@
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+PCA_DIR = SCRIPT_DIR.parent
+REPO_DIR = PCA_DIR.parent
+
+OECD_DIR = REPO_DIR / 'data' / 'raw' / 'OECD'
+FERTILITY_PATH = OECD_DIR / 'FertilityOECD.csv'
+HOURS_PATH = OECD_DIR / 'AvgHoursWorkedOECD.csv'
+OUTPUT_PATH = PCA_DIR / 'data' / 'developmental_strain.csv'
+
+
+def _assert_file(path: Path, label: str) -> None:
+    if not path.exists():
+        raise FileNotFoundError(f"Expected {label} at {path} – confirm the PCA pipeline prerequisites")
+
+
+def _ensure_parent(path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
 
 print("Processing Developmental Strain Indicators...")
 
 # 1. Process Fertility Rate
 print("\n1. Processing Fertility Rate...")
-df_fert = pd.read_csv('PCA/no/FertilityOECD.csv', skiprows=4)  # Skip WDI metadata
+
+_assert_file(FERTILITY_PATH, 'OECD fertility extract')
+df_fert = pd.read_csv(FERTILITY_PATH, skiprows=4)  # Skip WDI metadata where present
 
 # Check if it's WDI format (Country Name, Country Code, Indicator Name, etc)
 if 'Country Code' in df_fert.columns:
@@ -38,7 +60,7 @@ def weighted_mean(group):
     return np.average(vals, weights=weights)
 
 fert_agg = df_fert_long.groupby('Country Code').apply(
-    lambda g: weighted_mean(g)
+    lambda g: weighted_mean(g), include_groups=False
 ).reset_index(name='Fertility_Rate')
 fert_agg.columns = ['ISO3', 'Fertility_Rate']
 
@@ -46,7 +68,9 @@ print(f"Fertility data: {len(fert_agg)} countries")
 
 # 2. Process Work Hours
 print("\n2. Processing Average Work Hours...")
-df_hours = pd.read_csv('PCA/no/AvgHoursWorkedOECD.csv')
+
+_assert_file(HOURS_PATH, 'OECD annual-hours extract')
+df_hours = pd.read_csv(HOURS_PATH)
 
 # Filter for annual hours worked
 hours_filtered = df_hours[df_hours['UNIT_MEASURE'] == 'H_Y_PS'].copy()
@@ -61,7 +85,7 @@ hours_filtered['Value'] = hours_filtered['OBS_VALUE']  # Rename for consistency
 
 # Weighted mean by country (reuse same function)
 hours_agg = hours_filtered.groupby('REF_AREA').apply(
-    lambda g: weighted_mean(g)
+    lambda g: weighted_mean(g), include_groups=False
 ).reset_index(name='Work_Hours_Annual')
 hours_agg.columns = ['ISO3', 'Work_Hours_Annual']
 
@@ -86,8 +110,9 @@ for iso in key:
         print(f"{iso:<10} {fert:>15.2f} {hours:>18.1f}")
 
 # Save
-merged.to_csv('PCA/output/developmental_strain.csv', index=False)
-print(f"\nSaved to PCA/output/developmental_strain.csv")
+_ensure_parent(OUTPUT_PATH)
+merged.to_csv(OUTPUT_PATH, index=False)
+print(f"\nSaved to {OUTPUT_PATH.relative_to(PCA_DIR.parent)}")
 
 print("\n" + "=" * 70)
 print("INTERPRETATION:")

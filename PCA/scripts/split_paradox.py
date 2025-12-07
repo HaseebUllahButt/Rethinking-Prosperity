@@ -1,13 +1,40 @@
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+PCA_DIR = SCRIPT_DIR.parent
+DATA_DIR = PCA_DIR / 'data'
+OUTPUT_DIR = PCA_DIR / 'outputs'
+CLASSIFICATIONS_DIR = OUTPUT_DIR / 'classifications'
+
+CLASSIFICATIONS_DIR.mkdir(parents=True, exist_ok=True)
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+CLASSIFICATION_INPUT = CLASSIFICATIONS_DIR / 'global_classification.csv'
+STRAIN_PATH = DATA_DIR / 'developmental_strain.csv'
+REFINED_PATH = CLASSIFICATIONS_DIR / 'global_classification_refined.csv'
+REFINED_COUNTRY_PATH = CLASSIFICATIONS_DIR / 'country_classification_refined.csv'
+DATA_REFINED_PATH = DATA_DIR / 'global_classification_refined.csv'
+DATA_COUNTRY_PATH = DATA_DIR / 'country_classification_refined.csv'
+
+
+def _assert_file(path: Path, label: str) -> None:
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Expected {label} at {path} – run the upstream PCA steps first"
+        )
 
 print("Splitting Paradox category using Developmental Strain Index...")
 
 # Load current classifications
-df = pd.read_csv('PCA/output/global_classification.csv')
+_assert_file(CLASSIFICATION_INPUT, 'PCA classification output')
+df = pd.read_csv(CLASSIFICATION_INPUT)
 
 # Load strain indicators
-strain = pd.read_csv('PCA/output/developmental_strain.csv')
+_assert_file(STRAIN_PATH, 'developmental strain dataset')
+strain = pd.read_csv(STRAIN_PATH)
 
 # Merge
 df = df.merge(strain, on='ISO3', how='left')
@@ -73,8 +100,12 @@ print(result.to_string(index=False))
 df.loc[paradox_mask, 'Group'] = paradox_df['New_Group'].values
 
 # Save updated classifications
-df.to_csv('PCA/output/global_classification_refined.csv', index=False)
-df[['ISO3', 'Group']].to_csv('PCA/output/country_classification_refined.csv', index=False)
+df.to_csv(REFINED_PATH, index=False)
+df[['ISO3', 'Group']].to_csv(REFINED_COUNTRY_PATH, index=False)
+
+# Maintain copies inside the PCA data directory for downstream notebooks
+df.to_csv(DATA_REFINED_PATH, index=False)
+df[['ISO3', 'Group']].to_csv(DATA_COUNTRY_PATH, index=False)
 
 print("\n" + "=" * 90)
 print("FINAL CLASSIFICATION SUMMARY:")
@@ -82,5 +113,5 @@ print("=" * 90)
 print(df['Group'].value_counts())
 
 print("\n✅ Saved to:")
-print("- PCA/output/global_classification_refined.csv")
-print("- PCA/output/country_classification_refined.csv")
+print(f"- {REFINED_PATH.relative_to(PCA_DIR.parent)}")
+print(f"- {REFINED_COUNTRY_PATH.relative_to(PCA_DIR.parent)}")

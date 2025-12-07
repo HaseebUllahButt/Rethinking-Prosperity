@@ -1,12 +1,39 @@
+from pathlib import Path
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import numpy as np
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+PCA_DIR = SCRIPT_DIR.parent
+DATA_DIR = PCA_DIR / 'data'
+OUTPUT_DIR = PCA_DIR / 'outputs'
+CLASSIFICATIONS_DIR = OUTPUT_DIR / 'classifications'
+VISUALIZATIONS_DIR = OUTPUT_DIR / 'visualizations'
+SUPPLEMENTARY_DIR = OUTPUT_DIR / 'supplementary'
+
+for directory in (OUTPUT_DIR, CLASSIFICATIONS_DIR, VISUALIZATIONS_DIR, SUPPLEMENTARY_DIR):
+    directory.mkdir(parents=True, exist_ok=True)
+
+CLASSIFICATION_PATH = CLASSIFICATIONS_DIR / 'global_classification_refined.csv'
+STRAIN_PATH = DATA_DIR / 'developmental_strain.csv'
+CLEAN_MAP_PATH = VISUALIZATIONS_DIR / 'clean_classification_map.png'
+FERTILITY_COMPARISON_PATH = SUPPLEMENTARY_DIR / 'fertility_comparison.png'
+CATEGORY_DISTRIBUTION_PATH = VISUALIZATIONS_DIR / 'category_distribution.png'
+
+
+def _assert_file(path: Path, label: str) -> None:
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Expected {label} at {path} – run the prior PCA steps first"
+        )
+
 print("Creating clearer visualizations...")
 
 # Load data
-df = pd.read_csv('PCA/output/global_classification_refined.csv')
+_assert_file(CLASSIFICATION_PATH, 'refined classification table')
+df = pd.read_csv(CLASSIFICATION_PATH)
 
 # Simplify category names
 df['Group_Short'] = df['Group'].replace({
@@ -62,8 +89,8 @@ for iso, category_label in key_countries.items():
                   edgecolors='white', linewidth=3, zorder=100)
         
         # Clean label
-        ax.annotate(iso, (x, y), fontsize=14, fontweight='bold',
-                   ha='center', va='center', color='white', zorder=101)
+    ax.annotate(iso, (x, y), fontsize=14, fontweight='bold',
+           ha='center', va='center', color='black', zorder=101)
 
 # Quadrant lines
 inst_threshold = df['Institutional_Support_Index'].quantile(0.70)
@@ -95,16 +122,26 @@ ax.set_xlim(-11, 11)
 ax.set_ylim(-10, 5)
 
 plt.tight_layout()
-plt.savefig('PCA/output/clean_classification_map.png', dpi=300, bbox_inches='tight')
-print("✅ Saved: clean_classification_map.png")
+plt.savefig(CLEAN_MAP_PATH, dpi=300, bbox_inches='tight')
+print(f"✅ Saved: {CLEAN_MAP_PATH.relative_to(PCA_DIR.parent)}")
 
 # === PLOT 2: Developmental Strain vs Nordic - Simple Comparison ===
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6))
 
 # Get paradox countries with fertility data
 paradox = df[df['Group_Short'].isin(['Developmental Strain', 'Nordic Paradox'])].copy()
-strain_data = pd.read_csv('PCA/output/developmental_strain.csv')
-paradox = paradox.merge(strain_data, on='ISO3', how='left')
+_assert_file(STRAIN_PATH, 'developmental strain dataset')
+strain_data = pd.read_csv(STRAIN_PATH)
+paradox = paradox.merge(strain_data, on='ISO3', how='left', suffixes=('', '_strain'))
+
+for column in ('Fertility_Rate', 'Work_Hours_Annual'):
+    aux_column = f"{column}_strain"
+    if aux_column in paradox.columns:
+        if column in paradox.columns:
+            paradox[column] = paradox[column].fillna(paradox[aux_column])
+        else:
+            paradox[column] = paradox[aux_column]
+        paradox.drop(columns=[aux_column], inplace=True)
 paradox = paradox[paradox['Fertility_Rate'].notna()].sort_values('Fertility_Rate')
 
 # Split by category
@@ -137,8 +174,8 @@ ax2.grid(True, alpha=0.3, axis='x')
 ax2.set_xlim(ax1.get_xlim())
 
 plt.tight_layout()
-plt.savefig('PCA/output/fertility_comparison.png', dpi=300, bbox_inches='tight')
-print("✅ Saved: fertility_comparison.png")
+plt.savefig(FERTILITY_COMPARISON_PATH, dpi=300, bbox_inches='tight')
+print(f"✅ Saved: {FERTILITY_COMPARISON_PATH.relative_to(PCA_DIR.parent)}")
 
 # === PLOT 3: Simple Category Breakdown ===
 fig, ax = plt.subplots(figsize=(12, 8))
@@ -157,11 +194,10 @@ ax.set_title('Distribution of Countries Across 5 Welfare Categories', fontsize=1
 ax.grid(True, alpha=0.3, axis='x')
 
 plt.tight_layout()
-plt.savefig('PCA/output/category_distribution.png', dpi=300, bbox_inches='tight')
-print("✅ Saved: category_distribution.png")
+plt.savefig(CATEGORY_DISTRIBUTION_PATH, dpi=300, bbox_inches='tight')
+print(f"✅ Saved: {CATEGORY_DISTRIBUTION_PATH.relative_to(PCA_DIR.parent)}")
 
-print("\n✅ All clean visualizations saved to PCA/output/")
-print("\nFiles created:")
-print("1. clean_classification_map.png - Main quadrant plot (only key countries labeled)")
-print("2. fertility_comparison.png - Developmental Strain vs Nordic fertility rates")
-print("3. category_distribution.png - Simple bar chart of category sizes")
+print("\n✅ All clean visualizations saved to:")
+print(f"1. {CLEAN_MAP_PATH.relative_to(PCA_DIR.parent)} - Main quadrant plot (only key countries labeled)")
+print(f"2. {FERTILITY_COMPARISON_PATH.relative_to(PCA_DIR.parent)} - Developmental Strain vs Nordic fertility rates")
+print(f"3. {CATEGORY_DISTRIBUTION_PATH.relative_to(PCA_DIR.parent)} - Simple bar chart of category sizes")
