@@ -1,80 +1,102 @@
-# Country Welfare Classification Analysis
+# WDI_CSV - Global Development Data Analysis
 
-## Quick Start
+**Comprehensive socioeconomic data analysis across 9 self-contained topic modules**
+
+---
+
+## 🚀 Quick Start
+
+### Option 1: Explore by Topic
 ```bash
-bash RUN.sh
+# Navigate to any topic folder
+cd GDP
+cat README.md
+bash run.sh
 ```
 
-## Project Structure
-```
-WDI_CSV/
-├── data/
-│   ├── raw/              # Original downloaded data
-│   │   ├── WDI/         # World Bank WDI data
-│   │   ├── OECD/        # OECD datasets
-│   │   ├── WVS/         # World Values Survey
-│   │   └── other/       # Suicide, household data
-│   ├── processed/        # Cleaned & merged datasets
-│   └── manual/          # Manually created data
-├── scripts/
-│   ├── 01_data_processing/  # Data cleaning & merging
-│   ├── 02_analysis/         # PCA classification
-│   ├── 03_visualization/    # Generate plots
-│   └── 04_utilities/        # Helper scripts
-└── outputs/
-    ├── classifications/     # Final country groupings (CSV)
-    ├── visualizations/      # Plots (PNG)
-    └── reports/            # Documentation
-
-```
-
-## Main Outputs
-
-**4-Category Classification** (Primary):
-1. **High Cost Capitalism** - USA, UK, Canada, Australia, Spain
-2. **Traditional** - India, Pakistan, Bangladesh
-3. **Paradox** - Japan, Korea, Sweden, Germany, Italy
-4. **Ideal** - Turkey (rare)
-
-**Files:**
-- `outputs/classifications/global_classification.csv` - Full data with scores
-- `outputs/classifications/country_classification.csv` - Country → Category mapping
-- `outputs/visualizations/country_grouping.png` - Main quadrant plot
-
-## Supplementary Outputs
-
-**5-Category Analysis** (Optional - splits Paradox):
-- `outputs/classifications/supplementary_5category.csv`
-- `outputs/visualizations/supplementary/` - Additional plots
-
-## Methodology
-
-**Institutional Support Index** (composite of):
-- Education expenditure, Healthcare beds, Corruption control
-- Poverty rate, Gini index, Infant mortality
-- Housing affordability, Household debt, Child poverty
-
-**Societal Buffer Index** (composite of):
-- Family importance, Family trust
-- Average household size, Single-person households
-
-**Classification**: Countries grouped by median/percentile thresholds on both indices
-
-## Data Sources
-- World Bank WDI
-- OECD (housing, debt, work hours)
-- World Values Survey
-- WHO Suicide Database  
-- World Inequality Database
-
-## Requirements
+### Option 2: Read the Guide
 ```bash
-python 3.8+
-pandas, numpy, matplotlib, seaborn, scikit-learn, pycountry
+# View comprehensive project guide
+cat PROJECT_GUIDE.md
 ```
 
-## Manual Overrides
-- **UK**: Manually classified as "High Cost Capitalism" despite borderline score (see methodology documentation)
+---
 
-## Contact
-For questions about methodology or data sources, see `outputs/reports/methodology.md`
+## 📁 Project Structure
+
+**9 Self-Contained Topic Folders**:
+- **GDP** - Global economic trends & growth analysis
+- **Urban** - Urbanization patterns & projections
+- **WDI** - World Development Indicators (1,440+ metrics)
+- **WVS** - Social values & cultural trends
+- **OECD** - Wellbeing & development indicators
+- **Suicide** - Global mental health trends
+- **GNI** - Income comparisons (Atlas vs PPP)
+- **WealthInequality** - Inequality & wealth concentration
+- **PCA** - Country grouping by support systems
+
+Each folder contains:
+- `data/` - Processed datasets
+- `notebooks/` - Jupyter notebooks
+- `scripts/` - Helper scripts
+- `outputs/` - Visualizations
+- `README.md` - Complete documentation
+- `run.sh` - Execute analysis
+
+---
+
+## 📊 Data Overview
+
+- **Total Data**: 904 CSV files (~6 GB)
+- **Processed Data**: 30 key datasets distributed across topics
+- **Visualizations**: 16+ PNG charts
+- **Coverage**: Global, 1800s-2050
+- **Countries**: 38-266 depending on dataset
+
+---
+
+## 📖 Documentation
+
+- **PROJECT_GUIDE.md** - Master guide to entire project
+- **Each folder's README.md** - Topic-specific documentation
+- See `_archive/` for historical documentation
+
+---
+
+## 🎓 Standard Analysis Approach
+
+All notebooks follow:
+1. **Quantitative Assessment** (info, shape, dtypes, describe)
+2. **Trends Analysis** (visualizations, correlations, patterns)
+
+---
+
+## 💻 Requirements
+
+```bash
+pip install -r requirements.txt
+```
+
+Core libraries: pandas, numpy, matplotlib, seaborn, scikit-learn
+
+---
+
+## 🔍 Find What You Need
+
+| Interest | Folder |
+|----------|--------|
+| Economic growth | GDP |
+| City development | Urban |
+| Social indicators | WDI, WVS |
+| Wellbeing metrics | OECD |
+| Mental health | Suicide |
+| Income levels | GNI |
+| Inequality | WealthInequality |
+| Country types | PCA |
+
+---
+
+**Status**: Fully restructured and operational ✅  
+**Last Updated**: December 7, 2025
+
+For detailed information, see **PROJECT_GUIDE.md**
