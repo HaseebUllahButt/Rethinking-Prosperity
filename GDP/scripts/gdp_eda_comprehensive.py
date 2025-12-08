@@ -14,8 +14,14 @@ sns.set_style("whitegrid")
 plt.rcParams['figure.figsize'] = (16, 10)
 plt.rcParams['font.size'] = 11
 
-# Create output directory
-OUTPUT_DIR = Path('eda_outputs')
+# Resolve key directories relative to this script so it works no matter where it is launched
+SCRIPT_DIR = Path(__file__).resolve().parent
+GDP_DIR = SCRIPT_DIR.parent
+PROJECT_ROOT = GDP_DIR.parent
+DATA_DIR = PROJECT_ROOT / 'data'
+
+# Create output directory inside the GDP module
+OUTPUT_DIR = GDP_DIR / 'outputs'
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 print("="*80)
@@ -24,13 +30,15 @@ print("="*80)
 
 # Load Maddison GDP per capita data
 print("\nLoading Maddison GDP per capita data...")
-gdp_percap = pd.read_csv('../../data/raw/gdp-per-capita-maddison-project-database.csv')
+gdp_percap_path = DATA_DIR / 'raw' / 'gdp-per-capita-maddison-project-database.csv'
+gdp_percap = pd.read_csv(gdp_percap_path)
 print(f"✅ Loaded GDP data: {gdp_percap.shape}")
 print(f"   Columns: {list(gdp_percap.columns)}")
 
 # Load population data  
 print("\nLoading population data...")
-pop = pd.read_csv('../../data/processed/pop_long.csv')
+pop_path = DATA_DIR / 'processed' / 'pop_long.csv'
+pop = pd.read_csv(pop_path)
 print(f"✅ Loaded population data: {pop.shape}")
 print(f"   Columns: {list(pop.columns)}")
 
@@ -53,6 +61,7 @@ print("Merging GDP per capita with population...")
 # pop_long should already be in long format with geo (ISO3), Year, Population
 # Rename columns to match
 pop = pop.rename(columns={'geo': 'ISO3'})
+pop['ISO3'] = pop['ISO3'].str.upper()
 
 # Ensure Year is numeric
 pop['Year'] = pd.to_numeric(pop['Year'], errors='coerce')
@@ -120,7 +129,7 @@ colors = {'Asia': '#e74c3c', 'Europe': '#3498db', 'North America': '#2ecc71',
 
 # Top 20 Total GDP
 top_colors = [colors.get(r, '#95a5a6') for r in top_20_gdp['Region']]
-ax1.barh(range(len(top_20_gdp)), top_20_gdp['GDP_Trillion'], color=top_colors, alpha=0.8, edgecolor='white', linewidth=22)
+ax1.barh(range(len(top_20_gdp)), top_20_gdp['GDP_Trillion'], color=top_colors, alpha=0.8, edgecolor='white', linewidth=0.5)
 ax1.set_yticks(range(len(top_20_gdp)))
 ax1.set_yticklabels(top_20_gdp['Country'], fontsize=11)
 ax1.set_xlabel('GDP (Trillion USD)', fontweight='bold', fontsize=13)
@@ -153,9 +162,13 @@ print("="*80)
 regional_gdp = gdp_latest.groupby('Region')['GDP_Total'].sum().sort_values(ascending=False)
 regional_gdp_t = regional_gdp / 1e12
 
-regional_percap = gdp_latest.groupby('Region').apply(
-    lambda x: (x['GDP_Total'].sum() / x['Population'].sum())
-).sort_values(ascending=False)
+regional_percap = (
+    gdp_latest.groupby('Region')[['GDP_Total', 'Population']]
+    .sum()
+    .assign(GDP_Per_Capita=lambda df: df['GDP_Total'] / df['Population'])
+    ['GDP_Per_Capita']
+    .sort_values(ascending=False)
+)
 
 print("\nTotal GDP by Region (Trillion USD):")
 print(regional_gdp_t.to_string())
