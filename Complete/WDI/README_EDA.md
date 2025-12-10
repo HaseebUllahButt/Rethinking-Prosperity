@@ -7,7 +7,7 @@ A fully executable Jupyter notebook with:
 - **19 cells** organized into 6 major phases
 - Complete code from data loading to final visualizations
 - Real-time decision logging
-- Professional formatting with markdown headers
+- Professional formating with markdown headers
 
 ### 2. Comprehensive Documentation: `WDI/WDIEDA.md`
 A 12-section, publication-ready document covering:
