@@ -3,6 +3,7 @@
 *.csv
 *.xls
 *.xlsx
-*.venv
+*myvenv
+*venv
 /Dataset
 /cleaned_data
