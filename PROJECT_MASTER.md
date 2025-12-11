@@ -200,6 +200,325 @@ Over 1.5 GB of raw data from 8 international sources has been processed into 21 
 
 ---
 
+## 📊 III-B. COMPREHENSIVE DATA FILE INVENTORY
+
+This section provides detailed explanations for every CSV, XLSX, and XLS data file in the project, organized by category and purpose.
+
+### 🗂️ Raw Data Files (`data/raw/`)
+
+#### Core Source Data
+- **`WDICSV.csv`** (189 MB)
+  - **Source:** World Bank World Development Indicators
+  - **Coverage:** 1,440+ indicators across 217 economies, 1960-2023
+  - **Format:** Wide format with years as columns
+  - **Key Indicators:** Health expenditure, education enrollment, unemployment rates, hospital beds per capita, life expectancy, GDP metrics
+  - **Usage:** Primary source for institutional quality indicators (health, education, employment)
+
+- **`WVS.csv`** (1.38 GB)
+  - **Source:** World Values Survey Waves 1-7 (1981-2022)
+  - **Coverage:** 120+ countries, 400+ variables on values and beliefs
+  - **Format:** Individual-level survey responses
+  - **Key Variables:** Family importance (Q1-Q6), trust metrics, life satisfaction, political values, social cohesion
+  - **Usage:** Measuring social buffer/family cohesion for country classification
+
+- **`suicide-rate-who-mdb.csv`**
+  - **Source:** WHO Mortality Database & IHME Global Burden of Disease
+  - **Coverage:** 183 countries, 1987-2023 (age-standardized rates per 100k)
+  - **Format:** Country-Year panel
+  - **Key Metrics:** Total suicide rate, male/female rates, age-standardized mortality
+  - **Usage:** Primary mental health outcome variable for prosperity paradox analysis
+
+- **`gdp-per-capita-maddison-project-database.csv`**
+  - **Source:** Maddison Project Database 2020
+  - **Coverage:** Historical GDP per capita (1820-2018), PPP-adjusted
+  - **Format:** Long format (Country-Year-Value)
+  - **Key Metric:** Real GDP per capita in 2011 international dollars
+  - **Usage:** Long-term economic growth trends, pre-1960 historical context
+
+#### Urbanization Data
+- **`WUP2025_Countries_Indicators.csv`**
+  - **Source:** UN World Urbanization Prospects 2025
+  - **Coverage:** 237 countries, 1950-2050 (with projections)
+  - **Format:** Country-Year panel with urban/rural breakdowns
+  - **Key Metrics:** Urban population %, urban agglomeration sizes, urbanization rates
+  - **Usage:** Tracking metropolitan expansion and rural-to-urban migration patterns
+
+#### World Inequality Database (WID)
+- **`data/raw/wid_all_data/WID_data_*.csv`** (600+ files, 5.7 GB total)
+  - **Source:** World Inequality Database
+  - **Coverage:** Country-specific files (e.g., `WID_data_US.csv`, `WID_data_CN.csv`)
+  - **Format:** Long format with multiple inequality metrics
+  - **Key Metrics:** Top 10% income share, top 1% wealth share, Gini coefficients, pre/post-tax income
+  - **Usage:** Wealth concentration analysis, inequality trends by country group
+  - **Note:** Most files are sparse; processing scripts filter to ~30 key countries
+
+#### WVS Processed Subsets
+- **`data/raw/WVS/WVS_English_Labels.csv`**
+  - **Purpose:** Variable name mapping from codes (e.g., Q1) to readable labels
+  - **Usage:** Data dictionary for interpreting WVS survey questions
+
+- **`data/raw/WVS/filtered_wvs_variables.csv`** & **`filtered_wvs_variables_sorted.csv`**
+  - **Purpose:** Subset of WVS variables relevant to family cohesion and social trust
+  - **Coverage:** ~40 key variables filtered from 400+ total
+  - **Usage:** Intermediate processing step before creating analysis subset
+
+---
+
+### 🔄 Processed Data Files (`data/processed/` & Module-Specific)
+
+#### Master Merged Datasets
+- **`data/processed/merged_data.csv`** & **`scripts/data/merged_data.csv`**
+  - **Purpose:** Master dataset combining GDP, WDI indicators, suicide rates, and country classifications
+  - **Coverage:** 190 countries with complete data (1990-2023)
+  - **Structure:** Country-level aggregates (means/medians across time)
+  - **Key Columns:** ISO3 code, GDP per capita, health expenditure, unemployment, suicide rate, country group classification
+  - **Usage:** Primary input for PCA analysis and group classification
+
+- **`Complete/GDP/data/merged_country_data.csv`** & **`scripts/data/merged_country_data.csv`**
+  - **Purpose:** GDP and population time-series panel
+  - **Coverage:** 217 countries, 1950-2023
+  - **Structure:** Long format (Country-Year rows)
+  - **Key Columns:** Country Name, ISO3 Code, Year, Population, GDP per capita, GDP total, Region, Income Group
+  - **Usage:** Economic growth analysis, regional comparisons, population denominators
+
+#### Country Classification Files
+- **`Complete/PCA/data/global_classification_refined.csv`** & **`data/processed/global_classification_refined.csv`**
+  - **Purpose:** Final 5-group country classification based on PCA
+  - **Coverage:** 190 countries with sufficient data
+  - **Structure:** One row per country
+  - **Key Columns:** 
+    - ISO3 code, ISI (Institutional Support Index), FCI (Family Cohesion Index)
+    - PCA components, cluster assignments
+    - Classification: "High Cost Cap", "Traditional", "Nordic Paradox", "Developmental Strain", "Ideal"
+    - Mean values for health, education, unemployment, suicide, inequality
+  - **Usage:** All group-wise analyses, country filtering, comparative studies
+
+- **`Complete/PCA/data/country_classification.csv`** (earlier version)
+  - **Purpose:** Initial classification before refinement
+  - **Difference:** May use different thresholds or fewer variables
+  - **Status:** Superseded by `global_classification_refined.csv`
+
+- **`Complete/PCA/data/developmental_strain.csv`**
+  - **Purpose:** Subset of countries classified as "Developmental Strain"
+  - **Coverage:** 22 countries (China, Vietnam, Poland, Chile, etc.)
+  - **Key Metrics:** Rapid GDP growth rates, rising inequality, urbanization stress
+  - **Usage:** Within-group analysis for Developmental Strain countries
+
+#### WDI Processed Files
+- **`Complete/WDI/data/WDI_cleaned_interpolated.csv`**
+  - **Purpose:** Cleaned WDI data with interpolated missing values
+  - **Coverage:** 217 countries, 1960-2023, 50+ key indicators
+  - **Format:** Wide format (years as columns)
+  - **Processing:** Linear interpolation for gaps <5 years, standardized to ISO3 codes
+  - **Usage:** Source for all WDI-derived indicators in analyses
+
+- **`Complete/WDI/data/WDI_long_format.csv`**
+  - **Purpose:** Same as above but in long format (Country-Indicator-Year-Value)
+  - **Advantage:** Easier for time-series analysis and plotting
+  - **Usage:** Time-series visualizations, trend analysis
+
+- **`Complete/WDI/data/WDI_indicator_quality.csv`**
+  - **Purpose:** Data quality report for each indicator
+  - **Metrics:** Coverage %, missing value %, countries with data, time span
+  - **Usage:** Identifying reliable indicators, documenting data limitations
+
+- **`Complete/WDI/data/WDI_country_quality.csv`**
+  - **Purpose:** Data quality report for each country
+  - **Metrics:** Indicator coverage %, completeness score, data availability by decade
+  - **Usage:** Filtering countries with sufficient data for analysis
+
+- **`Complete/WDI/data/WDI_interpolation_log.csv`** & **`WDI_analysis_log.csv`**
+  - **Purpose:** Audit trail of data processing steps
+  - **Content:** Which values were interpolated, imputation methods used, data transformations
+  - **Usage:** Reproducibility, quality assurance, understanding data provenance
+
+- **`Complete/WDI/data/additional_indicators.csv`**
+  - **Purpose:** Supplementary WDI indicators extracted post-initial processing
+  - **Content:** Literacy rate, infant mortality, hospital beds (extended time series)
+  - **Usage:** Expanding global analysis with additional development metrics
+
+#### Suicide Data
+- **`Complete/Suicide/data/global_suicide_timeseries.csv`** & **`scripts/data/global_suicide_timeseries.csv`**
+  - **Purpose:** Cleaned and aggregated global suicide trends
+  - **Coverage:** 1950-2023 (sparse before 1987)
+  - **Structure:** Year-level aggregates
+  - **Key Columns:** year, mean_rate, median_rate, std_dev, n_countries, data_quality
+  - **Data Quality Flags:** VERY_LOW (<10 countries), LOW (10-30), MODERATE (30-50), HIGH (50+)
+  - **Usage:** Global trend analysis, baseline for country comparisons
+  - **Note:** 2020-2023 marked INCOMPLETE due to COVID reporting lags
+
+#### Wealth Inequality Files
+- **`Complete/WealthInequality/data/wealth_inequality.csv`**
+  - **Purpose:** Processed WID data for key countries
+  - **Coverage:** ~30 countries with reliable wealth data, 1980-2023
+  - **Structure:** Country-level aggregates
+  - **Key Columns:** ISO3, Wealth_Top10_Share, Income_Top10_Share, Gini_coefficient
+  - **Usage:** Inequality analysis, group comparisons
+
+- **`Complete/WealthInequality/data/working_age_gini.csv`**
+  - **Purpose:** Gini coefficients for working-age population (25-64)
+  - **Rationale:** More relevant for labor market inequality than total population
+  - **Coverage:** OECD countries primarily, 1990-2023
+  - **Usage:** High Cost Capitalism analysis, labor market stress
+
+- **`Complete/WealthInequality/data/wid_pca_analysis_results.csv`**
+  - **Purpose:** PCA results on inequality metrics
+  - **Content:** Principal components, loadings, variance explained
+  - **Usage:** Dimensionality reduction for inequality analysis
+
+#### GNI Data
+- **`Complete/GNI/data/GNI_PPP_processed.csv`**
+  - **Purpose:** GNI per capita in PPP terms (purchasing power parity)
+  - **Coverage:** 217 countries, 1990-2023
+  - **Source:** World Bank WDI indicator NY.GNP.PCAP.PP.CD
+  - **Usage:** Income comparisons adjusted for cost of living
+
+- **`Complete/GNI/data/GNI_Atlas_processed.csv`**
+  - **Purpose:** GNI per capita using Atlas method (USD)
+  - **Coverage:** 217 countries, 1990-2023
+  - **Source:** World Bank WDI indicator NY.GNP.PCAP.CD
+  - **Usage:** Nominal income comparisons, World Bank income classifications
+
+- **`Complete/GNI/data/GNI_merged.csv`**
+  - **Purpose:** Combined PPP and Atlas GNI with comparison metrics
+  - **Structure:** Country-Year panel
+  - **Key Columns:** Country_Name, Country_Code, Year, GNI_PPP, GNI_Atlas, PPP_Premium, Income_Group
+  - **Derived Metric:** PPP_Premium = (GNI_PPP - GNI_Atlas) / GNI_Atlas (measures cost of living adjustment)
+  - **Usage:** Analyzing real vs nominal income gaps, cost of living differences
+
+#### Urbanization Files
+- **`Complete/Urban/data/urban_timeseries.csv`** & **`data/processed/urban_timeseries.csv`**
+  - **Purpose:** Urban population time-series by country
+  - **Coverage:** 237 countries, 1950-2023
+  - **Structure:** Long format (Country-Year rows)
+  - **Key Columns:** iso3, location, year, urban_pct, Pop_final (urban population), category (urbanization level)
+  - **Categories:** Very dispersed rural, Dispersed rural, Villages, Towns, Cities, Dense cities
+  - **Usage:** Urbanization trend analysis, metropolitan growth patterns
+
+- **`Complete/Urban/data/urban_national_timeseries.csv`**
+  - **Purpose:** National-level urban % aggregates
+  - **Coverage:** 237 countries, 1950-2023
+  - **Structure:** Country-Year panel with national urban percentage
+  - **Usage:** Simplified urbanization analysis, correlation with other variables
+
+- **`Complete/Urban/data/DEBRUGAUrban.csv`** & **`urbanWUP.csv`**
+  - **Purpose:** Raw UN DEGURBA (Degree of Urbanization) data
+  - **Content:** Detailed urban/rural classification with spatial data
+  - **Status:** Raw inputs for processing scripts
+  - **Usage:** Source data for urban_timeseries.csv
+
+#### OECD Data
+- **`Complete/OECD/data/debt_household.csv`**
+  - **Purpose:** Household debt as % of disposable income
+  - **Coverage:** 38 OECD countries, 1995-2023
+  - **Source:** OECD Economic Outlook database
+  - **Usage:** High Cost Capitalism analysis, housing affordability stress
+
+#### WVS Analysis Files
+- **`Complete/WVS/data/wvs_subset.csv`**
+  - **Purpose:** Filtered WVS data for 40 context countries
+  - **Coverage:** Countries with sufficient data across multiple waves
+  - **Size:** 48 KB (reduced from 1.38 GB raw)
+  - **Key Variables:** Family importance, trust, life satisfaction, political engagement
+  - **Usage:** Social cohesion analysis, family buffer calculations
+
+- **`scripts/data/wvs_mental_health_country.csv`** & **`wvs_mental_health_trends.csv`**
+  - **Purpose:** WVS-derived mental health proxy metrics
+  - **Content:** Life satisfaction, happiness, depression indicators by country
+  - **Usage:** Supplementing suicide data with subjective well-being measures
+
+#### PCA Analysis Files
+- **`Complete/PCA/data/analysis_results.csv`**
+  - **Purpose:** Detailed PCA output with component loadings
+  - **Content:** Eigenvalues, variance explained, variable contributions
+  - **Usage:** Understanding which variables drive country groupings
+
+- **`Complete/PCA/data/child_poverty.csv`** & **`data/manual/child_poverty.csv`**
+  - **Purpose:** Child poverty rates by country
+  - **Source:** UNICEF, OECD Family Database
+  - **Coverage:** ~50 countries with reliable data
+  - **Usage:** Additional social stress indicator for group classification
+
+---
+
+### 📈 Analysis Output Files (`outputs/`, `Complete/*/outputs/`)
+
+#### Global Analysis Outputs
+- **`outputs/global/global_correlation_spearman.csv`**
+  - **Purpose:** Spearman correlation matrix for all key variables
+  - **Variables:** GDP, suicide, inequality, unemployment, health expenditure, etc.
+  - **Usage:** Identifying relationships between prosperity and well-being metrics
+
+- **`outputs/global/global_correlation_pvalues.csv`**
+  - **Purpose:** Statistical significance (p-values) for correlations
+  - **Usage:** Determining which correlations are statistically robust
+
+- **`outputs/global/global_wellbeing_predictors.csv`**
+  - **Purpose:** Regression results for well-being predictors
+  - **Content:** Coefficients, R², significance levels
+  - **Usage:** Quantifying which factors best predict mental health outcomes
+
+- **`outputs/global/global_well_being_components.csv`**
+  - **Purpose:** PCA components for well-being dimensions
+  - **Content:** Material prosperity, social cohesion, institutional quality components
+  - **Usage:** Dimensionality reduction for well-being analysis
+
+#### GDP Module Outputs
+- **`Complete/GDP/outputs/countries_latest_year.csv`**
+  - **Purpose:** Latest GDP data for each country (2023 or most recent)
+  - **Usage:** Current economic rankings, regional comparisons
+
+- **`Complete/GDP/outputs/growth_analysis.csv`**
+  - **Purpose:** GDP growth rates by period (1950-1980, 1980-2000, 2000-2023)
+  - **Content:** Compound annual growth rates, total growth, growth acceleration/deceleration
+  - **Usage:** Identifying fast-growing vs stagnant economies
+
+- **`Complete/GDP/outputs/regional_statistics.csv`**
+  - **Purpose:** Regional GDP aggregates and averages
+  - **Content:** Mean/median GDP by region, regional growth rates
+  - **Usage:** Regional economic comparisons
+
+#### PCA Classification Outputs
+- **`Complete/PCA/outputs/classifications/country_classification.csv`**
+  - **Purpose:** Final country classifications with metadata
+  - **Content:** Full classification results with all derived metrics
+  - **Usage:** Master reference for country groupings
+
+- **`Complete/PCA/outputs/classifications/supplementary_5category.csv`**
+  - **Purpose:** Alternative 5-category classification
+  - **Difference:** May use different clustering parameters or variables
+  - **Usage:** Sensitivity analysis, robustness checks
+
+#### WVS Outputs
+- **`Complete/WVS/outputs/wvs_country_summary.csv`** & **`wvs_country_summary_stream.csv`**
+  - **Purpose:** Country-level WVS summary statistics
+  - **Content:** Mean family importance, trust levels, life satisfaction by country
+  - **Usage:** Cross-country comparisons of social values
+
+---
+
+### 📊 Data File Summary Statistics
+
+**Total Data Files:** 90+ (excluding virtual environment)  
+**Total Size:** ~7.2 GB (raw) → ~50 MB (processed)  
+**Data Reduction:** 99.3% through filtering and aggregation  
+**Coverage:** 217 countries, 1950-2023 (73 years)  
+**Key Indicators:** 50+ variables across economic, social, health, and institutional domains
+
+**Data Quality Tiers:**
+- **Tier 1 (High):** GDP, population, WDI health/education (>90% coverage)
+- **Tier 2 (Moderate):** Suicide rates, inequality (60-80% coverage)
+- **Tier 3 (Low):** WVS social values (sporadic waves), OECD detailed metrics (38 countries only)
+
+**Processing Pipeline:**
+1. **Raw → Filtered:** Select relevant indicators, countries, time periods
+2. **Filtered → Cleaned:** Standardize codes, interpolate missing values, remove outliers
+3. **Cleaned → Merged:** Combine sources, align time periods, create master datasets
+4. **Merged → Classified:** Apply PCA, assign country groups, calculate indices
+5. **Classified → Analysis-Ready:** Export to module-specific formats for visualization
+
+---
+
 ## 📚 IV. DATA SOURCES & CITATIONS
 
 ### 1. World Bank - World Development Indicators (WDI)

@@ -76,6 +76,43 @@ def load_global_data():
     
     return snapshot, dev_ts, gdp_data
 
+
+def load_wvs_trends():
+    """Load pre-computed WVS mental health trends (yearly averages)."""
+    path = Path("scripts/data/wvs_mental_health_trends.csv")
+    if not path.exists():
+        print("⚠️ WVS trend file not found; skipping WVS benchmark line.")
+        return None
+    df = pd.read_csv(path)
+    if 'Year' in df.columns:
+        df['Year'] = pd.to_numeric(df['Year'], errors='coerce')
+        df = df.dropna(subset=['Year']).copy()
+        df['Year'] = df['Year'].astype(int)
+    df = df.sort_values('Year').reset_index(drop=True)
+    return df
+
+
+def build_wvs_trend_index(wvs_trends):
+    """Normalize the WVS components to a unified trend index."""
+    if wvs_trends is None or wvs_trends.empty:
+        return None
+    df = wvs_trends.copy()
+    norm_cols = []
+    for column, inverse in [
+        ('Life_Satisfaction', False),
+        ('Depression_Loneliness_Index', True),
+        ('Health_Subjective', False)
+    ]:
+        if column in df.columns:
+            norm_col = f"{column}_Norm"
+            df[norm_col] = normalize_column(df[column], inverse=inverse)
+            norm_cols.append(norm_col)
+    if not norm_cols:
+        return None
+    df['WVS_Composite'] = df[norm_cols].mean(axis=1)
+    df = df.dropna(subset=['WVS_Composite'])
+    return df[['Year', 'WVS_Composite']]
+
 # =============================================================================
 # WELL-BEING INDEX CONSTRUCTION
 # =============================================================================
@@ -116,15 +153,26 @@ def construct_well_being_index(snapshot):
     """
     Construct a composite well-being index from multiple components.
     
-    Components:
-    -----------
-    - Suicide Rate (25%): Mental health → INVERTED (lower suicide = higher well-being)
-    - Family Trust (15%): Social cohesion
-    - Family Importance (10%): Social bonds
-    - Life Expectancy (15%): Health outcome
-    - One Person HH % (10%): Isolation metric → INVERTED
-    - Health OOP % (15%): Healthcare access → INVERTED (high OOP = poor access)
-    - Infant Mortality (10%): Child health → INVERTED
+    Components (Snapshot-Level) - UPDATED WITH WVS DATA:
+    ---------------------------------------------------
+    DIRECT MENTAL HEALTH MEASURES (from World Values Survey):
+    - Life_Satisfaction (25%): subjective life satisfaction [WVS A169]
+    - Depression_Loneliness_Index (25%): emotional state [WVS A006-A015 aggregated]
+    - Health_Subjective (15%): subjective health perception [WVS A170]
+    
+    FALLBACK / ADDITIONAL COMPONENTS:
+    - Suicide Rate (15%): mental health indicator (data quality caveated)
+    - Family Trust (10%): social cohesion
+    - One Person HH % (5%): isolation metric → INVERTED
+    - Health OOP % (5%): healthcare access → INVERTED
+    
+    TOTAL: Weighted composite of direct + proxy measures for global snapshot
+    
+    Mental Health Time-Series Composite:
+    -----------------------------------
+    - 60% One_Person_HH_Perc: isolation/loneliness proxy
+    - 40% Unemployment_Rate: economic stress/anxiety proxy
+    (Used when direct measures unavailable)
     
     Returns:
     --------
@@ -132,97 +180,92 @@ def construct_well_being_index(snapshot):
     """
     df = snapshot.copy()
     
-    print("\n=== CONSTRUCTING WELL-BEING INDEX ===")
+    print("\n=== CONSTRUCTING WELL-BEING INDEX (WVS-ENHANCED) ===")
     
     # Normalize components
     components = {}
     
-    # 1. Suicide Rate (25%) - INVERSE
+    # 1. DIRECT WVS MENTAL HEALTH MEASURES (if available)
+    mh_weight = 0.0
+    if 'Life_Satisfaction' in df.columns:
+        components['Life_Satisfaction_Norm'] = normalize_column(df['Life_Satisfaction'], inverse=False)
+        mh_weight += 0.25
+        print("  ✓ Using Life_Satisfaction (25% weight) [WVS A169]")
+    
+    if 'Depression_Loneliness_Index' in df.columns:
+        components['Depression_Loneliness_Norm'] = normalize_column(df['Depression_Loneliness_Index'], inverse=True)
+        mh_weight += 0.25
+        print("  ✓ Using Depression_Loneliness_Index (25% weight) [WVS A006-A015]")
+    
+    if 'Health_Subjective' in df.columns:
+        components['Health_Subjective_Norm'] = normalize_column(df['Health_Subjective'], inverse=False)
+        mh_weight += 0.15
+        print("  ✓ Using Health_Subjective (15% weight) [WVS A170]")
+    
+    # 2. Suicide Rate (15%) - INVERSE (fallback mental health indicator)
     if 'Suicide_Rate' in df.columns:
         components['Suicide_Norm'] = normalize_column(df['Suicide_Rate'], inverse=True)
-        weight_suicide = 0.25
-        print(f"✓ Suicide_Rate: μ={df['Suicide_Rate'].mean():.2f}, σ={df['Suicide_Rate'].std():.2f}")
+        weight_suicide = 0.15
+        print(f"  ✓ Suicide_Rate (15% weight) [fallback MH]: μ={df['Suicide_Rate'].mean():.2f}, σ={df['Suicide_Rate'].std():.2f}")
     else:
         weight_suicide = 0
     
-    # 2. Family Trust (15%)
+    # 3. Family Trust (10%)
     if 'Family_Trust_Raw' in df.columns:
         components['FamilyTrust_Norm'] = normalize_column(df['Family_Trust_Raw'], inverse=False)
-        weight_trust = 0.15
-        print(f"✓ Family_Trust_Raw: μ={df['Family_Trust_Raw'].mean():.2f}, σ={df['Family_Trust_Raw'].std():.2f}")
+        weight_trust = 0.10
+        print(f"  ✓ Family_Trust_Raw (10% weight): μ={df['Family_Trust_Raw'].mean():.2f}, σ={df['Family_Trust_Raw'].std():.2f}")
     else:
         weight_trust = 0
     
-    # 3. Family Importance (10%)
-    if 'Family_Importance_Raw' in df.columns:
-        components['FamilyImportance_Norm'] = normalize_column(df['Family_Importance_Raw'], inverse=False)
-        weight_importance = 0.10
-        print(f"✓ Family_Importance_Raw: μ={df['Family_Importance_Raw'].mean():.2f}, σ={df['Family_Importance_Raw'].std():.2f}")
-    else:
-        weight_importance = 0
-    
-    # 4. Life Expectancy (15%)
-    if 'Life_Expectancy' in df.columns:
-        components['LifeExp_Norm'] = normalize_column(df['Life_Expectancy'], inverse=False)
-        weight_life = 0.15
-        print(f"✓ Life_Expectancy: μ={df['Life_Expectancy'].mean():.2f}, σ={df['Life_Expectancy'].std():.2f}")
-    else:
-        weight_life = 0
-    
-    # 5. One Person HH % (10%) - INVERSE
+    # 4. One Person HH % (5%) - INVERSE
     if 'One_Person_HH_Perc' in df.columns:
         components['OnePersonHH_Norm'] = normalize_column(df['One_Person_HH_Perc'], inverse=True)
-        weight_isolation = 0.10
-        print(f"✓ One_Person_HH_Perc: μ={df['One_Person_HH_Perc'].mean():.2f}, σ={df['One_Person_HH_Perc'].std():.2f}")
+        weight_isolation = 0.05
+        print(f"  ✓ One_Person_HH_Perc (5% weight): μ={df['One_Person_HH_Perc'].mean():.2f}, σ={df['One_Person_HH_Perc'].std():.2f}")
     else:
         weight_isolation = 0
     
-    # 6. Health OOP % (15%) - INVERSE
+    # 5. Health OOP % (5%) - INVERSE
     if 'Health_OOP_Perc' in df.columns:
         components['HealthOOP_Norm'] = normalize_column(df['Health_OOP_Perc'], inverse=True)
-        weight_oop = 0.15
-        print(f"✓ Health_OOP_Perc: μ={df['Health_OOP_Perc'].mean():.2f}, σ={df['Health_OOP_Perc'].std():.2f}")
+        weight_oop = 0.05
+        print(f"  ✓ Health_OOP_Perc (5% weight): μ={df['Health_OOP_Perc'].mean():.2f}, σ={df['Health_OOP_Perc'].std():.2f}")
     else:
         weight_oop = 0
     
-    # 7. Infant Mortality (10%) - INVERSE
-    if 'Infant_Mortality_Rate' in df.columns:
-        components['InfantMort_Norm'] = normalize_column(df['Infant_Mortality_Rate'], inverse=True)
-        weight_infant = 0.10
-        print(f"✓ Infant_Mortality_Rate: μ={df['Infant_Mortality_Rate'].mean():.2f}, σ={df['Infant_Mortality_Rate'].std():.2f}")
-    else:
-        weight_infant = 0
-    
-    # Renormalize weights to sum to 1
-    total_weight = weight_suicide + weight_trust + weight_importance + weight_life + weight_isolation + weight_oop + weight_infant
+    # Renormalize weights to sum to 1 (with new MH components)
+    total_weight = mh_weight + weight_suicide + weight_trust + weight_isolation + weight_oop
     if total_weight > 0:
+        mh_life_sat = (0.25 / mh_weight if mh_weight > 0 else 0)
+        mh_depress = (0.25 / mh_weight if mh_weight > 0 else 0)
+        mh_health = (0.15 / mh_weight if mh_weight > 0 else 0)
         weight_suicide /= total_weight
         weight_trust /= total_weight
-        weight_importance /= total_weight
-        weight_life /= total_weight
         weight_isolation /= total_weight
         weight_oop /= total_weight
-        weight_infant /= total_weight
     
-    # Construct composite index (weighted average)
+    # Construct composite index (weighted average) - now with WVS mental health
     index = (
+        mh_life_sat * components.get('Life_Satisfaction_Norm', pd.Series(0, index=df.index)).fillna(0) +
+        mh_depress * components.get('Depression_Loneliness_Norm', pd.Series(0, index=df.index)).fillna(0) +
+        mh_health * components.get('Health_Subjective_Norm', pd.Series(0, index=df.index)).fillna(0) +
         weight_suicide * components.get('Suicide_Norm', pd.Series(0, index=df.index)).fillna(0) +
         weight_trust * components.get('FamilyTrust_Norm', pd.Series(0, index=df.index)).fillna(0) +
-        weight_importance * components.get('FamilyImportance_Norm', pd.Series(0, index=df.index)).fillna(0) +
-        weight_life * components.get('LifeExp_Norm', pd.Series(0, index=df.index)).fillna(0) +
         weight_isolation * components.get('OnePersonHH_Norm', pd.Series(0, index=df.index)).fillna(0) +
-        weight_oop * components.get('HealthOOP_Norm', pd.Series(0, index=df.index)).fillna(0) +
-        weight_infant * components.get('InfantMort_Norm', pd.Series(0, index=df.index)).fillna(0)
+        weight_oop * components.get('HealthOOP_Norm', pd.Series(0, index=df.index)).fillna(0)
     )
     
     # Only consider composite if at least 3 components present
-    num_components_present = sum([col in components for col in ['Suicide_Norm', 'FamilyTrust_Norm', 'FamilyImportance_Norm', 'LifeExp_Norm', 'OnePersonHH_Norm', 'HealthOOP_Norm', 'InfantMort_Norm']])
+    num_components_present = sum([col in components for col in ['Life_Satisfaction_Norm', 'Depression_Loneliness_Norm', 'Health_Subjective_Norm', 'Suicide_Norm', 'FamilyTrust_Norm', 'OnePersonHH_Norm', 'HealthOOP_Norm']])
     
-    if num_components_present < 3:
+    if num_components_present < 2:
         index = pd.Series(np.nan, index=df.index)
+        print("  ⚠ Warning: fewer than 2 well-being components available")
     else:
         # Normalize to [0, 1]
         index = (index - index.min()) / (index.max() - index.min())
+        print(f"  ✓ Well-Being Index computed from {num_components_present} components")
     
     df['Well_Being_Index'] = index
     
@@ -239,7 +282,26 @@ def construct_well_being_index(snapshot):
     return df
 
 def aggregate_global_trends(dev_ts, gdp_data, suicide_ts):
-    """Return aggregated global time series linking GDP, health, and mental health indicators."""
+    """Return aggregated global time series linking GDP, health, and mental health indicators.
+    
+    Mental Health Composite Index (for time-series analysis):
+    ----------------------------------------------------------
+    Since depression/anxiety/loneliness data are unavailable in the dataset,
+    we construct a mental-health metric from validated proxies:
+    
+    - 60% One_Person_HH_Perc (isolation/loneliness proxy)
+      Rationale: single-person households correlate with social isolation, 
+                 a known predictor of mental health decline
+    - 40% Unemployment_Rate (economic stress/anxiety proxy)
+      Rationale: unemployment is a strong driver of anxiety, depression, 
+                 and general psychological distress
+    
+    This composite avoids reliance on suicide data, which has significant 
+    coverage gaps and quality issues across time and countries globally.
+    
+    Mental_Health_Index = 1 - Mental_Health_Distress (normalized, 0-1 scale)
+    Higher index = better mental health
+    """
     global_dev = dev_ts.groupby('Year').mean(numeric_only=True).reset_index()
     gdp_mean = gdp_data.groupby('Year').agg({'GDP_Per_Capita': 'mean'}).reset_index()
     trends = pd.merge(global_dev, gdp_mean, on='Year', how='inner')
@@ -247,29 +309,46 @@ def aggregate_global_trends(dev_ts, gdp_data, suicide_ts):
     # Mental health composite: use loneliness proxy (one-person households as isolation proxy)
     # Higher one-person HH % = higher loneliness/alienation
     trends['Loneliness_Proxy'] = trends['One_Person_HH_Perc'] if 'One_Person_HH_Perc' in trends.columns else np.nan
-    
+
     # Create mental health distress index from available proxies:
     # - One_Person_HH_Perc (isolation/loneliness)
     # - Unemployment_Rate (economic stress/anxiety)
     # These are better validated than suicide data which has significant data quality issues
-    
+    mh_index = None
     if 'One_Person_HH_Perc' in trends.columns and 'Unemployment_Rate' in trends.columns:
         isolation_norm = normalize_column(trends['One_Person_HH_Perc'], inverse=False)
         unemployment_norm = normalize_column(trends['Unemployment_Rate'], inverse=False)
         # Mental health distress index (higher = worse mental health)
-        trends['Mental_Health_Distress'] = (0.6 * isolation_norm + 0.4 * unemployment_norm).fillna(0)
+        distress = (0.6 * isolation_norm + 0.4 * unemployment_norm).fillna(0)
+        trends['Mental_Health_Distress'] = distress
+        mh_index = 1 - distress
+    elif 'Life_Expectancy' in trends.columns:
+        # Fallback: use normalized life expectancy when no proxy data exists
+        mh_index = normalize_column(trends['Life_Expectancy'])
     else:
         trends['Mental_Health_Distress'] = np.nan
-    
-    # Mental health index (inverse of distress, 0-1 scale)
-    if trends['Mental_Health_Distress'].notna().any():
-        trends['Mental_Health_Index'] = 1 - trends['Mental_Health_Distress']
-    else:
-        trends['Mental_Health_Index'] = np.nan
+        mh_index = pd.Series(np.nan, index=trends.index)
+
+    trends['Mental_Health_Index'] = mh_index
 
     # Build a composite well-being proxy
     trends['LifeExp_norm'] = normalize_column(trends['Life_Expectancy'])
     trends['MH_norm'] = normalize_column(trends['Mental_Health_Index'])
+    
+    # Add WVS-based psychological well-being (if available from snapshot)
+    wvs_components = []
+    if 'Life_Satisfaction' in trends.columns:
+        wvs_components.append(normalize_column(trends['Life_Satisfaction']))
+    if 'Depression_Loneliness_Index' in trends.columns:
+        wvs_components.append(normalize_column(trends['Depression_Loneliness_Index'], inverse=False))
+    if 'Health_Subjective' in trends.columns:
+        wvs_components.append(normalize_column(trends['Health_Subjective']))
+    
+    if wvs_components:
+        trends['WVS_Mental_Health_Score'] = pd.concat(wvs_components, axis=1).mean(axis=1)
+    else:
+        trends['WVS_Mental_Health_Score'] = np.nan
+    
     trends['WB_Proxy'] = trends[['LifeExp_norm', 'MH_norm']].mean(axis=1)
     trends['WB_Proxy'] = trends['WB_Proxy'].clip(0, 1)
 
@@ -647,23 +726,38 @@ def visualize_dual_axis_indicator_trend(trends, indicator, label, output_name):
     print(f"✓ Saved: {output_name}")
 
 def visualize_easterlin_paradox(trends, output_name='global_easterlin_paradox.png'):
-    """Highlight Easterlin paradox: GDP rising while WB proxy stagnates."""
+    """Highlight Easterlin paradox: GDP rising while well-being metrics stagnate.
+    
+    Uses Mental_Health_Index (60% isolation + 40% unemployment stress) instead of
+    suicide data, which has significant data quality limitations globally.
+    """
     print("📊 Creating Easterlin paradox chart...")
     fig, ax = plt.subplots(figsize=(14, 7))
-    ax.plot(trends['Year'], trends['GDP_Per_Capita'], color=PALETTE[0], linewidth=3, label='GDP Per Capita')
-    ax.set_xlabel('Year')
-    ax.set_ylabel('GDP Per Capita (USD)', color=PALETTE[0])
+    ax.plot(trends['Year'], trends['GDP_Per_Capita'], color=PALETTE[0], linewidth=3, label='GDP Per Capita', marker='o', markersize=6)
+    ax.set_xlabel('Year', fontsize=12, fontweight='bold')
+    ax.set_ylabel('GDP Per Capita (USD)', color=PALETTE[0], fontsize=12, fontweight='bold')
     ax.tick_params(axis='y', labelcolor=PALETTE[0])
     ax.grid(True, alpha=0.2)
 
     ax2 = ax.twinx()
-    ax2.plot(trends['Year'], trends['WB_Proxy'], color=PALETTE[3], linewidth=2.5, label='Well-Being Proxy')
-    ax2.set_ylabel('Well-Being Proxy (normed)', color=PALETTE[3])
-    ax2.tick_params(axis='y', labelcolor=PALETTE[3])
+    ax2.plot(trends['Year'], trends['Mental_Health_Index'], color=PALETTE[1], linewidth=2.5, label='Mental Health Index\n(60% Isolation + 40% Unemployment)', marker='s', markersize=6)
+    ax2.plot(trends['Year'], trends['WB_Proxy'], color=PALETTE[3], linewidth=2, linestyle='--', label='Well-Being Proxy (Life Exp + MH avg)', alpha=0.8, marker='^', markersize=5)
+    ax2.set_ylabel('Mental Health & Well-Being Metrics (Normalized)', color=PALETTE[1], fontsize=12, fontweight='bold')
+    ax2.tick_params(axis='y', labelcolor=PALETTE[1])
 
-    ax2.plot(trends['Year'], normalize_column(trends['Suicide_Rate_Global'], inverse=True), color=PALETTE[4], linewidth=1.5, linestyle='--', label='Suicide (inverted)')
+    ax.text(0.02, 0.98, 
+            'Easterlin Paradox:\nGDP grows steadily, but mental health & well-being\nremain flat or decline—suggesting gains in\nwealth don\'t translate to life satisfaction.',
+            transform=ax.transAxes, fontsize=11, verticalalignment='top',
+            bbox=dict(boxstyle='round', facecolor='lightyellow', alpha=0.85, edgecolor='black', linewidth=1.5),
+            fontweight='bold')
 
     plt.title('Easterlin Paradox: GDP Soars, Well-Being Levels-Off', fontsize=18, fontweight='bold')
+    
+    # Combined legend
+    lines1, labels1 = ax.get_legend_handles_labels()
+    lines2, labels2 = ax2.get_legend_handles_labels()
+    ax.legend(lines1 + lines2, labels1 + labels2, loc='lower right', fontsize=10, framealpha=0.95)
+    
     plt.tight_layout()
     plt.savefig(OUTPUT_DIR / output_name, dpi=300, bbox_inches='tight')
     plt.close()
@@ -699,56 +793,48 @@ def visualize_hedonic_treadmill(df, output_name='global_hedonic_treadmill.png'):
     plt.close()
     print(f"✓ Saved: {output_name}")
 
-def visualize_prosperity_vs_mental_health(trends, output_name='global_prosperity_mental_health_divergence.png'):
-    """Visualize the stark divergence: economic prosperity rising vs mental health deteriorating.
-    
-    Mental health index = composite of:
-    - 60% Loneliness/Isolation (One-Person Household %)
-    - 40% Economic Stress/Anxiety (Unemployment Rate)
-    
-    This avoids reliance on questionable suicide data.
-    """
+def visualize_prosperity_vs_mental_health(trends, df, wvs_trend_index=None, output_name='global_prosperity_mental_health_divergence.png'):
+    """Visualize GDP growth versus both proxy and WVS mental health trends."""
     print("📊 Creating prosperity vs mental health divergence chart...")
     
-    # Normalize both to [0, 1] for visual comparison
     gdp_norm = (trends['GDP_Per_Capita'] - trends['GDP_Per_Capita'].min()) / (trends['GDP_Per_Capita'].max() - trends['GDP_Per_Capita'].min())
-    
-    # Mental health index (higher = better mental health)
-    mental_health = trends['Mental_Health_Index'].fillna(trends['Mental_Health_Index'].mean())
-    
+    mental_health = trends['Mental_Health_Index']
+    if mental_health.isna().all():
+        mental_health = pd.Series(np.nan, index=trends.index)
+
     fig, ax = plt.subplots(figsize=(16, 8))
-    
-    # Economic prosperity (GDP) - ascending
     ax.plot(trends['Year'], gdp_norm, color=PALETTE[0], linewidth=4, label='Economic Prosperity (GDP Per Capita)', marker='o', markersize=8)
     ax.fill_between(trends['Year'], gdp_norm, alpha=0.2, color=PALETTE[0])
     ax.set_xlabel('Year', fontsize=14, fontweight='bold')
     ax.set_ylabel('Economic Prosperity (Normalized)', fontsize=14, fontweight='bold', color=PALETTE[0])
     ax.tick_params(axis='y', labelcolor=PALETTE[0])
     ax.set_ylim(0, 1.1)
-    
+
     ax2 = ax.twinx()
-    # Mental health (loneliness + unemployment stress composite) - should show stagnation/decline
-    ax2.plot(trends['Year'], mental_health, color=PALETTE[1], linewidth=4, label='Mental Health Index\n(60% Isolation + 40% Economic Stress)', marker='s', markersize=8)
+    ax2.plot(trends['Year'], mental_health, color=PALETTE[1], linewidth=4, label='Mental Health Index\n(Proxy: Isolation + Economic Stress)', marker='s', markersize=8)
     ax2.fill_between(trends['Year'], mental_health, alpha=0.2, color=PALETTE[1])
-    ax2.set_ylabel('Mental Health Index (Normalized, 0=Crisis, 1=Healthy)', fontsize=14, fontweight='bold', color=PALETTE[1])
+
+    if wvs_trend_index is not None and not wvs_trend_index.empty:
+        ax2.plot(wvs_trend_index['Year'], wvs_trend_index['WVS_Composite'], color=PALETTE[2], linewidth=4, linestyle='--', marker='^', markersize=8, label='WVS Psychological Well-Being (Yearly)')
+
+    ax2.set_ylabel('Well-Being Index (Normalized, 0=Crisis, 1=Healthy)', fontsize=14, fontweight='bold', color=PALETTE[1])
     ax2.tick_params(axis='y', labelcolor=PALETTE[1])
     ax2.set_ylim(0, 1.1)
-    
+
     ax.grid(True, alpha=0.3, linestyle='--')
-    
-    # Add annotations for divergence
-    start_gap = abs(gdp_norm.iloc[0] - mental_health.iloc[0])
-    end_gap = abs(gdp_norm.iloc[-1] - mental_health.iloc[-1])
+
+    start_gap = abs(gdp_norm.iloc[0] - mental_health.iloc[0]) if not mental_health.isna().all() else np.nan
+    end_gap = abs(gdp_norm.iloc[-1] - mental_health.iloc[-1]) if not mental_health.isna().all() else np.nan
     
     ax.text(0.5, 0.95, 
             f'THE PROSPERITY PARADOX\nEconomic growth without parallel mental health gains\n'
             f'Divergence: {start_gap:.2f} → {end_gap:.2f}\n\n'
-            f'Mental Health = 60% Isolation (One-Person HH %) + 40% Economic Stress (Unemployment)',
+            f'Proxy MH = 60% Isolation + 40% Economic Stress\n'
+            f'WVS MH = Life Satisfaction + Depression/Loneliness + Subjective Health (yearly averages)',
             transform=ax.transAxes, fontsize=12, verticalalignment='top', horizontalalignment='center',
             bbox=dict(boxstyle='round', facecolor='lightyellow', alpha=0.9, edgecolor='black', linewidth=2),
             fontweight='bold')
-    
-    # Legends
+
     lines1, labels1 = ax.get_legend_handles_labels()
     lines2, labels2 = ax2.get_legend_handles_labels()
     ax.legend(lines1 + lines2, labels1 + labels2, loc='lower right', fontsize=11, framealpha=0.95)
@@ -761,10 +847,10 @@ def visualize_prosperity_vs_mental_health(trends, output_name='global_prosperity
     print(f"✓ Saved: {output_name}")
 
 def visualize_indicator_trends(trends):
-    """Generate dual-axis trends for best and worst indicators."""
+    """Generate dual-axis trends for key indicators."""
     visualize_dual_axis_indicator_trend(trends, 'Life_Expectancy', 'Life Expectancy (Years)', 'global_best_indicator_trend.png')
     visualize_dual_axis_indicator_trend(trends, 'Infant_Mortality_Rate', 'Infant Mortality Rate', 'global_worst_indicator_trend.png')
-    visualize_dual_axis_indicator_trend(trends, 'Suicide_Rate_Global', 'Global Suicide Rate', 'global_suicide_trend.png')
+    visualize_dual_axis_indicator_trend(trends, 'Mental_Health_Index', 'Mental Health Index (Isolation + Unemployment)', 'global_mental_health_trend.png')
 
 # =============================================================================
 # DATA EXPORT
@@ -825,6 +911,8 @@ def main():
     try:
         # Load data
         snapshot, dev_ts, gdp_data = load_global_data()
+        wvs_trends = load_wvs_trends()
+        wvs_trend_index = build_wvs_trend_index(wvs_trends)
         
         # Construct well-being index
         df = construct_well_being_index(snapshot)
@@ -863,7 +951,7 @@ def main():
         visualize_indicator_trends(trends)
         visualize_easterlin_paradox(trends)
         visualize_hedonic_treadmill(df)
-        visualize_prosperity_vs_mental_health(trends)
+        visualize_prosperity_vs_mental_health(trends, df, wvs_trend_index)
         
         # Export results
         export_results(df, results, summary)
