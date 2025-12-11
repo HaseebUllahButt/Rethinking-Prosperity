@@ -1,0 +1,20 @@
+1. Data Collection
+2. Exploratory data analysis to understand the raw data
+3. Data Processing and cleaning
+4. Exploratory Data analysis to understand the cleaned data
+5. Data Transformation & Reduction
+6. Exploratory Data Analysis to understand the international/world wide trends, reactions, outcomes, for economic growth and human life wellness. We learned different countries/regions react differently based on their cultures and norms
+7. Using these findings, dividing the country into five categories:
+	i. Ideal Cases: Countries where people have both institutional and societal support
+	ii. Institutional Buffer: Countries where people have institutional support but no/low societal support
+	iii. Societal Buffer: Countries where people have societal support but no/low institutional support
+	iv. No Institutional and No Societal Support: Countries that have neither
+	v. Transition States
+8. Based on these findings, we performed further data filtering and divided the datasets based on these categories
+9. Once the datasets for each category finalized, we identified the indicators for economic growth as well as human life wellness
+10. There were 1000's of indicators, so we divided the indicators into further categories. All economic indicators were categorized into one category called economic growth. all the human life wellness were categorized into categories like demographics, education, environment, health, living conditions, social, etc. 
+11. Each category had 100's of indicators. so, we performed PCA to have 2-10 PCs for each category
+12. After performing PCA, we performed EDA for all five categories of the countries.
+13. Once we performed the EDA, we exposed more in depth findings for each category of countries
+14. After all these steps, we created interactive visualizations to communicate the findings to the audience
+15. We also identified that there can be no universal indicator that can single handedly represent the human life wellness of a country. But, we found some potential candidates that seem to have a high correlation with human life wellness
