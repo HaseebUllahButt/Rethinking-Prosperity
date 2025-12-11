@@ -1,0 +1,758 @@
+[
+  {
+    "ISO3": "ABW",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "AFG",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "AGO",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "ALB",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "AND",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "ARG",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "ARM",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "AUS",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "AUT",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "AZE",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "BDI",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "BEL",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "BEN",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "BFA",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "BGD",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "BGR",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "BHS",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "BIH",
+    "Group": "Ideal (High Inst, High Soc)"
+  },
+  {
+    "ISO3": "BLR",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "BLZ",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "BMU",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "BOL",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "BRA",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "BRB",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "BRN",
+    "Group": "Ideal (High Inst, High Soc)"
+  },
+  {
+    "ISO3": "BTN",
+    "Group": "Ideal (High Inst, High Soc)"
+  },
+  {
+    "ISO3": "BWA",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "CAF",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "CAN",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "CHE",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "CHL",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "CHN",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "CIV",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "CMR",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "COD",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "COG",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "COL",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "COM",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "CRI",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "CUB",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "CYM",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "CYP",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "CZE",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "DEU",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "DJI",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "DOM",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "DZA",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "ECU",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "EGY",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "ESP",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "EST",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "ETH",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "FIN",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "FJI",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "FRA",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "GAB",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "GBR",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "GEO",
+    "Group": "Ideal (High Inst, High Soc)"
+  },
+  {
+    "ISO3": "GHA",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "GIN",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "GMB",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "GNB",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "GNQ",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "GRC",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "GTM",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "GUY",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "HKG",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "HND",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "HRV",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "HTI",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "HUN",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "IDN",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "IMN",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "IND",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "IRL",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "IRN",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "IRQ",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "ISR",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "ITA",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "JAM",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "JOR",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "JPN",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "KAZ",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "KEN",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "KGZ",
+    "Group": "Ideal (High Inst, High Soc)"
+  },
+  {
+    "ISO3": "KHM",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "KIR",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "KOR",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "KWT",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "LAO",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "LBN",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "LBR",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "LBY",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "LCA",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "LIE",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "LSO",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "LTU",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "LUX",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "LVA",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "MAC",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "MAR",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "MCO",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "MDA",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "MDG",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "MDV",
+    "Group": "Ideal (High Inst, High Soc)"
+  },
+  {
+    "ISO3": "MEX",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "MKD",
+    "Group": "Ideal (High Inst, High Soc)"
+  },
+  {
+    "ISO3": "MLI",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "MLT",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "MMR",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "MNE",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "MNG",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "MOZ",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "MRT",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "MUS",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "MWI",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "MYS",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "NAM",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "NCL",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "NER",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "NGA",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "NIC",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "NLD",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "NOR",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "NPL",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "NZL",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "OMN",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "PAK",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "PAN",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "PER",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "PHL",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "PLW",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "PNG",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "POL",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "PRI",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "PRK",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "PRT",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "PRY",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "PSE",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "PYF",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "QAT",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "ROU",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "RUS",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "RWA",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "SAU",
+    "Group": "Ideal (High Inst, High Soc)"
+  },
+  {
+    "ISO3": "SDN",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "SEN",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "SGP",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "SLE",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "SLV",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "SOM",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "SRB",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "SSD",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "STP",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "SUR",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "SVK",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "SVN",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "SWE",
+    "Group": "Nordic Paradox (Gradual Development)"
+  },
+  {
+    "ISO3": "SWZ",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "SXM",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "SYC",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "SYR",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "TCA",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "TCD",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "TGO",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "THA",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "TJK",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "TKM",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "TLS",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "TON",
+    "Group": "Ideal (High Inst, High Soc)"
+  },
+  {
+    "ISO3": "TTO",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "TUN",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "TUR",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "TUV",
+    "Group": "Ideal (High Inst, High Soc)"
+  },
+  {
+    "ISO3": "TWN",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "TZA",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "UGA",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "UKR",
+    "Group": "Developmental Strain (Compressed Modernization)"
+  },
+  {
+    "ISO3": "URY",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "USA",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "UZB",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "VEN",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "VNM",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "VUT",
+    "Group": "Ideal (High Inst, High Soc)"
+  },
+  {
+    "ISO3": "WSM",
+    "Group": "Ideal (High Inst, High Soc)"
+  },
+  {
+    "ISO3": "YEM",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "ZAF",
+    "Group": "High Cost Cap (Low Inst, Low Soc)"
+  },
+  {
+    "ISO3": "ZMB",
+    "Group": "Traditional (Low Inst, High Soc)"
+  },
+  {
+    "ISO3": "ZWE",
+    "Group": "Traditional (Low Inst, High Soc)"
+  }
+]

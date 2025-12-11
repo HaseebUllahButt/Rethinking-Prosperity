@@ -1,0 +1,32 @@
+{
+  "summary": {
+    "total_countries_analyzed": 189,
+    "total_indicators": 18,
+    "groups": 5,
+    "data_coverage": {
+      "countries_with_full_data": 5,
+      "data_completeness": 1.7
+    }
+  },
+  "key_findings": [
+    "GDP growth does not guarantee happiness or wellbeing",
+    "High Cost Capitalism trap affects developed nations",
+    "Traditional communities show resilience despite lower GDP",
+    "Nordic model achieves best balance of prosperity and wellbeing",
+    "Developmental strain affects emerging economies",
+    "Ideal countries demonstrate sustainable prosperity models",
+    "Economic inequality strongly correlates with mental health outcomes"
+  ],
+  "group_distribution": {
+    "Traditional (Low Inst, High Soc)": 83,
+    "High Cost Cap (Low Inst, Low Soc)": 50,
+    "Developmental Strain (Compressed Modernization)": 22,
+    "Nordic Paradox (Gradual Development)": 22,
+    "Ideal (High Inst, High Soc)": 12
+  },
+  "metadata": {
+    "analysis_framework": "Prosperity Paradox - examining relationship between economic growth and human wellbeing",
+    "data_timespan": "1950-2024",
+    "last_updated": "2024-12-12"
+  }
+}
