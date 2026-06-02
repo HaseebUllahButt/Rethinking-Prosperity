@@ -1,5 +1,9 @@
-*.xls
+﻿*.xls
 *.xlsx
 *.csv
 *.xls
 *.xlsx
+.venv
+*.json
+readme.md
+project-datasets-guide.md

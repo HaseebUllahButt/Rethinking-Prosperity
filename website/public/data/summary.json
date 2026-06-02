@@ -1,0 +1,17 @@
+{
+  "groups": {
+    "High Cost Cap (Low Inst, Low Soc)": "#d62728",
+    "Traditional (Low Inst, High Soc)": "#2ca02c",
+    "Nordic Paradox": "#1f77b4",
+    "Developmental Strain": "#ff7f0e",
+    "Ideal (High Inst, High Soc)": "#9467bd"
+  },
+  "total_countries": 189,
+  "data_prepared_at": "2025-12-12T03:21:53.885522",
+  "files_created": [
+    "groups.json",
+    "global.json",
+    "suicide.json",
+    "classification.json"
+  ]
+}

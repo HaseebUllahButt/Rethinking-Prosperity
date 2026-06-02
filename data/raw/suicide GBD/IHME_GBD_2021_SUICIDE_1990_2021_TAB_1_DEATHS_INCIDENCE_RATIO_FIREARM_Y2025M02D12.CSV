@@ -1,0 +1,221 @@
+measure_id,measure_name,location_id,location_name,sex_id,sex_name,age_group_name,age_group_id,cause_id,cause_name,metric_id,metric_name,year_id,val,upper,lower
+1,Deaths,1,Global,1,Male,all age,22,718,Self-harm,1,Number,2021,519010.0075,556335.9014,485179.527
+6,Incidence,1,Global,1,Male,all age,22,718,Self-harm,1,Number,2021,2213121.935,2592297.268,1858500.365
+,Incidence to Mortality Ratio,1,Global,1,Male,all age,22,718,Self-harm,,Ratio,2021,4.272236608,5.160681929,3.543199782
+1,Deaths,1,Global,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,50322.35367,62100.90645,40134.49749
+,Percent of Self-harm Deaths,1,Global,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,9.7011798,12.02704372,7.882126809
+1,Deaths,1,Global,2,female,all age,22,718,Self-harm,1,Number,2021,227369.2203,255093.1033,200467.762
+6,Incidence,1,Global,2,female,all age,22,718,Self-harm,1,Number,2021,3274643.553,3909137.404,2730869.041
+,Incidence to Mortality Ratio,1,Global,2,female,all age,22,718,Self-harm,,Ratio,2021,14.47349527,18.11148591,11.31486054
+1,Deaths,1,Global,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,6552.560184,8069.741025,5017.69068
+,Percent of Self-harm Deaths,1,Global,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,2.891490075,3.701292285,2.13278393
+1,Deaths,100,High-income North America,1,Male,all age,22,718,Self-harm,1,Number,2021,43061.02401,44383.80888,41685.02057
+6,Incidence,100,High-income North America,1,Male,all age,22,718,Self-harm,1,Number,2021,270189.3688,319461.3711,224147.4316
+,Incidence to Mortality Ratio,100,High-income North America,1,Male,all age,22,718,Self-harm,,Ratio,2021,6.276864757,7.520562042,5.180976563
+1,Deaths,100,High-income North America,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,22534.36884,23328.70376,21737.83107
+,Percent of Self-harm Deaths,100,High-income North America,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,52.33009869,52.82286923,51.75726012
+1,Deaths,100,High-income North America,2,female,all age,22,718,Self-harm,1,Number,2021,12375.98841,12793.97673,11914.69574
+6,Incidence,100,High-income North America,2,female,all age,22,718,Self-harm,1,Number,2021,379603.3752,449190.1997,315252.2655
+,Incidence to Mortality Ratio,100,High-income North America,2,female,all age,22,718,Self-harm,,Ratio,2021,30.68507667,36.50579479,25.24944262
+1,Deaths,100,High-income North America,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,3489.597818,3667.340603,3312.538648
+,Percent of Self-harm Deaths,100,High-income North America,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,28.19426793,28.8975407,27.49351648
+1,Deaths,96,Southern Latin America,1,Male,all age,22,718,Self-harm,1,Number,2021,6077.001057,6388.437846,5776.545204
+6,Incidence,96,Southern Latin America,1,Male,all age,22,718,Self-harm,1,Number,2021,34772.82329,38308.98495,31406.22409
+,Incidence to Mortality Ratio,96,Southern Latin America,1,Male,all age,22,718,Self-harm,,Ratio,2021,5.725582491,6.402210863,5.150454749
+1,Deaths,96,Southern Latin America,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,1031.320182,1101.454022,959.2849781
+,Percent of Self-harm Deaths,96,Southern Latin America,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,16.96867858,17.58921032,16.33435452
+1,Deaths,96,Southern Latin America,2,female,all age,22,718,Self-harm,1,Number,2021,1408.430019,1495.661861,1325.548585
+6,Incidence,96,Southern Latin America,2,female,all age,22,718,Self-harm,1,Number,2021,33673.75177,37778.68295,29713.76245
+,Incidence to Mortality Ratio,96,Southern Latin America,2,female,all age,22,718,Self-harm,,Ratio,2021,23.93477666,27.51710872,20.81951345
+1,Deaths,96,Southern Latin America,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,101.8863441,113.9966611,90.29671933
+,Percent of Self-harm Deaths,96,Southern Latin America,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,7.233590518,8.004585171,6.612912469
+1,Deaths,138,North Africa and Middle East,1,Male,all age,22,718,Self-harm,1,Number,2021,15485.86601,17904.47457,12846.80046
+6,Incidence,138,North Africa and Middle East,1,Male,all age,22,718,Self-harm,1,Number,2021,103006.0372,121722.0637,85574.22072
+,Incidence to Mortality Ratio,138,North Africa and Middle East,1,Male,all age,22,718,Self-harm,,Ratio,2021,6.704170302,8.596351131,5.257119485
+1,Deaths,138,North Africa and Middle East,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,1536.511092,2316.467109,678.0937978
+,Percent of Self-harm Deaths,138,North Africa and Middle East,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,9.911635594,15.73251671,4.72492871
+1,Deaths,138,North Africa and Middle East,2,female,all age,22,718,Self-harm,1,Number,2021,5709.703361,6872.701407,4370.649897
+6,Incidence,138,North Africa and Middle East,2,female,all age,22,718,Self-harm,1,Number,2021,134239.2704,163264.0451,109704.2917
+,Incidence to Mortality Ratio,138,North Africa and Middle East,2,female,all age,22,718,Self-harm,,Ratio,2021,23.82921199,32.19929378,17.93023045
+1,Deaths,138,North Africa and Middle East,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,277.1079398,420.6374283,124.7948327
+,Percent of Self-harm Deaths,138,North Africa and Middle East,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,4.858389695,7.265117424,2.310286796
+1,Deaths,70,Australasia,1,Male,all age,22,718,Self-harm,1,Number,2021,2961.382792,3122.027385,2782.876356
+6,Incidence,70,Australasia,1,Male,all age,22,718,Self-harm,1,Number,2021,14219.06739,15645.59614,12844.01557
+,Incidence to Mortality Ratio,70,Australasia,1,Male,all age,22,718,Self-harm,,Ratio,2021,4.805686765,5.368669628,4.306117663
+1,Deaths,70,Australasia,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,213.7794725,229.1729803,198.8222819
+,Percent of Self-harm Deaths,70,Australasia,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,7.218794312,7.524458715,6.920107747
+1,Deaths,70,Australasia,2,female,all age,22,718,Self-harm,1,Number,2021,939.9956103,981.8310995,892.2805389
+6,Incidence,70,Australasia,2,female,all age,22,718,Self-harm,1,Number,2021,18652.5984,20754.43378,16671.14111
+,Incidence to Mortality Ratio,70,Australasia,2,female,all age,22,718,Self-harm,,Ratio,2021,19.85448951,22.33701021,17.55811654
+1,Deaths,70,Australasia,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,6.673897144,7.51355591,6.007205391
+,Percent of Self-harm Deaths,70,Australasia,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,0.709715119,0.779820619,0.655002198
+1,Deaths,32,Central Asia,1,Male,all age,22,718,Self-harm,1,Number,2021,7089.472637,7772.507086,6430.235507
+6,Incidence,32,Central Asia,1,Male,all age,22,718,Self-harm,1,Number,2021,38128.01417,41556.90703,34834.28825
+,Incidence to Mortality Ratio,32,Central Asia,1,Male,all age,22,718,Self-harm,,Ratio,2021,5.39103599,6.130936822,4.682707992
+1,Deaths,32,Central Asia,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,178.3626177,201.5188722,160.5445469
+,Percent of Self-harm Deaths,32,Central Asia,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,2.51693976,2.767387992,2.330425733
+1,Deaths,32,Central Asia,2,female,all age,22,718,Self-harm,1,Number,2021,2133.08532,2390.435219,1891.500643
+6,Incidence,32,Central Asia,2,female,all age,22,718,Self-harm,1,Number,2021,36655.85356,41078.97006,32669.61278
+,Incidence to Mortality Ratio,32,Central Asia,2,female,all age,22,718,Self-harm,,Ratio,2021,17.2481742,20.21250202,14.52848675
+1,Deaths,32,Central Asia,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,9.252929732,10.72929803,8.181381023
+,Percent of Self-harm Deaths,32,Central Asia,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,0.434258376,0.497139107,0.393356464
+1,Deaths,65,High-income Asia Pacific,1,Male,all age,22,718,Self-harm,1,Number,2021,25555.69552,26765.97024,21484.44299
+6,Incidence,65,High-income Asia Pacific,1,Male,all age,22,718,Self-harm,1,Number,2021,127255.5205,147566.9954,107773.5879
+,Incidence to Mortality Ratio,65,High-income Asia Pacific,1,Male,all age,22,718,Self-harm,,Ratio,2021,4.99068758,6.19918493,4.173354006
+1,Deaths,65,High-income Asia Pacific,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,20.36845998,31.30190997,15.05352803
+,Percent of Self-harm Deaths,65,High-income Asia Pacific,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,0.079721569,0.121975177,0.060990188
+1,Deaths,65,High-income Asia Pacific,2,female,all age,22,718,Self-harm,1,Number,2021,10520.27073,11321.47377,8812.091048
+6,Incidence,65,High-income Asia Pacific,2,female,all age,22,718,Self-harm,1,Number,2021,177507.3383,201346.6808,155637.68
+,Incidence to Mortality Ratio,65,High-income Asia Pacific,2,female,all age,22,718,Self-harm,,Ratio,2021,16.93082705,20.40699407,14.494063
+1,Deaths,65,High-income Asia Pacific,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,1.90216148,2.37542498,1.522328978
+,Percent of Self-harm Deaths,65,High-income Asia Pacific,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,0.018064903,0.021821111,0.015672885
+1,Deaths,73,Western Europe,1,Male,all age,22,718,Self-harm,1,Number,2021,34392.92384,35862.25719,32848.10821
+6,Incidence,73,Western Europe,1,Male,all age,22,718,Self-harm,1,Number,2021,145195.3884,157680.9767,132214.7794
+,Incidence to Mortality Ratio,73,Western Europe,1,Male,all age,22,718,Self-harm,,Ratio,2021,4.223968911,4.660105644,3.828580116
+1,Deaths,73,Western Europe,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,4300.486209,4589.20471,4016.38416
+,Percent of Self-harm Deaths,73,Western Europe,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,12.50099448,12.90261071,12.12241795
+1,Deaths,73,Western Europe,2,female,all age,22,718,Self-harm,1,Number,2021,10945.79528,11420.37893,10199.70338
+6,Incidence,73,Western Europe,2,female,all age,22,718,Self-harm,1,Number,2021,170229.2847,189227.8371,151380.9389
+,Incidence to Mortality Ratio,73,Western Europe,2,female,all age,22,718,Self-harm,,Ratio,2021,15.56544606,17.69926105,13.76709083
+1,Deaths,73,Western Europe,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,170.5602083,182.3089708,158.866637
+,Percent of Self-harm Deaths,73,Western Europe,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,1.558317898,1.636929524,1.483146382
+1,Deaths,9,Southeast Asia,1,Male,all age,22,718,Self-harm,1,Number,2021,25385.52903,29513.55832,21365.60719
+6,Incidence,9,Southeast Asia,1,Male,all age,22,718,Self-harm,1,Number,2021,134452.3538,157263.0647,113480.5392
+,Incidence to Mortality Ratio,9,Southeast Asia,1,Male,all age,22,718,Self-harm,,Ratio,2021,5.33629095,6.698871749,4.206583793
+1,Deaths,9,Southeast Asia,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,735.3746065,1379.109445,330.3933688
+,Percent of Self-harm Deaths,9,Southeast Asia,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,2.89185665,5.414549026,1.377343738
+1,Deaths,9,Southeast Asia,2,female,all age,22,718,Self-harm,1,Number,2021,8200.925503,10449.38525,6672.632407
+6,Incidence,9,Southeast Asia,2,female,all age,22,718,Self-harm,1,Number,2021,124066.608,148248.3182,103146.8094
+,Incidence to Mortality Ratio,9,Southeast Asia,2,female,all age,22,718,Self-harm,,Ratio,2021,15.31198112,19.59941446,11.16710053
+1,Deaths,9,Southeast Asia,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,34.83710082,69.36197903,19.03383036
+,Percent of Self-harm Deaths,9,Southeast Asia,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,0.425434175,0.865716458,0.23697637
+1,Deaths,159,South Asia,1,Male,all age,22,718,Self-harm,1,Number,2021,130842.9782,148652.1527,112341.4097
+6,Incidence,159,South Asia,1,Male,all age,22,718,Self-harm,1,Number,2021,491355.9261,602867.3776,388117.1314
+,Incidence to Mortality Ratio,159,South Asia,1,Male,all age,22,718,Self-harm,,Ratio,2021,3.782199576,4.957389838,2.919799513
+1,Deaths,159,South Asia,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,11059.05832,20856.32363,4448.066974
+,Percent of Self-harm Deaths,159,South Asia,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,8.444193877,15.48460852,3.576262836
+1,Deaths,159,South Asia,2,female,all age,22,718,Self-harm,1,Number,2021,81606.10449,94861.14995,63230.34756
+6,Incidence,159,South Asia,2,female,all age,22,718,Self-harm,1,Number,2021,1229896.129,1526592.524,975291.037
+,Incidence to Mortality Ratio,159,South Asia,2,female,all age,22,718,Self-harm,,Ratio,2021,15.22524606,20.69163386,11.40727114
+1,Deaths,159,South Asia,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,1151.102611,2220.581563,364.8096675
+,Percent of Self-harm Deaths,159,South Asia,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,1.412533396,2.638650851,0.474785104
+1,Deaths,56,Eastern Europe,1,Male,all age,22,718,Self-harm,1,Number,2021,39554.19895,43521.14374,35695.00343
+6,Incidence,56,Eastern Europe,1,Male,all age,22,718,Self-harm,1,Number,2021,204430.251,242802.9247,169150.3831
+,Incidence to Mortality Ratio,56,Eastern Europe,1,Male,all age,22,718,Self-harm,,Ratio,2021,5.178684775,6.188552491,4.179212261
+1,Deaths,56,Eastern Europe,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,1432.787137,1599.779924,1282.533685
+,Percent of Self-harm Deaths,56,Eastern Europe,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,3.621403647,3.725144259,3.527443956
+1,Deaths,56,Eastern Europe,2,female,all age,22,718,Self-harm,1,Number,2021,9095.370562,10175.06108,8179.476198
+6,Incidence,56,Eastern Europe,2,female,all age,22,718,Self-harm,1,Number,2021,132827.1538,156750.1769,110825.7896
+,Incidence to Mortality Ratio,56,Eastern Europe,2,female,all age,22,718,Self-harm,,Ratio,2021,14.64969039,18.03395746,11.80589151
+1,Deaths,56,Eastern Europe,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,25.65778053,29.33484597,22.55371767
+,Percent of Self-harm Deaths,56,Eastern Europe,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,0.281991331,0.297160331,0.270365412
+1,Deaths,42,Central Europe,1,Male,all age,22,718,Self-harm,1,Number,2021,12817.48393,13640.03629,11884.35992
+6,Incidence,42,Central Europe,1,Male,all age,22,718,Self-harm,1,Number,2021,58826.54791,65541.91445,52343.35769
+,Incidence to Mortality Ratio,42,Central Europe,1,Male,all age,22,718,Self-harm,,Ratio,2021,4.596256351,5.280421634,4.009990858
+1,Deaths,42,Central Europe,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,768.2241826,952.6544394,606.4485632
+,Percent of Self-harm Deaths,42,Central Europe,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,5.991289578,7.432890413,4.738086165
+1,Deaths,42,Central Europe,2,female,all age,22,718,Self-harm,1,Number,2021,2879.445068,3172.585572,2614.357535
+6,Incidence,42,Central Europe,2,female,all age,22,718,Self-harm,1,Number,2021,41875.88135,47258.64286,36931.78242
+,Incidence to Mortality Ratio,42,Central Europe,2,female,all age,22,718,Self-harm,,Ratio,2021,14.57989764,16.95359295,12.40466069
+1,Deaths,42,Central Europe,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,30.73895028,45.19430049,22.50161551
+,Percent of Self-harm Deaths,42,Central Europe,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,1.067550574,1.524258406,0.785705311
+1,Deaths,21,Oceania,1,Male,all age,22,718,Self-harm,1,Number,2021,470.9146659,561.0476673,397.832187
+6,Incidence,21,Oceania,1,Male,all age,22,718,Self-harm,1,Number,2021,2918.964993,3580.817697,2324.76693
+,Incidence to Mortality Ratio,21,Oceania,1,Male,all age,22,718,Self-harm,,Ratio,2021,6.256448555,7.994683501,4.481379017
+1,Deaths,21,Oceania,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,21.79477188,34.92711399,7.224587421
+,Percent of Self-harm Deaths,21,Oceania,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,4.631797778,7.081806373,1.604263315
+1,Deaths,21,Oceania,2,female,all age,22,718,Self-harm,1,Number,2021,187.4432777,281.9481157,148.417704
+6,Incidence,21,Oceania,2,female,all age,22,718,Self-harm,1,Number,2021,2400.032392,2951.235443,1968.678101
+,Incidence to Mortality Ratio,21,Oceania,2,female,all age,22,718,Self-harm,,Ratio,2021,13.11746806,17.16747547,7.991886022
+1,Deaths,21,Oceania,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,0.092116741,0.236116849,0.037540598
+,Percent of Self-harm Deaths,21,Oceania,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,0.049804447,0.131051898,0.020137969
+1,Deaths,199,Western Sub-Saharan Africa,1,Male,all age,22,718,Self-harm,1,Number,2021,19453.70649,23090.31607,15556.02745
+6,Incidence,199,Western Sub-Saharan Africa,1,Male,all age,22,718,Self-harm,1,Number,2021,58403.13803,69418.6698,48118.64942
+,Incidence to Mortality Ratio,199,Western Sub-Saharan Africa,1,Male,all age,22,718,Self-harm,,Ratio,2021,3.042565145,4.040461163,2.33340889
+1,Deaths,199,Western Sub-Saharan Africa,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,1127.851566,1986.155667,305.6360592
+,Percent of Self-harm Deaths,199,Western Sub-Saharan Africa,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,5.754140383,9.414410143,1.847033996
+1,Deaths,199,Western Sub-Saharan Africa,2,female,all age,22,718,Self-harm,1,Number,2021,5558.9866,7215.707018,3715.57262
+6,Incidence,199,Western Sub-Saharan Africa,2,female,all age,22,718,Self-harm,1,Number,2021,61727.01407,75486.06302,50234.21591
+,Incidence to Mortality Ratio,199,Western Sub-Saharan Africa,2,female,all age,22,718,Self-harm,,Ratio,2021,11.39838417,17.29478529,8.185509708
+1,Deaths,199,Western Sub-Saharan Africa,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,216.6576975,320.1937287,100.6246832
+,Percent of Self-harm Deaths,199,Western Sub-Saharan Africa,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,3.908730565,5.60222913,2.08444592
+1,Deaths,120,Andean Latin America,1,Male,all age,22,718,Self-harm,1,Number,2021,2457.714963,2886.523973,1978.621133
+6,Incidence,120,Andean Latin America,1,Male,all age,22,718,Self-harm,1,Number,2021,6128.983701,7096.160678,5172.033496
+,Incidence to Mortality Ratio,120,Andean Latin America,1,Male,all age,22,718,Self-harm,,Ratio,2021,2.516910667,3.261275444,1.964548306
+1,Deaths,120,Andean Latin America,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,131.4474247,178.6867814,87.24729634
+,Percent of Self-harm Deaths,120,Andean Latin America,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,5.339822767,7.246167052,3.72608192
+1,Deaths,120,Andean Latin America,2,female,all age,22,718,Self-harm,1,Number,2021,783.4706307,955.7108729,608.3635398
+6,Incidence,120,Andean Latin America,2,female,all age,22,718,Self-harm,1,Number,2021,8585.966881,9949.938956,7370.040531
+,Incidence to Mortality Ratio,120,Andean Latin America,2,female,all age,22,718,Self-harm,,Ratio,2021,11.11145824,14.81297067,8.303731892
+1,Deaths,120,Andean Latin America,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,10.56972239,15.77486645,5.380879874
+,Percent of Self-harm Deaths,120,Andean Latin America,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,1.345749602,1.936398774,0.762332896
+1,Deaths,5,East Asia,1,Male,all age,22,718,Self-harm,1,Number,2021,81652.53255,104352.0091,64384.62063
+6,Incidence,5,East Asia,1,Male,all age,22,718,Self-harm,1,Number,2021,364174.2612,435230.8466,299171.6699
+,Incidence to Mortality Ratio,5,East Asia,1,Male,all age,22,718,Self-harm,,Ratio,2021,4.529725859,6.168396645,3.340576523
+1,Deaths,5,East Asia,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,71.1296041,127.1624272,36.30352989
+,Percent of Self-harm Deaths,5,East Asia,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,0.087255718,0.145815558,0.045758267
+1,Deaths,5,East Asia,2,female,all age,22,718,Self-harm,1,Number,2021,55514.12049,74376.8101,43248.86673
+6,Incidence,5,East Asia,2,female,all age,22,718,Self-harm,1,Number,2021,570895.5081,675714.4256,475329.3724
+,Incidence to Mortality Ratio,5,East Asia,2,female,all age,22,718,Self-harm,,Ratio,2021,10.50365292,13.87153703,7.211955323
+1,Deaths,5,East Asia,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,8.329556274,18.73901837,4.80151157
+,Percent of Self-harm Deaths,5,East Asia,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,0.015049247,0.029585964,0.008233307
+1,Deaths,124,Central Latin America,1,Male,all age,22,718,Self-harm,1,Number,2021,14008.37612,15566.65609,12567.11194
+6,Incidence,124,Central Latin America,1,Male,all age,22,718,Self-harm,1,Number,2021,29848.97402,36101.97353,24260.69676
+,Incidence to Mortality Ratio,124,Central Latin America,1,Male,all age,22,718,Self-harm,,Ratio,2021,2.13841347,2.673177651,1.669040668
+1,Deaths,124,Central Latin America,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,1888.55492,2175.771996,1634.99135
+,Percent of Self-harm Deaths,124,Central Latin America,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,13.47123843,14.40905999,12.60866971
+1,Deaths,124,Central Latin America,2,female,all age,22,718,Self-harm,1,Number,2021,3165.700976,3540.717077,2780.422906
+6,Incidence,124,Central Latin America,2,female,all age,22,718,Self-harm,1,Number,2021,31183.49641,37858.14164,25194.34667
+,Incidence to Mortality Ratio,124,Central Latin America,2,female,all age,22,718,Self-harm,,Ratio,2021,9.894063492,12.26465776,7.670637611
+1,Deaths,124,Central Latin America,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,155.8165795,181.8753003,130.9880912
+,Percent of Self-harm Deaths,124,Central Latin America,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,4.918605944,5.324273446,4.45945466
+1,Deaths,192,Southern Sub-Saharan Africa,1,Male,all age,22,718,Self-harm,1,Number,2021,10005.50559,11499.44188,8625.896247
+6,Incidence,192,Southern Sub-Saharan Africa,1,Male,all age,22,718,Self-harm,1,Number,2021,30397.23562,37644.09073,23644.17853
+,Incidence to Mortality Ratio,192,Southern Sub-Saharan Africa,1,Male,all age,22,718,Self-harm,,Ratio,2021,3.057968995,4.135888259,2.297963628
+1,Deaths,192,Southern Sub-Saharan Africa,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,357.0129482,595.7675054,123.0093769
+,Percent of Self-harm Deaths,192,Southern Sub-Saharan Africa,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,3.552499368,6.01515805,1.269787045
+1,Deaths,192,Southern Sub-Saharan Africa,2,female,all age,22,718,Self-harm,1,Number,2021,2554.210923,3167.787641,1974.85852
+6,Incidence,192,Southern Sub-Saharan Africa,2,female,all age,22,718,Self-harm,1,Number,2021,22551.93461,27840.40719,17888.67456
+,Incidence to Mortality Ratio,192,Southern Sub-Saharan Africa,2,female,all age,22,718,Self-harm,,Ratio,2021,8.962041669,12.24566799,6.271722392
+1,Deaths,192,Southern Sub-Saharan Africa,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,65.8829939,119.0406706,23.10742535
+,Percent of Self-harm Deaths,192,Southern Sub-Saharan Africa,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,2.584026025,4.512189415,0.932190538
+1,Deaths,174,Eastern Sub-Saharan Africa,1,Male,all age,22,718,Self-harm,1,Number,2021,22048.61508,27038.75666,18858.32531
+6,Incidence,174,Eastern Sub-Saharan Africa,1,Male,all age,22,718,Self-harm,1,Number,2021,53355.20298,63492.40533,44083.27816
+,Incidence to Mortality Ratio,174,Eastern Sub-Saharan Africa,1,Male,all age,22,718,Self-harm,,Ratio,2021,2.442906501,3.093448196,1.829909413
+1,Deaths,174,Eastern Sub-Saharan Africa,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,1012.466251,1945.750407,356.835879
+,Percent of Self-harm Deaths,174,Eastern Sub-Saharan Africa,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,4.563673183,8.505227983,1.66850334
+1,Deaths,174,Eastern Sub-Saharan Africa,2,female,all age,22,718,Self-harm,1,Number,2021,6536.162849,8145.700304,5222.480973
+6,Incidence,174,Eastern Sub-Saharan Africa,2,female,all age,22,718,Self-harm,1,Number,2021,53631.66677,65577.46416,43740.16712
+,Incidence to Mortality Ratio,174,Eastern Sub-Saharan Africa,2,female,all age,22,718,Self-harm,,Ratio,2021,8.324452023,11.24906344,6.013541183
+1,Deaths,174,Eastern Sub-Saharan Africa,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,472.5925167,875.1071098,182.9719471
+,Percent of Self-harm Deaths,174,Eastern Sub-Saharan Africa,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,7.244107716,12.56213553,3.006504052
+1,Deaths,104,Caribbean,1,Male,all age,22,718,Self-harm,1,Number,2021,3423.770764,3860.602667,2990.478529
+6,Incidence,104,Caribbean,1,Male,all age,22,718,Self-harm,1,Number,2021,6112.65853,6749.75173,5434.333104
+,Incidence to Mortality Ratio,104,Caribbean,1,Male,all age,22,718,Self-harm,,Ratio,2021,1.794076099,2.121089078,1.514428941
+1,Deaths,104,Caribbean,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,198.68856,284.5965887,130.1995972
+,Percent of Self-harm Deaths,104,Caribbean,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,5.797063571,8.117960476,4.054235923
+1,Deaths,104,Caribbean,2,female,all age,22,718,Self-harm,1,Number,2021,950.9412955,1118.828964,793.6286002
+6,Incidence,104,Caribbean,2,female,all age,22,718,Self-harm,1,Number,2021,7846.612244,9058.85011,6781.848651
+,Incidence to Mortality Ratio,104,Caribbean,2,female,all age,22,718,Self-harm,,Ratio,2021,8.318659762,10.36395089,6.544101659
+1,Deaths,104,Caribbean,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,23.75585258,31.91268917,14.74307805
+,Percent of Self-harm Deaths,104,Caribbean,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,2.506138828,3.433062699,1.521793685
+1,Deaths,167,Central Sub-Saharan Africa,1,Male,all age,22,718,Self-harm,1,Number,2021,8539.610573,11753.84712,6455.355693
+6,Incidence,167,Central Sub-Saharan Africa,1,Male,all age,22,718,Self-harm,1,Number,2021,20215.09989,23553.37754,16922.22057
+,Incidence to Mortality Ratio,167,Central Sub-Saharan Africa,1,Male,all age,22,718,Self-harm,,Ratio,2021,2.423478094,3.348576603,1.651481491
+1,Deaths,167,Central Sub-Saharan Africa,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,332.6526217,780.5601684,105.8821679
+,Percent of Self-harm Deaths,167,Central Sub-Saharan Africa,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,3.817940279,7.726403277,1.412426539
+1,Deaths,167,Central Sub-Saharan Africa,2,female,all age,22,718,Self-harm,1,Number,2021,2476.451624,3641.817771,1703.103191
+6,Incidence,167,Central Sub-Saharan Africa,2,female,all age,22,718,Self-harm,1,Number,2021,16662.96757,20404.27091,13671.27492
+,Incidence to Mortality Ratio,167,Central Sub-Saharan Africa,2,female,all age,22,718,Self-harm,,Ratio,2021,6.958099642,9.90226926,4.277991877
+1,Deaths,167,Central Sub-Saharan Africa,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,152.9570122,308.9305631,54.05373678
+,Percent of Self-harm Deaths,167,Central Sub-Saharan Africa,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,6.207296884,12.4322377,2.445656676
+1,Deaths,134,Tropical Latin America,1,Male,all age,22,718,Self-harm,1,Number,2021,13725.7048,14278.00917,13216.2734
+6,Incidence,134,Tropical Latin America,1,Male,all age,22,718,Self-harm,1,Number,2021,19736.11757,24348.81895,15530.92716
+,Incidence to Mortality Ratio,134,Tropical Latin America,1,Male,all age,22,718,Self-harm,,Ratio,2021,1.438435485,1.785817872,1.125065753
+1,Deaths,134,Tropical Latin America,1,Male,all age,22,721,Self-harm by firearm,1,Number,2021,1370.11388,1433.037952,1301.218421
+,Percent of Self-harm Deaths,134,Tropical Latin America,1,Male,all age,22,721,Self-harm by firearm,2,Percent,2021,9.982832468,10.37020104,9.607942
+1,Deaths,134,Tropical Latin America,2,female,all age,22,718,Self-harm,1,Number,2021,3826.617231,3978.116717,3655.982817
+6,Incidence,134,Tropical Latin America,2,female,all age,22,718,Self-harm,1,Number,2021,19931.10996,23859.27825,16031.50486
+,Incidence to Mortality Ratio,134,Tropical Latin America,2,female,all age,22,718,Self-harm,,Ratio,2021,5.211549398,6.321453318,4.185818714
+1,Deaths,134,Tropical Latin America,2,female,all age,22,721,Self-harm by firearm,1,Number,2021,146.5883955,158.2136162,135.297494
+,Percent of Self-harm Deaths,134,Tropical Latin America,2,female,all age,22,721,Self-harm by firearm,2,Percent,2021,3.830262624,4.02816482,3.609745538
