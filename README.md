@@ -1,18 +1,27 @@
 # Rethinking Prosperity
 
-When national income grows, what changes at home? This project compares economic growth with household debt, family life, social support and mental health across countries.
+When national income grows, do people feel better? This project follows income, feelings, social ties, health and money problems in 217 countries from 1960 to 2024.
 
-[Explore the charts](https://dv-proejct.vercel.app/) · [Browse the analyses](Complete) · [Read the methods](Analysis/Global/README.md)
+[Open the website](https://rethinking-prosperity.130-210-33-163.sslip.io) · [Read the paper (PDF)](paper/paper.pdf) · [Word version](paper/paper.docx) · [Website code](https://github.com/HaseebUllahButt/Rethinking-Prosperity-Site)
 
-![Rethinking Prosperity opening slide](docs/preview.png)
+![One arrow for each country, from its first years to its last](docs/preview.png)
 
 ## The finding
 
+Inside a country, richer years go with fewer suicides, higher life satisfaction and more social support. But daily worry, sadness and anger rose in 79 of the 126 countries whose income grew. They rose even at the same income, and much more outside high-income countries.
+
 ![Negative feelings and social support in the same countries, 2008 to 2023](paper/figures/fig2_shared_trend.png)
 
-Inside a country, richer years go with fewer suicides, higher life satisfaction and more social support. But daily worry, sadness and anger rose in 79 of the 126 countries whose income grew. The rise is separate from growth and much larger outside high-income countries.
+These are links between measures. They do not prove cause and effect.
 
-[Read the paper (PDF)](paper/paper.pdf) · [Word version](paper/paper.docx) · [Analysis plan](paper/ANALYSIS_PLAN.md) · [All results](results)
+## Where things are
+
+- [data/panel.csv](data/panel.csv): one row for each country and year.
+- [data/SOURCES.csv](data/SOURCES.csv): each source file with its publisher, address and checksum.
+- [data/COVERAGE.csv](data/COVERAGE.csv): the countries and years behind each measure.
+- [results](results): every test.
+- [paper](paper): the draft paper and the [analysis plan](paper/ANALYSIS_PLAN.md).
+- [pipeline](pipeline): the code, from download to paper.
 
 ## Rebuild everything
 
@@ -29,28 +38,6 @@ python pipeline/website.py ../Rethinking-Prosperity-Site/public/data   # data fo
 python -m pytest pipeline
 ```
 
-[data/SOURCES.csv](data/SOURCES.csv) lists each file with its publisher, address and checksum. [data/COVERAGE.csv](data/COVERAGE.csv) shows the countries and years behind each measure.
+## Authors
 
-## Read the charts
-
-![World GDP, GDP per person, country coverage and population from 1950 to 2022](Complete/GDP/outputs/1_global_economic_trends.png)
-
-Start with the top two panels. Total output and output per person both rose, but population also grew. The lower left panel shows why the first decades need care. Fewer countries reported data then.
-
-- Compare [GDP](Complete/GDP) with [income](Complete/GNI) and [wealth inequality](Complete/WealthInequality).
-- Review [OECD indicators](Complete/OECD) alongside [World Values Survey responses](Complete/WVS).
-- Check the [country grouping method](Complete/PCA) before comparing groups.
-
-The project draws on the Maddison Project, World Bank, WHO, OECD, UN and World Values Survey. Years and country coverage vary by indicator. These comparisons show associations. They cannot establish cause and effect.
-
-## Run the dashboard
-
-The [website](website) includes its [chart data](website/public/data). Use Node.js and npm.
-
-```bash
-cd website
-npm ci
-npm run dev
-```
-
-Open the address that Vite prints. Visit `/global` for worldwide trends or `/groups` to compare country groups. See the [website guide](website/README.md) to refresh the data.
+Haseeb Ullah Butt, Salar Khan, Huda Noor and Ahmed Roshan.
