@@ -19,6 +19,7 @@ These are links between measures. They do not prove cause and effect.
 - [data/panel.csv](data/panel.csv): one row for each country and year.
 - [data/SOURCES.csv](data/SOURCES.csv): each source file with its publisher, address and checksum.
 - [data/COVERAGE.csv](data/COVERAGE.csv): the countries and years behind each measure.
+- [data/REMOVED.csv](data/REMOVED.csv): every value we took out, with the reason.
 - [results](results): every test.
 - [paper](paper): the draft paper and the [analysis plan](paper/ANALYSIS_PLAN.md).
 - [pipeline](pipeline): the code, from download to paper.

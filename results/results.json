@@ -424,6 +424,16 @@
   },
   {
    "outcome": "log_suicide",
+   "check": "region by year effects",
+   "effect": -9.846334670116061,
+   "low": -17.669328698521074,
+   "high": -2.023340641711046,
+   "p": 0.013924544613815162,
+   "rows": 4265,
+   "countries": 179
+  },
+  {
+   "outcome": "log_suicide",
    "check": "leave one country out",
    "effect": -8.95925792710526,
    "low": -10.473451175676566,
@@ -492,6 +502,16 @@
    "p": 1.027716011420858e-05,
    "rows": 2193,
    "countries": 143
+  },
+  {
+   "outcome": "life_satisfaction",
+   "check": "region by year effects",
+   "effect": 0.8547663051139619,
+   "low": 0.52581368045019,
+   "high": 1.183718929777734,
+   "p": 8.523514767273322e-07,
+   "rows": 2297,
+   "countries": 154
   },
   {
    "outcome": "life_satisfaction",
@@ -566,6 +586,16 @@
   },
   {
    "outcome": "social_support",
+   "check": "region by year effects",
+   "effect": 6.255727978112338,
+   "low": 2.7336700121846866,
+   "high": 9.777785944039989,
+   "p": 0.0005910247627583936,
+   "rows": 2286,
+   "countries": 154
+  },
+  {
+   "outcome": "social_support",
    "check": "leave one country out",
    "effect": 7.3683381167472355,
    "low": 6.795642733627942,
@@ -634,6 +664,16 @@
    "p": 0.18463441964264016,
    "rows": 349,
    "countries": 85
+  },
+  {
+   "outcome": "trust",
+   "check": "region by year effects",
+   "effect": -4.316488847632223,
+   "low": -9.168739717532409,
+   "high": 0.5357620222679649,
+   "p": 0.08056500845442553,
+   "rows": 367,
+   "countries": 91
   },
   {
    "outcome": "trust",
@@ -708,6 +748,16 @@
   },
   {
    "outcome": "negative_affect",
+   "check": "region by year effects",
+   "effect": -5.223695348042,
+   "low": -8.923897038759337,
+   "high": -1.5234936573246625,
+   "p": 0.005959119461957553,
+   "rows": 2283,
+   "countries": 154
+  },
+  {
+   "outcome": "negative_affect",
    "check": "leave one country out",
    "effect": -4.951836898124822,
    "low": -5.503431852027039,
@@ -746,6 +796,26 @@
    "p": 0.033068963879645676,
    "rows": 2071,
    "countries": 106
+  },
+  {
+   "outcome": "log_suicide",
+   "check": "countries with death records",
+   "effect": -8.073145038544316,
+   "low": -19.539042127105258,
+   "high": 3.3927520500166244,
+   "p": 0.16566514513596553,
+   "rows": 2574,
+   "countries": 108
+  },
+  {
+   "outcome": "log_suicide",
+   "check": "countries without death records",
+   "effect": -10.638672274825575,
+   "low": -19.0996979970121,
+   "high": -2.1776465526390494,
+   "p": 0.014472010839190712,
+   "rows": 1691,
+   "countries": 71
   },
   {
    "outcome": "log_suicide",
@@ -1561,6 +1631,64 @@
    "share_worse": 0.626984126984127,
    "shrank": 15,
    "shrank_and_worse": 14
+  }
+ ],
+ "long_full": [
+  {
+   "outcome": "log_suicide",
+   "effect": -9.729221927923907,
+   "low": -19.056657168419523,
+   "high": -0.4017866874282933,
+   "p": 0.041010825947333525,
+   "rows": 179,
+   "countries": 179,
+   "average_change_per_decade": -10.301335058284016,
+   "average_low": -13.113599065542617,
+   "average_high": -7.489071051025432,
+   "grew": 160,
+   "grew_and_worse": 39
+  },
+  {
+   "outcome": "life_satisfaction",
+   "effect": 0.6192524354252772,
+   "low": 0.1266427329799832,
+   "high": 1.1118621378705713,
+   "p": 0.01412890565305786,
+   "rows": 139,
+   "countries": 139,
+   "average_change_per_decade": 0.13471676016668013,
+   "average_low": 0.04697227715912937,
+   "average_high": 0.22246124317423072,
+   "grew": 125,
+   "grew_and_worse": 50
+  },
+  {
+   "outcome": "social_support",
+   "effect": 5.005254160686514,
+   "low": 1.0330836568895132,
+   "high": 8.977424664483513,
+   "p": 0.01390576586820833,
+   "rows": 139,
+   "countries": 139,
+   "average_change_per_decade": -1.0504310898605849,
+   "average_low": -1.9589704060094535,
+   "average_high": -0.1418917737117158,
+   "grew": 125,
+   "grew_and_worse": 79
+  },
+  {
+   "outcome": "negative_affect",
+   "effect": -2.7376960509231454,
+   "low": -7.646384737271124,
+   "high": 2.1709926354248332,
+   "p": 0.27202069880359847,
+   "rows": 139,
+   "countries": 139,
+   "average_change_per_decade": 3.1232244251986696,
+   "average_low": 2.0896117891764883,
+   "average_high": 4.156837061220847,
+   "grew": 125,
+   "grew_and_worse": 78
   }
  ],
  "groups": [
@@ -2408,6 +2536,46 @@
   },
   {
    "outcome": "negative_affect",
+   "sample": "poorest quarter at the start",
+   "effect": 12.248472345214555,
+   "low": 8.031710956590398,
+   "high": 16.465233733838712,
+   "p": 9.140871047028165e-06,
+   "rows": 540,
+   "countries": 40
+  },
+  {
+   "outcome": "negative_affect",
+   "sample": "second quarter at the start",
+   "effect": 6.453489951592916,
+   "low": 3.693510836178568,
+   "high": 9.213469067007264,
+   "p": 0.00011224965621733355,
+   "rows": 557,
+   "countries": 38
+  },
+  {
+   "outcome": "negative_affect",
+   "sample": "third quarter at the start",
+   "effect": 3.805771000795349,
+   "low": 2.247991605112169,
+   "high": 5.363550396478529,
+   "p": 6.972473582468604e-05,
+   "rows": 598,
+   "countries": 38
+  },
+  {
+   "outcome": "negative_affect",
+   "sample": "richest quarter at the start",
+   "effect": 1.3891732074550482,
+   "low": 0.3032427203478474,
+   "high": 2.4751036945622493,
+   "p": 0.015042458767744949,
+   "rows": 588,
+   "countries": 38
+  },
+  {
+   "outcome": "negative_affect",
    "sample": "weighted by population",
    "effect": 4.607113459765509,
    "low": 2.429886911161579,
@@ -2625,6 +2793,46 @@
    "p": 0.0173908725175951,
    "rows": 807,
    "countries": 51
+  },
+  {
+   "outcome": "social_support",
+   "sample": "poorest quarter at the start",
+   "effect": -7.731411759201059,
+   "low": -11.796960113321482,
+   "high": -3.6658634050806356,
+   "p": 0.0008486631271002805,
+   "rows": 540,
+   "countries": 40
+  },
+  {
+   "outcome": "social_support",
+   "sample": "second quarter at the start",
+   "effect": -3.259839865768005,
+   "low": -6.157368121214096,
+   "high": -0.36231161032191483,
+   "p": 0.02954753385877485,
+   "rows": 561,
+   "countries": 38
+  },
+  {
+   "outcome": "social_support",
+   "sample": "third quarter at the start",
+   "effect": -1.163339074567197,
+   "low": -3.550745881496638,
+   "high": 1.224067732362244,
+   "p": 0.3195204075467403,
+   "rows": 599,
+   "countries": 38
+  },
+  {
+   "outcome": "social_support",
+   "sample": "richest quarter at the start",
+   "effect": -1.570105287394412,
+   "low": -2.6510760979355794,
+   "high": -0.4891344768532442,
+   "p": 0.006868734386398324,
+   "rows": 586,
+   "countries": 38
   },
   {
    "outcome": "social_support",

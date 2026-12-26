@@ -4,6 +4,7 @@
 
 story.json   the numbers behind the story page (small, loaded first)
 series.json  every measure by country and year from 1990 (loaded by the Countries and Explore pages)
+charts.json  the Charts page (see charts.py)
 panel.csv, paper.pdf   the downloads
 
 Every number the site shows comes from data/panel.csv or results/.
@@ -17,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 import analyse
+from charts import charts
 
 ROOT = Path(__file__).resolve().parent.parent
 FIRST = 1990
@@ -76,6 +78,22 @@ OUTCOMES = ["life_satisfaction", "social_support", "negative_affect", "log_suici
 STRAINS = ["unemployment", "log_house_price", "household_debt", "gini", "wealth_top10"]
 
 
+# What a reader must know about one country's numbers. Shown on its page, and `short` on its arrow.
+NOTES = {
+    "PSE": {
+        "title": "Since October 2023",
+        "short": "The surveys ended before the war of October 2023.",
+        "text": "The last feelings survey that included Gaza ended the week before 7 October 2023. Gallup could not survey Gaza in 2024 or 2025. Most charts below do not show the war.",
+        "source": ["Gallup", "https://news.gallup.com/poll/695645/west-bank-east-jerusalem-palestinian-life-charts.aspx"],
+        "facts": [
+            ["Life expectancy in Gaza", "40.5 years", "October 2023 to September 2024. It was 75.5 before the war. The study's low and high cases give 44.4 and 36.1.", "The Lancet", "https://doi.org/10.1016/S0140-6736(24)02810-1"],
+            ["Unemployment", "79.7% in Gaza", "34.9% in the West Bank. October 2023 to September 2024.", "International Labour Organization", "https://www.ilo.org/resource/news/year-war-unemployment-surges-nearly-80-cent-and-gdp-contracts-almost-85"],
+            ["Size of the economy", "−84.7% in Gaza", "−21.7% in the West Bank. In the first year of the war.", "International Labour Organization", "https://www.ilo.org/resource/news/year-war-unemployment-surges-nearly-80-cent-and-gdp-contracts-almost-85"],
+        ],
+    },
+}
+
+
 def clean(v, digits=4):
     return None if v is None or pd.isna(v) else float(f"{float(v):.{digits}g}")
 
@@ -87,9 +105,11 @@ def pick(row, *names):
 def story(d, info):
     t = {n: pd.read_csv(ROOT / "results" / f"{n}.csv") for n in ("main", "shared_trend", "groups", "strain", "paradox", "fig2_series", "group_members")}
     c = analyse.changes(d, "negative_affect").rename(columns={"from": "since"})
+    asked = d.dropna(subset=["negative_affect", "log_gdp"]).groupby("code").year.agg(["min", "max"])
     moves = [{"c": r.code, "n": info.country[r.code], "i": r.income_group,
               "x0": clean(np.exp(r.start_income)), "x1": clean(np.exp(r.start_income + r.dx)),
-              "y0": clean(r.start), "y1": clean(r.start + r.dy), "from": round(r.since), "to": round(r.to)}
+              "y0": clean(r.start), "y1": clean(r.start + r.dy), "from": int(asked["min"][r.code]), "to": int(asked["max"][r.code]),
+              **({"note": NOTES[r.code]["short"]} if r.code in NOTES else {})}
              for r in c.itertuples()]
     grew = t["paradox"].set_index("outcome").loc["negative_affect"]
     assert len(moves) == grew.countries and sum(m["x1"] > m["x0"] and m["y1"] > m["y0"] for m in moves) == grew.grew_and_worse
@@ -127,7 +147,7 @@ def series(d, info):
             values = (s.set_index("year")[key] * times).reindex(range(s.year.min(), s.year.max() + 1))
             data[key][code] = [int(s.year.min()), *[clean(v, 3 if v and abs(v) < 1000 else 4) for v in values]]
     return {"first": FIRST, "last": int(d.year.max()),
-            "countries": {c: {"n": r.country, "r": r.region, "i": r.income_group} for c, r in info.sort_values("country").iterrows()},
+            "countries": {c: {"n": r.country, "r": r.region, "i": r.income_group, **({"note": {k: v for k, v in NOTES[c].items() if k != "short"}} if c in NOTES else {})} for c, r in info.sort_values("country").iterrows()},
             "measures": [{"key": k, "topic": t, "name": n, "unit": u, "digits": g, "good": b, "source": s} for k, t, n, u, g, b, s, _ in MEASURES],
             "data": data}
 
@@ -140,7 +160,7 @@ if __name__ == "__main__":
     # the World Bank also counts Afghanistan and Pakistan in this region
     d["region"] = d.region.replace("Middle East & North Africa", "Middle East, North Africa, Afghanistan & Pakistan")
     info = d.drop_duplicates("code").set_index("code")[["country", "region", "income_group"]]
-    for name, content in (("story", story(d, info)), ("series", series(d, info))):
+    for name, content in (("story", story(d, info)), ("series", series(d, info)), ("charts", charts(d, info))):
         text = json.dumps(content, separators=(",", ":"), allow_nan=False, ensure_ascii=False)
         (out / f"{name}.json").write_text(text)
         print(name, len(text) // 1000, "kB")

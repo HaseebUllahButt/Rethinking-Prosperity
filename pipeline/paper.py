@@ -19,7 +19,8 @@ R = json.loads((ROOT / "results" / "results.json").read_text())
 KEYS = {"main": ["outcome", "test"], "paradox": ["outcome"], "shared_trend": ["outcome", "sample"], "groups": ["outcome", "group"],
         "who_carries_it": ["outcome", "model", "term"], "checks": ["outcome", "check"], "own_trends": ["outcome"],
         "good_and_bad_years": ["outcome", "term"], "strain": ["outcome", "strain"],
-        "trend_checks": ["outcome", "sample"], "strain_surveyed": ["outcome"]}
+        "trend_checks": ["outcome", "sample"], "strain_surveyed": ["outcome"], "long_full": ["outcome"],
+        "by_income": ["outcome", "group"], "strain_joint": ["outcome", "term"]}
 NAMES = {"log_suicide": "Suicide rate (%)", "life_satisfaction": "Life satisfaction (0 to 10)", "social_support": "Social support (points)",
          "trust": "Trust (points)", "negative_affect": "Negative feelings (points)", "one_person_households": "One-person households (points)",
          "marriage_rate": "Marriages per 1,000", "divorce_rate": "Divorces per 1,000", "fertility": "Births per woman"}
@@ -50,6 +51,8 @@ def fill(match):
     digits, how = int(parts[2]), parts[3] if len(parts) > 3 else ""
     if parts[1] == "ci":
         return interval(r, digits)
+    if parts[1] == "raw":
+        return interval({"low": r["raw_low"], "high": r["raw_high"]}, digits)
     v = r[parts[1]]
     if parts[1] in ("p", "q") and v < 0.001:
         return "0.001 or less"

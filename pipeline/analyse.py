@@ -108,8 +108,11 @@ def changes(d, y, x="log_gdp", k=3, gap=8):
     return pd.DataFrame(rows)
 
 
-def long_change(d, y, x="log_gdp"):
+def long_change(d, y, x="log_gdp", full=False):
     c = changes(d, y, x)
+    if full:  # only countries with six or more observations, so both ends have three
+        n = d.dropna(subset=[y, x]).groupby("code").size()
+        c = c[c.code.map(n) >= 6]
     if len(c) < 20:
         return None
     # change per ten years, so countries with different spans can be compared
@@ -155,6 +158,9 @@ def checks(d):
         for name, (s, o) in versions.items():
             x = o.get("x", "log_gdp")
             out.append({"outcome": y, "check": name, **within(s, y, [x], o.get("year_effects", True))[x]})
+        # each region has its own world events, so countries are compared only with their neighbours
+        blocks = d.assign(year=pd.factorize(d.region + d.year.astype(str))[0])
+        out.append({"outcome": y, "check": "region by year effects", **within(blocks, y, ["log_gdp"])["log_gdp"]})
         s = usable(d, y, ["log_gdp"])
         drops = {c: within(s[s.code != c], y, ["log_gdp"])["log_gdp"]["effect"] for c in s.code.unique()}
         lo, hi = min(drops, key=drops.get), max(drops, key=drops.get)
@@ -163,6 +169,9 @@ def checks(d):
     out.append({"outcome": "log_suicide", "check": "registered deaths, 2000 on", **within(clean[clean.year >= 2000], "log_suicide_registered", ["log_gdp"])["log_gdp"]})
     out.append({"outcome": "log_suicide", "check": "registered deaths, 1990 on", **within(clean, "log_suicide_registered", ["log_gdp"])["log_gdp"]})
     out.append({"outcome": "log_suicide", "check": "WHO estimates, same countries as registered", **within(clean, "log_suicide", ["log_gdp"])["log_gdp"]})
+    recorded = set(clean[clean.year >= 2000].code)
+    for name, part in (("countries with death records", d[d.code.isin(recorded)]), ("countries without death records", d[~d.code.isin(recorded)])):
+        out.append({"outcome": "log_suicide", "check": name, **within(part, "log_suicide", ["log_gdp"])["log_gdp"]})
     out.append({"outcome": "log_suicide", "check": "plain rate per 100,000", **within(d, "suicide", ["log_gdp"])["log_gdp"]})
     return out
 
@@ -235,6 +244,18 @@ def paradox(d):
                                 "shrank": int((c.dx <= 0).sum()), "shrank_and_worse": int(c[c.dx <= 0].worse.sum())}]
     pd.concat(rows).to_csv(RESULTS / "country_changes.csv", index=False)
     return base
+
+
+def long_full(d):
+    """The long change with only the countries that have three separate observations at each end."""
+    out = []
+    for y, bad in (("log_suicide", 1), ("life_satisfaction", -1), ("social_support", -1), ("negative_affect", 1)):
+        n = d.dropna(subset=[y, "log_gdp"]).groupby("code").size()
+        c = changes(d, y)
+        c = c[c.code.map(n) >= 6]
+        grew = c[c.dx > 0]
+        out.append({"outcome": y, **long_change(d, y, full=True), "grew": len(grew), "grew_and_worse": int((grew.dy * bad > 0).sum())})
+    return out
 
 
 def groups(d):
@@ -325,6 +346,10 @@ def trend_checks(d):
     samples = {"all": d, "before 2020": d[d.year < 2020],
                **{f"without {r}": d[d.region != r] for r in regions}, **{f"only {r}": d[d.region == r] for r in regions if r != "North America"},
                **{g: d[d.income_group == g] for g in ("Low income", "Lower middle income", "Upper middle income", "High income")}}
+    # quarters by income in the first survey year, so later growth cannot move a country between groups
+    first = d.dropna(subset=["negative_affect", "log_gdp"]).sort_values("year").groupby("code").log_gdp.first()
+    quarter = d.code.map(pd.qcut(first, 4, labels=["poorest", "second", "third", "richest"]).astype(str))
+    samples |= {f"{q} quarter at the start": d[quarter == q] for q in ("poorest", "second", "third", "richest")}
     out = []
     for y in ("negative_affect", "social_support"):
         for name, s in samples.items():
@@ -397,7 +422,7 @@ def main():
     RESULTS.mkdir(exist_ok=True)
     d = load()
     found = {"main": main_table, "checks": checks, "strain": strain, "strain_surveyed": strain_surveyed, "strain_joint": strain_joint, "by_income": by_income,
-             "paradox": paradox, "groups": groups, "shared_trend": shared_trend, "trend_checks": trend_checks, "own_trends": own_trends,
+             "paradox": paradox, "long_full": long_full, "groups": groups, "shared_trend": shared_trend, "trend_checks": trend_checks, "own_trends": own_trends,
              "good_and_bad_years": good_and_bad_years, "who_carries_it": who_carries_it, "trends": world_trends}
     results = {}
     for name, f in found.items():
