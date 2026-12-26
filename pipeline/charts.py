@@ -181,9 +181,33 @@ def charts(d, info):
     z = lambda v: (v - v.mean()) / v.std()  # noqa: E731
     k["services"] = (z(k.public_health_spend) + z(k.corruption_control)) / 2
     size = k.group.value_counts()
-    out["groups"] = {"title": f"{size['Strong services, strong ties']} countries were strong on services and ties. {size['Weak services, weak ties']} were weak on both.",
-                     "text": "Public health spending and low corruption against having someone to count on, 2000 to 2010. The lines mark the middle country.",
+    # the four groups in the order of the chart: top left, top right, bottom left, bottom right
+    order = ["Weak services, strong ties", "Strong services, strong ties", "Weak services, weak ties", "Strong services, weak ties"]
+    mid = k.services.median(), k.social_support.median()
+    assert all((s in ("Strong services, strong ties", "Strong services, weak ties")) == (a >= mid[0]) and s.endswith("strong ties") == (b >= mid[1])
+               for s, a, b in zip(k.group, k.services, k.social_support))  # each group is one corner of the chart
+    later = {o: [result("groups", outcome=o, group=g) for g in order] for o in ("negative_affect", "log_suicide", "life_satisfaction")}
+    worst = max(later["negative_affect"], key=lambda r: r["change_per_decade"])
+    assert worst["group"] == "Weak services, weak ties" and worst["low"] > max(r["high"] for r in later["negative_affect"] if r is not worst)
+    out["groups"] = {"title": "Bad feelings rose most where services and ties were both weak",
+                     "text": "Services are public health spending and low corruption. Ties are having someone to count on. Countries are grouped by where they stood in 2000 to 2010. The weak group is also mostly poorer.",
+                     "groups": [[g, k.index[k.group == g].tolist()] for g in order],
+                     "later": [[label, unit, digits, good, [[clean(r["change_per_decade"]), clean(r["low"]), clean(r["high"]), r["countries"]] for r in later[o]]]
+                               for o, label, unit, digits, good in (("negative_affect", "Bad feelings", "points", 1, -1), ("log_suicide", "Suicide", "%", 0, -1), ("life_satisfaction", "Life satisfaction", "points out of 10", 2, 1))],
                      "dots": dots(k, "services", "social_support"), "middle": [clean(k.services.median()), clean(k.social_support.median())], "r": clean(k.services.corr(k.social_support), 2)}
+
+    people = json.loads((ROOT / "results" / "people.json").read_text())
+    whole = {r["test"]: r for r in people["links"]}
+    into, back = whole["money_worse"], whole["money_better"]
+    assert into["countries_above_zero"] == into["countries"] and back["countries_above_zero"] == 0 and into["clear"] and back["clear"]
+    views = []
+    for test, label in (("money_worse", "Into money trouble"), ("money_better", "Out of money trouble"), ("job_lost", "Lost a job"), ("job_found", "Found a job"), ("support_fell", "Less support")):
+        rows = sorted((r for r in people["countries"] if r["test"] == test), key=lambda r: -abs(r["effect"]) if np.sign(r["effect"]) == np.sign(whole[test]["effect"]) else abs(r["effect"]))
+        views.append([label, [clean(whole[test][v]) for v in ("effect", "low", "high")],
+                      [[r["code"], clean(r["effect"]), clean(r["effect"] - 1.96 * r["se"]), clean(r["effect"] + 1.96 * r["se"]), r["people"]] for r in rows]])
+    out["money"] = {"title": f"People felt worse when money got harder, in all {into['countries']} places",
+                    "text": f"{people['size'][0]['people_both']:,} people answered twice, about a year apart. It can run both ways: distressed people were also more likely to fall into money trouble later.",
+                    "views": views}
 
     # everything together
     c = d[d.year.between(2015, 2023)].groupby("code")[list(MATRIX)].mean().corr(min_periods=30)
