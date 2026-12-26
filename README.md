@@ -25,6 +25,7 @@ python pipeline/build.py      # one row per country and year, in data/panel.csv
 python pipeline/analyse.py    # every test, in results/
 python pipeline/figures.py
 python pipeline/paper.py      # needs pandoc and typst
+python pipeline/website.py ../DV-Project/public/site.json   # slides for the website
 python -m pytest pipeline
 ```
 

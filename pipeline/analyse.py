@@ -236,7 +236,7 @@ def groups(d):
     label = {(True, True): "Strong services, strong ties", (True, False): "Strong services, weak ties",
              (False, True): "Weak services, strong ties", (False, False): "Weak services, weak ties"}
     start["group"] = [label[(p, t)] for p, t in zip(start.public, start.ties)]
-    start.to_csv(RESULTS / "groups.csv")
+    start.to_csv(RESULTS / "group_members.csv")
     out = []
     for y in ["log_suicide", "life_satisfaction", "negative_affect", "trust"]:
         c = changes(d, y).merge(start.group.rename("group"), left_on="code", right_index=True)
