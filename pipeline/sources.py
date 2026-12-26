@@ -16,6 +16,9 @@ SOURCES = {
     "WDI_CSV.zip": ("https://databank.worldbank.org/data/download/WDI_CSV.zip", "World Bank, World Development Indicators", "All World Bank indicators"),
     "wgi_corruption.json": ("https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_CC.EST?format=json&per_page=20000&source=3", "World Bank, Worldwide Governance Indicators", "Control of corruption"),
     "wb_unemployment_national.json": ("https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.NE.ZS?format=json&per_page=20000", "World Bank, World Development Indicators", "Unemployment from national surveys, used to find the years with real records"),
+    # conflict and food prices
+    "ucdp_organized_violence_26_1.zip": ("https://ucdp.uu.se/downloads/organizedviolencecy/organizedviolencecy-261-csv.zip", "Uppsala Conflict Data Program, version 26.1", "Deaths from organized violence in each country and year"),
+    "fao_consumer_prices.zip": ("https://bulks-faostat.fao.org/production/ConsumerPriceIndices_E_All_Data_(Normalized).zip", "FAO, FAOSTAT consumer price indices", "Food prices and general prices, by month"),
     # wealth, debt and housing
     "wid_all_data.zip": ("https://wid.world/bulk_download/wid_all_data.zip", "World Inequality Database", "Income and wealth shares"),
     "WS_TC_csv_flat.zip": ("https://data.bis.org/static/bulk/WS_TC_csv_flat.zip", "Bank for International Settlements, total credit", "Household debt, percent of GDP"),

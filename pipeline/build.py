@@ -27,6 +27,7 @@ LIMITS = {
     "wealth_top10": (0, 1.5), "wealth_top1": (0, 1.2), "income_top10": (0, 1), "income_top1": (0, 1),
     "fertility": (0.4, 9.5), "life_expectancy": (10, 90), "urban_share": (0, 100), "unemployment": (0, 60),
     "gini": (15, 75), "education_spend": (0.1, 25), "public_health_spend": (0, 30), "median_age": (10, 65), "unemployment_surveyed": (0, 90),
+    "conflict_deaths": (0, 1_000_000), "food_prices": (0, float("inf")), "consumer_prices": (0, float("inf")),
 }
 
 # World Happiness Report names that differ from the World Bank's
@@ -39,6 +40,20 @@ WHR_NAMES = {
     "Yemen": "YEM", "Eswatini": "SWZ", "North Macedonia": "MKD", "Cuba": "CUB", "Bahamas": "BHS", "Belize": "BLZ",
     "Puerto Rico": "PRI", "United States": "USA", "United Kingdom": "GBR",
 }
+
+# Uppsala conflict data names that differ from the World Bank's
+UCDP_NAMES = {
+    "Antigua & Barbuda": "ATG", "Bahamas": "BHS", "Bosnia-Herzegovina": "BIH", "Brunei": "BRN", "Cambodia (Kampuchea)": "KHM",
+    "Cape Verde": "CPV", "Congo": "COG", "Czech Republic": "CZE", "DR Congo (Zaire)": "COD", "East Timor": "TLS", "Egypt": "EGY",
+    "Federated States of Micronesia": "FSM", "Gambia": "GMB", "Iran": "IRN", "Ivory Coast": "CIV", "Kingdom of eSwatini (Swaziland)": "SWZ",
+    "Kyrgyzstan": "KGZ", "Laos": "LAO", "Madagascar (Malagasy)": "MDG", "Myanmar (Burma)": "MMR", "Nauru": "NRU", "North Korea": "PRK",
+    "Russia (Soviet Union)": "RUS", "Saint Kitts and Nevis": "KNA", "Saint Lucia": "LCA", "Saint Vincent and the Grenadines": "VCT",
+    "Samoa (Western Samoa)": "WSM", "Sao Tome and Principe": "STP", "Serbia (Yugoslavia)": "SRB", "Slovakia": "SVK", "Somalia": "SOM",
+    "South Korea": "KOR", "Syria": "SYR", "Taiwan": "TWN", "Turkey": "TUR", "United States of America": "USA", "Venezuela": "VEN",
+    "Vietnam (North Vietnam)": "VNM", "Yemen (North Yemen)": "YEM", "Zimbabwe (Rhodesia)": "ZWE",
+}
+# States that ended, and one place that is not in our table
+UCDP_SKIP = {"Czechoslovakia", "German Democratic Republic", "Yemen (South Yemen)", "Vatican City State"}
 
 
 # In UN World Population Prospects 2024, years after this one are forecasts.
@@ -83,6 +98,32 @@ def happiness(countries):
         ["code", "year", "life_satisfaction", "social_support", "negative_affect", "positive_affect"]].dropna(subset=["code"])
 
 
+def conflict(countries):
+    """Deaths from organized violence. The source counts Gaza and the West Bank under Israel, so Israel is left out."""
+    with zipfile.ZipFile(RAW / "ucdp_organized_violence_26_1.zip") as z, z.open(z.namelist()[0]) as f:
+        d = pd.read_csv(f, low_memory=False)
+    d = d[~d.country.isin(UCDP_SKIP)]
+    d["code"] = d.country.map({**dict(zip(countries.country, countries.code)), **UCDP_NAMES})
+    if lost := sorted(d.loc[d.code.isna(), "country"].unique()):
+        raise SystemExit(f"Conflict countries without a code: {lost}")
+    for ours, theirs in (("conflict_deaths", "best"), ("conflict_deaths_low", "low"), ("conflict_deaths_high", "high")):
+        d[ours] = d[[f"{kind}_total_deaths_{theirs}" for kind in ("sb", "ns", "os")]].sum(axis=1)
+    d["battle_deaths"] = d.sb_total_deaths_best
+    return d.loc[d.code != "ISR", ["code", "year", "conflict_deaths", "conflict_deaths_low", "conflict_deaths_high", "battle_deaths"]]
+
+
+def prices():
+    """Yearly average of monthly price indices. Values that FAO marks as imputed are dropped, and a year needs all 12 months."""
+    with zipfile.ZipFile(RAW / "fao_consumer_prices.zip") as z, z.open("ConsumerPriceIndices_E_All_Data_(Normalized).csv") as f:
+        d = pd.read_csv(f, encoding="latin-1", low_memory=False)
+    d = d[d["Item Code"].isin([23012, 23013]) & d.Flag.isin(["A", "X"]) & d["Months Code"].between(7001, 7012)].dropna(subset=["Value"])
+    places = pd.read_csv(RAW / "WPP2024_Demographic_Indicators_Medium.csv.gz", usecols=["LocID", "ISO3_code"], keep_default_na=False).drop_duplicates()
+    d["code"] = d["Area Code (M49)"].str.strip("'").astype(int).map(dict(zip(places.LocID.astype(int), places.ISO3_code)))
+    y = d.dropna(subset=["code"]).groupby(["code", "Year", "Item Code"]).Value.agg(["mean", "size"])
+    y = y.loc[y["size"] == 12, "mean"].unstack().reset_index()
+    return y.rename(columns={"Year": "year", 23012: "consumer_prices", 23013: "food_prices"})
+
+
 def household_debt(iso2):
     with zipfile.ZipFile(RAW / "WS_TC_csv_flat.zip") as z, z.open(z.namelist()[0]) as f:
         d = pd.read_csv(f, low_memory=False)
@@ -125,7 +166,8 @@ def build():
               owid("maddison_gdp", "gdp_pc_maddison"), owid("who_mdb_suicide", "suicide_registered"),
               owid("wvs_trust", "trust"), owid("wvs_happy", "happy"),
               owid("one_person_households", "one_person_households"), owid("marriage_rate", "marriage_rate"),
-              owid("divorce_rate", "divorce_rate"), owid("working_hours", "working_hours")]
+              owid("divorce_rate", "divorce_rate"), owid("working_hours", "working_hours"),
+              conflict(countries), prices()]
     for t in tables:
         if t.duplicated(["code", "year"]).any():
             raise SystemExit(f"Repeated country-years in table with {list(t.columns)}")

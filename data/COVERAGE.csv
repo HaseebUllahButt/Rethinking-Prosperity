@@ -1,11 +1,17 @@
 variable,countries,rows,first,last
 alcohol,187,3891,2000,2020
+battle_deaths,193,6820,1989,2024
+conflict_deaths,193,6820,1989,2024
+conflict_deaths_high,193,6820,1989,2024
+conflict_deaths_low,193,6820,1989,2024
+consumer_prices,189,4481,2000,2024
 consumption_pc,180,7087,1960,2024
 corruption_control,207,5201,1996,2024
 divorce_rate,45,2146,1960,2022
 education_spend,201,5153,1970,2024
 female_labour,187,6536,1990,2024
 fertility,217,13910,1960,2024
+food_prices,187,3865,2000,2024
 gdp_pc_maddison,164,9999,1960,2022
 gdp_pc_ppp,199,6792,1990,2024
 gdp_pc_usd,213,11347,1960,2024
