@@ -52,3 +52,14 @@ We also count how often countries were surveyed in years with and without heavy 
 - Anything else is reported as not clear. Null results are reported.
 - These are country averages and show links. They do not prove cause.
 - Any test that is not in this plan will be marked as added later.
+
+## Changes after the plan
+
+The plan above is unchanged. After the first run, an independent check of the code and data led to these changes:
+
+1. Conflict values for Sudan up to 2011 and Serbia up to 2008 were removed. The deaths include South Sudan and Kosovo, but the population figures do not.
+2. Trust surveys are published by round, so each one is now matched with the average of the other measures over the years of its round. Before, it was matched with the last year of the round.
+3. Four tests were added, in `results/causes_added_later.csv`: the false test for food prices and life satisfaction, the same link without countries that had an extreme price rise, the same link with the price rise capped, and the link between conflict and negative feelings without Syria.
+4. Survey coverage is also shown for all countries, not only for those surveyed at least once.
+
+No main conclusion about negative feelings changed. The link between food prices and life satisfaction passed the rule in the plan but failed two of the added tests, so the paper does not treat it as a finding.

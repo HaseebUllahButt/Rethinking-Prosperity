@@ -145,16 +145,31 @@ def explained(d, y="negative_affect", draws=1000, seed=1):
 def coverage(d):
     """How often is a country surveyed in years with and without heavy conflict?"""
     s = d[d.year.between(2006, 2023)].dropna(subset=["conflict"])
+    s = s.assign(heavy=np.expm1(s.conflict) > 10)
     ever = s.groupby("code").negative_affect.transform("count") > 0
-    s = s[ever].assign(heavy=lambda t: np.expm1(t.conflict) > 10)
-    g = s.groupby("heavy").agg(country_years=("code", "size"), surveyed=("negative_affect", "count"), countries=("code", "nunique")).reset_index()
-    g["share"] = g.surveyed / g.country_years
-    return g.to_dict("records")
+    out = []
+    for name, part in (("all", s), ("surveyed at least once", s[ever])):
+        g = part.groupby("heavy").agg(country_years=("code", "size"), surveyed=("negative_affect", "count"), countries=("code", "nunique")).reset_index()
+        out += g.assign(share=g.surveyed / g.country_years, group=name).to_dict("records")
+    return out
+
+
+def added_later(d):
+    """Not in the plan. Added after an independent check, to see if the two strongest links hold."""
+    y, m = "life_satisfaction", "food_rise"
+    s = usable(d, y, ["log_gdp", m])
+    extreme = sorted(s[s[m] > 50].code.unique())
+    return [
+        {"outcome": y, "measure": m, "check": "false test: next year's value, this year held fixed", **effect(d, y, f"{m}_next", [m])},
+        {"outcome": y, "measure": m, "check": "without countries that had a rise above 50", **effect(d[~d.code.isin(extreme)], y, m), "note": " ".join(extreme)},
+        {"outcome": y, "measure": m, "check": "capped at 50", **effect(d, y, "food_rise_capped")},
+        {"outcome": "negative_affect", "measure": "conflict", "check": "without Syria", **effect(d[d.code != "SYR"], "negative_affect", "conflict")},
+    ]
 
 
 def main():
     d = prepare(load())
-    found = {"links": links, "together": together, "checks": checks, "explained": explained, "coverage": coverage}
+    found = {"links": links, "together": together, "checks": checks, "explained": explained, "coverage": coverage, "added_later": added_later}
     results = {k: f(d) for k, f in found.items()}
     pd.set_option("display.width", 240, "display.max_columns", 30, "display.max_rows", 200, "display.float_format", "{:.3f}".format)
     for k, r in results.items():

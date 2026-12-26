@@ -89,6 +89,13 @@ def test_conflict_and_food_prices_are_joined_to_the_right_country_and_year():
     d = pd.read_csv(PANEL).set_index(["code", "year"])
     assert d.conflict_deaths["RWA", 1994] > 700_000 and d.conflict_deaths["ISL", 2010] == 0  # listed with no deaths is zero
     assert d.conflict_deaths["KHM", 1993] > 0  # named "Cambodia (Kampuchea)" in the source
-    assert all(pd.isna(d.conflict_deaths[c, 2023]) for c in ("ISR", "PSE", "HKG"))  # Gaza is counted under Israel; Hong Kong is not covered
+    assert all(pd.isna(d.conflict_deaths[c, 2023]) for c in ("ISR", "PSE", "HKG")) and pd.isna(d.conflict_deaths["SDN", 2010])  # Gaza is counted under Israel; Hong Kong is not covered
     t = pd.DataFrame({"code": ["A", "A", "A", "B"], "year": [2000, 2001, 2003, 2002], "x": [1.0, 2.0, 5.0, 9.0]})
     assert causes.neighbour(t, "x", -1)[1] == 1 and np.isnan(causes.neighbour(t, "x", -1)[[0, 2, 3]]).all()  # a gap year is missing, not the last known value
+
+
+def test_trust_is_matched_with_the_years_of_its_round():
+    d = pd.DataFrame({"code": "A", "year": range(2015, 2023), "x": range(8), "trust": [np.nan] * 7 + [30.0]})
+    d["round"] = sum(end * d.year.between(start, end) for end, start in analyse.ROUNDS.items())
+    s = analyse.match_rounds(d, "trust", ["x"])
+    assert len(s) == 1 and s.x.iloc[0] == 4.5  # 2017 to 2022, without 2015 and 2016

@@ -10,7 +10,7 @@ When national income grows, do people feel better? This project follows income, 
 
 Inside a country, richer years go with fewer suicides, higher life satisfaction and more social support. But daily worry, sadness and anger rose in 79 of the 126 countries whose income grew. They rose even at the same income, and much more outside high-income countries.
 
-We also tested two possible reasons, conflict and food prices. Together they explain about 9% of the rise, and even that part is not clear.
+We also tested two possible reasons, conflict and food prices. Together they explain about 9% of the rise, and the range runs from zero to about a quarter.
 
 ![Negative feelings and social support in the same countries, 2008 to 2023](paper/figures/fig2_shared_trend.png)
 
@@ -24,7 +24,7 @@ These are links between measures. They do not prove cause and effect.
 - [data/COVERAGE.csv](data/COVERAGE.csv): the countries and years behind each measure.
 - [data/REMOVED.csv](data/REMOVED.csv): every value we took out, with the reason.
 - [results](results): every test.
-- [paper](paper): the draft paper, the [first plan](paper/ANALYSIS_PLAN.md) and the [second plan](paper/ANALYSIS_PLAN_2.md), which was published before its tests were run.
+- [paper](paper): the draft paper, the [first plan](paper/ANALYSIS_PLAN.md) and the [second plan](paper/ANALYSIS_PLAN_2.md), which was published before its tests were run and lists every later change.
 - [pipeline](pipeline): the code, from download to paper.
 
 ## Check our results

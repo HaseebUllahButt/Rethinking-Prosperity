@@ -19,6 +19,8 @@ DOUBLING = np.log(2)
 
 MAIN = ["log_suicide", "life_satisfaction", "social_support", "trust"]
 SECOND = ["negative_affect", "one_person_households", "marriage_rate", "divorce_rate", "fertility"]
+# Trust is published by survey round, under the last year of the round. The survey itself can be up to five years older.
+ROUNDS = {1984: 1981, 1993: 1989, 1998: 1994, 2004: 1999, 2010: 2005, 2014: 2011, 2022: 2017}
 STRAIN = ["household_debt", "log_house_price", "gini", "wealth_top10", "unemployment"]
 
 
@@ -30,13 +32,25 @@ def load():
     d["log_suicide"] = 100 * np.log(d.suicide.where(d.suicide > 0))
     d["log_suicide_registered"] = 100 * np.log(d.suicide_registered.where(d.suicide_registered > 0))
     d["log_house_price"] = np.log(d.house_price_to_income)
+    d["round"] = sum(end * d.year.between(start, end) for end, start in ROUNDS.items())
     for c in ("social_support", "negative_affect", "positive_affect"):
         d[c] = 100 * d[c]  # percent of people
     return d
 
 
+def match_rounds(d, y, xs):
+    """Give each trust survey the average of the other measures over the years of its round."""
+    if y != "trust":
+        return d
+    s = d[d.trust.notna()].copy()
+    means = d.groupby(["code", "round"])[list(xs)].mean()
+    s[list(xs)] = means.reindex(pd.MultiIndex.from_arrays([s.code, s["round"]])).to_numpy()
+    return s
+
+
 def usable(d, y, xs):
     """Rows with every value present, from countries seen at least twice."""
+    d = match_rounds(d, y, xs)
     s = d.dropna(subset=[y, *xs])
     return s[s.groupby("code").year.transform("size") >= 2]
 
@@ -94,6 +108,7 @@ def between(d, y, x="log_gdp"):
 def changes(d, y, x="log_gdp", k=3, gap=8):
     """First three against last three observations of each country."""
     rows = []
+    d = match_rounds(d, y, [x])
     for code, s in d.dropna(subset=[y, x]).sort_values("year").groupby("code"):
         kk = min(k, len(s) // 2)
         if kk == 0:

@@ -142,9 +142,9 @@ largest in low-income countries and in Sub-Saharan Africa, and was not
 clear in East Asia or in Europe and Central Asia. Suicide fell over the
 same period. Growth and distress rose together, but in our models income
 growth does not explain the rise in distress. In a second set of tests,
-planned in public before they were run, conflict and food prices
-explained at most a small part of the rise. These are associations and
-do not prove cause.
+planned before they were run, conflict and food prices explained about
+9\% of the rise, with a range that includes zero. These are associations
+and do not prove cause.
 \end{abstract}
 
 \section{Introduction}\label{introduction}
@@ -205,7 +205,9 @@ the share of people who have someone to count on in times of trouble.
 Negative feelings are the average share of people who felt worry,
 sadness and anger during much of the day before. Trust is the share who
 say that most people can be trusted, from the World and European Values
-Surveys.
+Surveys. It is published by survey round and not by exact year. We
+therefore match each trust survey with the average income, and the
+average of the other measures, over the years of its round.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2930}}
@@ -264,9 +266,11 @@ Food prices & FAO & 187 & 2000 to 2024 \\
 Conflict is the number of deaths from organized violence per 100,000
 people, from the Uppsala Conflict Data Program (Davies et al. 2026).
 That source counts deaths in Gaza and the West Bank under Israel, so we
-leave both places out of the conflict tests. Food prices come from the
-consumer price indices of the UN Food and Agriculture Organization. It
-marks some values as imputed, and we drop those.
+leave both places out of the conflict tests. We also leave out Sudan up
+to 2011 and Serbia up to 2008, because the deaths then include South
+Sudan and Kosovo and our population figures do not. Food prices come
+from the consumer price indices of the UN Food and Agriculture
+Organization. It marks some values as imputed, and we drop those.
 
 The unit is one country in one year. We follow four rules. Missing
 values stay missing. Regional totals are never counted as countries.
@@ -353,9 +357,11 @@ regression.
 \subsection{Conflict and food prices}\label{conflict-and-food-prices}
 
 The first results left open why negative feelings rose. We then planned
-a second set of tests, for conflict and food prices. This second plan
-was published on GitHub before any of its tests were run, and the
-project history shows the order. We knew the first results at that time.
+a second set of tests, for conflict and food prices. We published this
+second plan on GitHub before we ran its tests. Readers can see when it
+was published, but they cannot confirm when a test was first run. We
+knew the first results at that time. After an independent check we made
+some changes, and the plan file lists them.
 
 We first ask if each measure goes with worse outcomes inside a country
 at the same income, with country and year effects. We use the logarithm
@@ -380,7 +386,7 @@ Negative feelings, a secondary outcome, were 4.9 points lower (CI −8.7
 to −1.2).
 
 Trust was different. Richer countries have more trust, but a country did
-not gain trust when its income grew (−3.4 points, CI −7.9 to 1.2). Trust
+not gain trust when its income grew (−3.0 points, CI −7.6 to 1.5). Trust
 has far fewer surveys, so this range is wide.
 
 \begin{figure}
@@ -444,7 +450,7 @@ Life satisfaction (0 to 10) & 0.53 & 0.86 & 0.49 to 1.22 &
 \textless0.001 & 154 & 2,297 \\
 Social support (points) & 5.5 & 7.4 & 4.3 to 10.4 & \textless0.001 & 154
 & 2,286 \\
-Trust (points) & 5.7 & −3.4 & −7.9 to 1.2 & 0.148 & 91 & 367 \\
+Trust (points) & 5.6 & −3.0 & −7.6 to 1.5 & 0.182 & 91 & 367 \\
 Negative feelings (points) & −1.3 & −4.9 & −8.7 to −1.2 & 0.023 & 154 &
 2,283 \\
 One-person households (points) & 4.6 & 1.2 & −0.6 to 3.0 & 0.317 & 121 &
@@ -689,11 +695,11 @@ Negative feelings
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Unemployment & 2.45* & −0.10* & −0.91* & −0.66 & 1.21* \\
-House price to income & 0.33 & −0.06* & −0.49* & 0.83 & 0.16 \\
-Household debt & 0.63 & 0.01 & 0.38 & 0.01 & 0.21 \\
-Income inequality & −1.03 & −0.02 & 0.10 & 0.31 & 0.00 \\
-Wealth share of top 10\% & 0.31 & 0.00 & 0.18 & 0.04 & −0.61* \\
+Unemployment & 2.45* & −0.10* & −0.91* & −0.80 & 1.21* \\
+House price to income & 0.33 & −0.06* & −0.49* & 0.81 & 0.16 \\
+Household debt & 0.63 & 0.01 & 0.38 & 0.23 & 0.21 \\
+Income inequality & −1.03 & −0.02 & 0.10 & 0.32 & 0.00 \\
+Wealth share of top 10\% & 0.31 & 0.00 & 0.18 & 0.21 & −0.61* \\
 \end{longtable}
 
 \subsection{Conflict and food prices explain
@@ -703,13 +709,19 @@ Table 5 shows the links. Years with more conflict had more negative
 feelings (0.74 points, CI 0.14 to 1.34), and the size was the same
 within regions (0.73, CI 0.18 to 1.28). But it did not pass our
 correction for ten tests (\(q\) = 0.081), so by our own rule it is not
-clear. The false test behaved as it should: next year's conflict showed
-no link with this year's feelings (0.15, CI −0.26 to 0.55). Years with
-faster food price rises had lower life satisfaction (−0.08 points, \(q\)
-= 0.001 or less; within regions −0.08, CI −0.11 to −0.05). This is the
-only clear link of the ten. The link between food prices and negative
-feelings was not clear and disappeared when we capped extreme price
-rises.
+clear. It also depends on Syria. Without Syria it was 0.47 (CI 0.01 to
+0.93). Next year's conflict showed no link with this year's feelings
+(0.15, CI −0.26 to 0.55), as we would expect.
+
+Years with faster food price rises had lower life satisfaction (−0.08
+points, CI −0.12 to −0.04, \(q\) = 0.001 or less). This was the only
+link that passed the rule in our plan. Two tests that we added later do
+not support it. Next year's food prices also went with this year's life
+satisfaction (−0.05, CI −0.08 to −0.02), which a true effect of prices
+should not show. And the link disappeared without the six countries that
+had an extreme price rise (−0.01, CI −0.04 to 0.02). So it likely
+reflects wider economic crises in a few countries. The link between food
+prices and negative feelings was not clear.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2228}}
@@ -761,26 +773,30 @@ q
 \endlastfoot
 Negative feelings (points) & 0.74 & 0.14 to 1.34 & 0.081 & 0.31 & 0.01
 to 0.61 & 0.111 \\
-Suicide rate (\%) & 0.30 & −0.51 to 1.11 & 0.750 & −0.18 & −1.00 to 0.63
-& 0.822 \\
-Life satisfaction (0 to 10) & 0.00 & −0.04 to 0.04 & 0.955 & −0.08 &
+Suicide rate (\%) & 0.33 & −0.48 to 1.15 & 0.698 & −0.18 & −1.00 to 0.63
+& 0.839 \\
+Life satisfaction (0 to 10) & 0.00 & −0.04 to 0.04 & 0.960 & −0.08 &
 −0.12 to −0.04 & \textless0.001 \\
-Social support (points) & −0.29 & −0.85 to 0.27 & 0.605 & −0.43 & −0.84
+Social support (points) & −0.29 & −0.85 to 0.26 & 0.597 & −0.43 & −0.84
 to −0.01 & 0.111 \\
-Trust (points) & 0.05 & −0.77 to 0.87 & 0.955 & 0.26 & −0.55 to 1.07 &
-0.750 \\
+Trust (points) & −0.21 & −1.21 to 0.78 & 0.839 & 0.03 & −0.59 to 0.65 &
+0.960 \\
 \end{longtable}
 
-Neither measure explains the rise. In the same rows, the rise in
-negative feelings was 4.8 points per ten years, and 4.4 with both held
-fixed. The two together account for 9\% of it, and the range for the
-difference includes zero (−0.04 to 1.13 points). The share was 8\% in
-low and lower middle income countries and 2\% in Sub-Saharan Africa.
+The two measures explain little of the rise. In the same rows, the rise
+in negative feelings was 4.8 points per ten years, and 4.4 with both
+held fixed. Together they account for 9\% of it. The range for the
+difference is −0.04 to 1.13 points, so the true share could be zero or
+as much as about a quarter. For conflict alone the difference was 0.28
+points, and its range starts at the edge of zero (0.00 to 0.88). The
+share for both was 8\% in low and lower middle income countries and 2\%
+in Sub-Saharan Africa.
 
-War also stops surveys. In years with more than ten conflict deaths per
-100,000 people, 56\% of country-years have a survey, against 80\% in
-other years. The worst years are therefore often missing, and the true
-link with conflict may be larger.
+War also stops surveys. Years with more than ten conflict deaths per
+100,000 people have a survey in 56\% of cases, against 65\% in other
+years, or 80\% if we count only countries that were ever surveyed. The
+worst years are often missing, so the true link with conflict may be
+larger.
 
 \subsection{Checks}\label{checks}
 
@@ -792,7 +808,7 @@ compares each country only with others in its region in the same year:
 suicide −9.8\% (CI −17.7 to −2.0), life satisfaction 0.85 (CI 0.53 to
 1.18), social support 6.3 (CI 2.7 to 9.8) and negative feelings −5.2 (CI
 −8.9 to −1.5). There was one exception. With Maddison data the fall in
-trust became significant on its own (−3.9 points, CI −7.4 to −0.4), so a
+trust became significant on its own (−4.4 points, CI −8.1 to −0.7), so a
 cost of growth for trust is possible.
 
 Three checks were weaker, all for suicide. With registered deaths in

@@ -1,3 +1,5 @@
-heavy,country_years,surveyed,countries,share
-False,2758,2199,159,0.7973168963016679
-True,97,54,19,0.5567010309278351
+heavy,country_years,surveyed,countries,share,group
+False,3361,2195,193,0.6530794406426659,all
+True,97,54,19,0.5567010309278351,all
+False,2749,2195,159,0.7984721716987996,surveyed at least once
+True,97,54,19,0.5567010309278351,surveyed at least once

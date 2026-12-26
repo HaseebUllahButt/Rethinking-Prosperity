@@ -109,6 +109,8 @@ def conflict(countries):
     for ours, theirs in (("conflict_deaths", "best"), ("conflict_deaths_low", "low"), ("conflict_deaths_high", "high")):
         d[ours] = d[[f"{kind}_total_deaths_{theirs}" for kind in ("sb", "ns", "os")]].sum(axis=1)
     d["battle_deaths"] = d.sb_total_deaths_best
+    # these years count deaths in South Sudan and Kosovo, but our population figures do not count their people
+    d = d[~((d.code == "SDN") & (d.year <= 2011)) & ~((d.code == "SRB") & (d.year <= 2008))]
     return d.loc[d.code != "ISR", ["code", "year", "conflict_deaths", "conflict_deaths_low", "conflict_deaths_high", "battle_deaths"]]
 
 

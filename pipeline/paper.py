@@ -22,7 +22,7 @@ KEYS = {"main": ["outcome", "test"], "paradox": ["outcome"], "shared_trend": ["o
         "good_and_bad_years": ["outcome", "term"], "strain": ["outcome", "strain"],
         "trend_checks": ["outcome", "sample"], "strain_surveyed": ["outcome"], "long_full": ["outcome"],
         "by_income": ["outcome", "group"], "strain_joint": ["outcome", "term"], "causes_links": ["outcome", "measure"],
-        "causes_checks": ["measure", "check"], "causes_explained": ["sample", "held_fixed"], "causes_coverage": ["heavy"]}
+        "causes_checks": ["measure", "check"], "causes_explained": ["sample", "held_fixed"], "causes_coverage": ["group", "heavy"], "causes_added_later": ["measure", "check"]}
 NAMES = {"log_suicide": "Suicide rate (%)", "life_satisfaction": "Life satisfaction (0 to 10)", "social_support": "Social support (points)",
          "trust": "Trust (points)", "negative_affect": "Negative feelings (points)", "one_person_households": "One-person households (points)",
          "marriage_rate": "Marriages per 1,000", "divorce_rate": "Divorces per 1,000", "fertility": "Births per woman"}

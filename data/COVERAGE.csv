@@ -1,9 +1,9 @@
 variable,countries,rows,first,last
 alcohol,187,3891,2000,2020
-battle_deaths,193,6820,1989,2024
-conflict_deaths,193,6820,1989,2024
-conflict_deaths_high,193,6820,1989,2024
-conflict_deaths_low,193,6820,1989,2024
+battle_deaths,193,6777,1989,2024
+conflict_deaths,193,6777,1989,2024
+conflict_deaths_high,193,6777,1989,2024
+conflict_deaths_low,193,6777,1989,2024
 consumer_prices,189,4481,2000,2024
 consumption_pc,180,7087,1960,2024
 corruption_control,207,5201,1996,2024
