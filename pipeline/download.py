@@ -2,7 +2,6 @@
 
     python pipeline/download.py            fetch what is missing
     python pipeline/download.py --refresh  fetch everything again
-    python pipeline/download.py --check    compare the files here with the checksums in data/SOURCES.csv
 """
 import csv
 import datetime as dt
@@ -50,21 +49,7 @@ def sha(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def check():
-    """Publishers update their files. This shows which ones differ from those behind the paper."""
-    changed = False
-    with LOG.open() as f:
-        for r in csv.DictReader(f):
-            path = RAW / r["file"]
-            status = "not here" if not path.exists() else "same" if sha(path) == r["sha256"] else "CHANGED"
-            changed |= status == "CHANGED"
-            print(f"{r['file']:48} {status}")
-    sys.exit(changed)
-
-
 def main():
-    if "--check" in sys.argv:
-        check()
     RAW.mkdir(parents=True, exist_ok=True)
     refresh = "--refresh" in sys.argv
     with ThreadPoolExecutor(6) as pool:

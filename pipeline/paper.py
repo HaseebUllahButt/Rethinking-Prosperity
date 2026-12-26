@@ -16,11 +16,13 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 PAPER = ROOT / "paper"
 R = json.loads((ROOT / "results" / "results.json").read_text())
+R |= {f"causes_{k}": v for k, v in json.loads((ROOT / "results" / "causes.json").read_text()).items()}
 KEYS = {"main": ["outcome", "test"], "paradox": ["outcome"], "shared_trend": ["outcome", "sample"], "groups": ["outcome", "group"],
         "who_carries_it": ["outcome", "model", "term"], "checks": ["outcome", "check"], "own_trends": ["outcome"],
         "good_and_bad_years": ["outcome", "term"], "strain": ["outcome", "strain"],
         "trend_checks": ["outcome", "sample"], "strain_surveyed": ["outcome"], "long_full": ["outcome"],
-        "by_income": ["outcome", "group"], "strain_joint": ["outcome", "term"]}
+        "by_income": ["outcome", "group"], "strain_joint": ["outcome", "term"], "causes_links": ["outcome", "measure"],
+        "causes_checks": ["measure", "check"], "causes_explained": ["sample", "held_fixed"], "causes_coverage": ["heavy"]}
 NAMES = {"log_suicide": "Suicide rate (%)", "life_satisfaction": "Life satisfaction (0 to 10)", "social_support": "Social support (points)",
          "trust": "Trust (points)", "negative_affect": "Negative feelings (points)", "one_person_households": "One-person households (points)",
          "marriage_rate": "Marriages per 1,000", "divorce_rate": "Divorces per 1,000", "fertility": "Births per woman"}
@@ -51,8 +53,8 @@ def fill(match):
     digits, how = int(parts[2]), parts[3] if len(parts) > 3 else ""
     if parts[1] == "ci":
         return interval(r, digits)
-    if parts[1] == "raw":
-        return interval({"low": r["raw_low"], "high": r["raw_high"]}, digits)
+    if parts[1] in ("raw", "region"):
+        return interval({"low": r[parts[1] + "_low"], "high": r[parts[1] + "_high"]}, digits)
     v = r[parts[1]]
     if parts[1] in ("p", "q") and v < 0.001:
         return "0.001 or less"
@@ -106,6 +108,17 @@ def where_table():
                  "Change per ten years at the same income, in percentage points, by today's World Bank income group and by region.", "where", [13, 8, 9, 10, 9, 10])
 
 
+def causes_table():
+    names = {"negative_affect": "Negative feelings (points)", "log_suicide": "Suicide rate (%)", "life_satisfaction": "Life satisfaction (0 to 10)",
+             "social_support": "Social support (points)", "trust": "Trust (points)"}
+    rows = []
+    for y, name in names.items():
+        c, f = (row("causes_links", [y, m]) for m in ("conflict", "food_rise"))
+        rows.append([name, *(v for r in (c, f) for v in (number(r["effect"], 2), interval(r, 2), p_text(r["q"])))])
+    return table(rows, ["Outcome", "Conflict", "95% CI", "q", "Food prices", "95% CI", "q"],
+                 "Change in each outcome for one typical within-country rise in conflict deaths or in food prices, at the same income.", "causes", [14, 7, 11, 6, 7, 11, 6])
+
+
 def data_table():
     c = pd.read_csv(ROOT / "data" / "COVERAGE.csv").set_index("variable")
     use = [("gdp_pc_ppp", "GDP per person", "World Bank"), ("suicide", "Suicide, estimated", "WHO Global Health Observatory"),
@@ -114,7 +127,8 @@ def data_table():
            ("trust", "Trust", "World and European Values Surveys"), ("one_person_households", "One-person households", "UN and national statistics"),
            ("household_debt", "Household debt", "Bank for International Settlements"), ("house_price_to_income", "House price to income", "OECD"),
            ("gini", "Income inequality (Gini)", "World Bank"), ("wealth_top10", "Wealth share of top 10%", "World Inequality Database"),
-           ("unemployment", "Unemployment", "World Bank")]
+           ("unemployment", "Unemployment", "World Bank"), ("conflict_deaths", "Conflict deaths", "Uppsala Conflict Data Program"),
+           ("food_prices", "Food prices", "FAO")]
     rows = [[n, s, c.countries[v], f"{c['first'][v]} to {c['last'][v]}"] for v, n, s in use]
     return table(rows, ["Measure", "Source", "Countries", "Years"], "Data sources and coverage in the merged table.", "data", [15, 19, 8, 9], left=2)
 
@@ -132,7 +146,7 @@ def references(text):
 
 def main():
     text = (PAPER / "paper.template.md").read_text()
-    for name, make in (("data", data_table), ("main", main_table), ("strain", strain_table), ("where", where_table)):
+    for name, make in (("data", data_table), ("main", main_table), ("strain", strain_table), ("where", where_table), ("causes", causes_table)):
         text = text.replace("{{TABLE " + name + "}}", make())
     removed = pd.read_csv(ROOT / "data" / "REMOVED.csv").groupby("reason").size()
     for tag, reason in (("REMOVED", "impossible value"), ("FORECASTS", "UN forecast"), ("GUESSED", "no survey in or around this year")):

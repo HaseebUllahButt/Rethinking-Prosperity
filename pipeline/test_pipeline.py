@@ -82,3 +82,13 @@ def test_removed_values_are_gone_and_records_are_kept():
     assert pd.isna(d.life_expectancy["PSE", 2024]) and d.life_expectancy["PSE", 2023] < 66  # 2023 counts the war deaths
     assert pd.isna(d.unemployment["PSE", 1995]) and d.unemployment["PSE", 2005] > 15
     assert d.life_expectancy["GBR", 2023] > 80 and d.unemployment["USA", 2024] > 3
+
+
+def test_conflict_and_food_prices_are_joined_to_the_right_country_and_year():
+    import causes
+    d = pd.read_csv(PANEL).set_index(["code", "year"])
+    assert d.conflict_deaths["RWA", 1994] > 700_000 and d.conflict_deaths["ISL", 2010] == 0  # listed with no deaths is zero
+    assert d.conflict_deaths["KHM", 1993] > 0  # named "Cambodia (Kampuchea)" in the source
+    assert all(pd.isna(d.conflict_deaths[c, 2023]) for c in ("ISR", "PSE", "HKG"))  # Gaza is counted under Israel; Hong Kong is not covered
+    t = pd.DataFrame({"code": ["A", "A", "A", "B"], "year": [2000, 2001, 2003, 2002], "x": [1.0, 2.0, 5.0, 9.0]})
+    assert causes.neighbour(t, "x", -1)[1] == 1 and np.isnan(causes.neighbour(t, "x", -1)[[0, 2, 3]]).all()  # a gap year is missing, not the last known value

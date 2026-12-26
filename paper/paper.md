@@ -6,7 +6,7 @@ author:
   - Huda Noor
   - Ahmed Roshan
 abstract: |
-  Does a country feel better when it gets richer? We joined open data on income, suicide, life satisfaction, social support, trust and negative feelings for up to 179 countries between 1990 and 2023. We compared each country with itself over time. A doubling of income went with a suicide rate 9% lower (95% CI −16 to −2), life satisfaction 0.86 points higher, social support 7.4 percentage points higher and negative feelings, a secondary outcome, 4.9 points lower. Trust showed no clear link. Yet income grew in 126 of 141 countries, and negative feelings rose in 79 of those. In exploratory tests, negative feelings rose by 4.8 points and social support fell by 3.0 points per ten years at the same income. Without holding income fixed, the change in social support was not clear (−0.9, CI −2.3 to 0.4). The rise in negative feelings was largest in low-income countries and in Sub-Saharan Africa, and was not clear in East Asia or in Europe and Central Asia. Suicide fell over the same period. Growth and distress rose together, but in our models income growth does not explain the rise in distress. These are associations and do not prove cause.
+  Does a country feel better when it gets richer? We joined open data on income, suicide, life satisfaction, social support, trust and negative feelings for up to 179 countries between 1990 and 2023. We compared each country with itself over time. A doubling of income went with a suicide rate 9% lower (95% CI −16 to −2), life satisfaction 0.86 points higher, social support 7.4 percentage points higher and negative feelings, a secondary outcome, 4.9 points lower. Trust showed no clear link. Yet income grew in 126 of 141 countries, and negative feelings rose in 79 of those. In exploratory tests, negative feelings rose by 4.8 points and social support fell by 3.0 points per ten years at the same income. Without holding income fixed, the change in social support was not clear (−0.9, CI −2.3 to 0.4). The rise in negative feelings was largest in low-income countries and in Sub-Saharan Africa, and was not clear in East Asia or in Europe and Central Asia. Suicide fell over the same period. Growth and distress rose together, but in our models income growth does not explain the rise in distress. In a second set of tests, planned in public before they were run, conflict and food prices explained at most a small part of the rise. These are associations and do not prove cause.
 keywords: [economic growth, subjective wellbeing, suicide, social support, negative affect, Easterlin paradox, panel data]
 bibliography: references.bib
 margin: {x: 2.2cm, y: 2.2cm}
@@ -46,9 +46,13 @@ All data are open. Table 1 lists the sources. Income is GDP per person in consta
 | Income inequality (Gini) | World Bank | 171 | 1963 to 2024 |
 | Wealth share of top 10% | World Inequality Database | 209 | 1960 to 2024 |
 | Unemployment | World Bank | 182 | 1991 to 2024 |
+| Conflict deaths | Uppsala Conflict Data Program | 193 | 1989 to 2024 |
+| Food prices | FAO | 187 | 2000 to 2024 |
 
 : Data sources and coverage in the merged table.
 
+
+Conflict is the number of deaths from organized violence per 100,000 people, from the Uppsala Conflict Data Program [@Davies_2026]. That source counts deaths in Gaza and the West Bank under Israel, so we leave both places out of the conflict tests. Food prices come from the consumer price indices of the UN Food and Agriculture Organization. It marks some values as imputed, and we drop those.
 
 The unit is one country in one year. We follow four rules. Missing values stay missing. Regional totals are never counted as countries. Forecasts and guesses are not used as records. Each value must fall inside a believable range. The World Bank fills recent gaps in life expectancy, births, ageing and population with United Nations forecasts, and we removed 687 of these. It also estimates unemployment for years without any survey. We kept its unemployment figures only from the first to the last year in which a country has a national survey, which removed 1,048 values. We also removed 13 impossible education figures. Every removed value is listed in the project files.
 
@@ -81,6 +85,12 @@ The first results suggested a shift over time that was separate from income. We 
 $$y_{ct} = \beta \log(\mathrm{GDP}_{ct}) + \delta\, \frac{t}{10} + \alpha_c + \varepsilon_{ct}$$
 
 We also gave each country its own trend line, split income changes into gains and losses, and used a regression to compare countries by their public services and social support at the start of the period. The plan included the simple comparison of these country groups, but not the regression.
+
+## Conflict and food prices
+
+The first results left open why negative feelings rose. We then planned a second set of tests, for conflict and food prices. This second plan was published on GitHub before any of its tests were run, and the project history shows the order. We knew the first results at that time.
+
+We first ask if each measure goes with worse outcomes inside a country at the same income, with country and year effects. We use the logarithm of one plus the conflict death rate, and the yearly change in the logarithm of food prices. We call a link clear only if $q$ is below 0.05 and the link also holds when we compare countries only within their region. We then ask how much of the rise in negative feelings the two measures explain. We compare the change per ten years with and without them, in the same rows. The range for the difference comes from 1,000 bootstrap samples of whole countries.
 
 # Results
 
@@ -175,6 +185,25 @@ We also put income, unemployment, debt, house prices and wealth concentration in
 : Change in each outcome for one typical within-country rise in each strain, at the same income. A star marks q below 0.05.
 
 
+## Conflict and food prices explain little
+
+Table 5 shows the links. Years with more conflict had more negative feelings (0.74 points, CI 0.14 to 1.34), and the size was the same within regions (0.73, CI 0.18 to 1.28). But it did not pass our correction for ten tests ($q$ = 0.081), so by our own rule it is not clear. The false test behaved as it should: next year's conflict showed no link with this year's feelings (0.15, CI −0.26 to 0.55). Years with faster food price rises had lower life satisfaction (−0.08 points, $q$ = 0.001 or less; within regions −0.08, CI −0.11 to −0.05). This is the only clear link of the ten. The link between food prices and negative feelings was not clear and disappeared when we capped extreme price rises.
+
+| Outcome | Conflict | 95% CI | q | Food prices | 95% CI | q |
+|:------------------------------------------|---------------------:|---------------------------------:|------------------:|---------------------:|---------------------------------:|------------------:|
+| Negative feelings (points) | 0.74 | 0.14 to 1.34 | 0.081 | 0.31 | 0.01 to 0.61 | 0.111 |
+| Suicide rate (%) | 0.30 | −0.51 to 1.11 | 0.750 | −0.18 | −1.00 to 0.63 | 0.822 |
+| Life satisfaction (0 to 10) | 0.00 | −0.04 to 0.04 | 0.955 | −0.08 | −0.12 to −0.04 | <0.001 |
+| Social support (points) | −0.29 | −0.85 to 0.27 | 0.605 | −0.43 | −0.84 to −0.01 | 0.111 |
+| Trust (points) | 0.05 | −0.77 to 0.87 | 0.955 | 0.26 | −0.55 to 1.07 | 0.750 |
+
+: Change in each outcome for one typical within-country rise in conflict deaths or in food prices, at the same income.
+
+
+Neither measure explains the rise. In the same rows, the rise in negative feelings was 4.8 points per ten years, and 4.4 with both held fixed. The two together account for 9% of it, and the range for the difference includes zero (−0.04 to 1.13 points). The share was 8% in low and lower middle income countries and 2% in Sub-Saharan Africa.
+
+War also stops surveys. In years with more than ten conflict deaths per 100,000 people, 56% of country-years have a survey, against 80% in other years. The worst years are therefore often missing, and the true link with conflict may be larger.
+
 ## Checks
 
 The main results did not depend on one country. Leaving out each country in turn kept the suicide effect between −10.5% and −7.6%. Results were similar before 2020, with Maddison income data [@Bolt_2024], and without very small countries. They also held in a harder test that compares each country only with others in its region in the same year: suicide −9.8% (CI −17.7 to −2.0), life satisfaction 0.85 (CI 0.53 to 1.18), social support 6.3 (CI 2.7 to 9.8) and negative feelings −5.2 (CI −8.9 to −1.5). There was one exception. With Maddison data the fall in trust became significant on its own (−3.9 points, CI −7.4 to −0.4), so a cost of growth for trust is possible.
@@ -189,7 +218,7 @@ The popular version of the prosperity paradox says that growth makes people unwe
 
 This changes the policy question. If growth caused the distress, slower growth might help. Our results give no support to that idea. The better question is what else changed, and why distress rose most in poorer countries. Our results give some leads. Unemployment, and less firmly housing costs, go with worse outcomes at the same income. The rise was largest in countries that began with both weak services and weak ties.
 
-We cannot say what drives the rise. Conflict, food prices, climate shocks, migration, faster news and changes in how people answer surveys are all possible. We did not test them.
+We cannot say what drives the rise. Unemployment, conflict and food prices each explain little of it in our data. Climate shocks, migration, faster news and changes in how people answer surveys are all possible. We did not test them.
 
 ## Limits
 
@@ -201,7 +230,7 @@ Prosperity and distress grew together, but we find no sign that growth explains 
 
 # Data and code {-}
 
-All sources, code, the merged table and every result are at <https://github.com/HaseebUllahButt/Rethinking-Prosperity>. The numbers in this paper are filled in by the code.
+All sources, code, the merged table and every result are at <https://github.com/HaseebUllahButt/Rethinking-Prosperity>. The numbers in this paper are filled in by the code. The project files list a checksum for every source file, and one command rebuilds the results and compares them with the published ones.
 
 # Use of AI tools {-}
 
