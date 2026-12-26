@@ -1,6 +1,10 @@
 ---
 title: "Rethinking prosperity: income growth, rising distress and weaker social support in 154 countries"
-author: "Haseeb Ullah Butt"
+author:
+  - Haseeb Ullah Butt
+  - Salar Khan
+  - Huda Noor
+  - Ahmed Roshan
 abstract: |
   Does a country feel better when it gets richer? We joined open data on income, suicide, life satisfaction, social support, trust and negative feelings for up to {{main:log_suicide,within|countries|0}} countries between 1990 and 2023. We compared each country with itself over time. A doubling of income went with a suicide rate {{main:log_suicide,within|effect|0|abs}}% lower (95% CI {{main:log_suicide,within|ci|0}}), life satisfaction {{main:life_satisfaction,within|effect|2}} points higher, social support {{main:social_support,within|effect|1}} percentage points higher and negative feelings {{main:negative_affect,within|effect|1|abs}} points lower. Trust showed no clear link. Yet income grew in {{paradox:negative_affect|grew|0}} of {{paradox:negative_affect|countries|0}} countries, and negative feelings rose in {{paradox:negative_affect|grew_and_worse|0}} of those. In exploratory tests, negative feelings rose by {{shared_trend:negative_affect,all|effect|1}} points and social support fell by {{shared_trend:social_support,all|effect|1|abs}} points per ten years at the same income. Without holding income fixed, the fall in social support was much smaller. Both shifts were larger outside high-income countries. Suicide fell over the same period. Growth and distress rose together, but growth does not look like the source of the distress. It looks like a partial shield against it. These are associations and do not prove cause.
 keywords: [economic growth, subjective wellbeing, suicide, social support, negative affect, Easterlin paradox, panel data]
@@ -137,6 +141,6 @@ All sources, code, the merged table and every result are at <https://github.com/
 
 # Use of AI tools {-}
 
-Claude (Anthropic) was used to write analysis code and to draft and edit the text. The author is responsible for the content.
+Claude (Anthropic) was used to write analysis code and to draft and edit the text. The authors are responsible for the content.
 
 # References {-}

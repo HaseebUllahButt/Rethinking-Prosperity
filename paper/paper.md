@@ -1,6 +1,10 @@
 ---
 title: "Rethinking prosperity: income growth, rising distress and weaker social support in 154 countries"
-author: "Haseeb Ullah Butt"
+author:
+  - Haseeb Ullah Butt
+  - Salar Khan
+  - Huda Noor
+  - Ahmed Roshan
 abstract: |
   Does a country feel better when it gets richer? We joined open data on income, suicide, life satisfaction, social support, trust and negative feelings for up to 179 countries between 1990 and 2023. We compared each country with itself over time. A doubling of income went with a suicide rate 9% lower (95% CI −16 to −2), life satisfaction 0.86 points higher, social support 7.4 percentage points higher and negative feelings 4.9 points lower. Trust showed no clear link. Yet income grew in 126 of 141 countries, and negative feelings rose in 79 of those. In exploratory tests, negative feelings rose by 4.8 points and social support fell by 3.0 points per ten years at the same income. Without holding income fixed, the fall in social support was much smaller. Both shifts were larger outside high-income countries. Suicide fell over the same period. Growth and distress rose together, but growth does not look like the source of the distress. It looks like a partial shield against it. These are associations and do not prove cause.
 keywords: [economic growth, subjective wellbeing, suicide, social support, negative affect, Easterlin paradox, panel data]
@@ -176,6 +180,6 @@ All sources, code, the merged table and every result are at <https://github.com/
 
 # Use of AI tools {-}
 
-Claude (Anthropic) was used to write analysis code and to draft and edit the text. The author is responsible for the content.
+Claude (Anthropic) was used to write analysis code and to draft and edit the text. The authors are responsible for the content.
 
 # References {-}
