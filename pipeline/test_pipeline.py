@@ -99,3 +99,23 @@ def test_trust_is_matched_with_the_years_of_its_round():
     d["round"] = sum(end * d.year.between(start, end) for end, start in analyse.ROUNDS.items())
     s = analyse.match_rounds(d, "trust", ["x"])
     assert len(s) == 1 and s.x.iloc[0] == 4.5  # 2017 to 2022, without 2015 and 2016
+
+
+def test_random_effects_against_a_worked_example():
+    """Three studies with equal errors: the mean is the plain mean, and tau follows from the spread."""
+    import people
+    t = pd.DataFrame({"effect": [1.0, 2.0, 3.0], "se": [0.5] * 3, "people": [1] * 3})
+    r = people.combine(t)
+    assert abs(r["effect"] - 2) < 1e-9
+    assert abs((r["high"] - r["effect"]) - 4.302653 * 1 / np.sqrt(3)) < 1e-4  # spread of 1, two degrees of freedom
+
+
+def test_regress_matches_a_standard_package():
+    import people
+    rng = np.random.default_rng(3)
+    x, w, g = rng.normal(size=(300, 2)), rng.uniform(0.5, 2, 300), rng.integers(0, 40, 300)
+    y = 1 + x @ [0.5, -1] + rng.normal(size=300)
+    b, v = people.regress(y, pd.DataFrame(x), w, g)
+    import statsmodels.api as sm
+    fit = sm.WLS(y, sm.add_constant(x), weights=w).fit(cov_type="cluster", cov_kwds={"groups": g})
+    assert np.allclose(b, fit.params) and np.allclose(np.sqrt(np.diag(v)), fit.bse)

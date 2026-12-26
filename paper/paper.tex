@@ -143,8 +143,12 @@ clear in East Asia or in Europe and Central Asia. Suicide fell over the
 same period. Growth and distress rose together, but in our models income
 growth does not explain the rise in distress. In a second set of tests,
 planned before they were run, conflict and food prices explained about
-9\% of the rise, with a range that includes zero. These are associations
-and do not prove cause.
+9\% of the rise, with a range that includes zero. In a third set, we
+followed 128,868 adults in 22 countries and Hong Kong over two survey
+rounds. People who moved into money difficulty became more distressed,
+and people who moved out became less distressed, in every place. The
+change was about a fifth of the usual spread between people, and it can
+run both ways. These are associations and do not prove cause.
 \end{abstract}
 
 \section{Introduction}\label{introduction}
@@ -372,6 +376,34 @@ region. We then ask how much of the rise in negative feelings the two
 measures explain. We compare the change per ten years with and without
 them, in the same rows. The range for the difference comes from 1,000
 bootstrap samples of whole countries.
+
+\subsection{The same people, two
+rounds}\label{the-same-people-two-rounds}
+
+Country averages cannot show what happens to a person. For a third set
+of tests we used the Global Flourishing Study (VanderWeele et al. 2025),
+which asks the same adults again in 22 countries and Hong Kong. Its
+first two rounds are open data. They have 207,919 adults, and 128,868 of
+them answered both rounds, usually about a year apart (2022 to 2024).
+Earlier work with these data shows who reports more depression and
+anxiety (Bradshaw et al. 2026). We ask if a person's distress changes
+when their money, job or support changes. We published this third plan
+on GitHub before we compared any answers.
+
+Distress is the PHQ-4 score, from 0 to 12 (Kroenke et al. 2009). It
+joins four questions on low interest, low mood, anxiety and worry in the
+last two weeks. The outcome is the second score minus the first, which
+removes everything about a person that does not change. People are in
+money difficulty if they find it difficult or very difficult to live on
+their income. We compare people who moved into difficulty with those
+never in it, and people who moved out with those who stayed in it. We do
+the same for losing and finding a job, and we test support as a scale
+from 0 to 10. Each country is tested alone, with the survey's own
+weights and with age, gender and education held fixed. We then join the
+countries with a random-effects model. We call a link clear if \(q\) is
+below 0.05 and it also holds with starting distress held fixed, with all
+changes in one model, and without the four places that have no
+probability sample.
 
 \section{Results}\label{results}
 
@@ -798,6 +830,120 @@ years, or 80\% if we count only countries that were ever surveyed. The
 worst years are often missing, so the true link with conflict may be
 larger.
 
+\subsection{The same people feel worse when money gets
+harder}\label{the-same-people-feel-worse-when-money-gets-harder}
+
+Table 6 and Figure 5 show the results. People who moved into money
+difficulty had a rise in distress of 0.65 points (CI 0.56 to 0.75)
+compared with people who were not in difficulty in either round. People
+who moved out had a fall of 0.64 points (CI −0.80 to −0.48) compared
+with people who stayed in it. The direction was the same in all 23
+places. Losing a job went with a rise of 0.61 points and a fall in
+support with a rise of 0.35. Finding a job was not clear.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2312}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1106}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1709}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1106}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1256}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1256}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1256}}@{}}
+\caption{Change in distress (0 to 12) for people whose life changed
+between the two rounds. Same sign counts the countries that agree with
+the joint result.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Distress
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Same sign
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Changed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+People
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Distress
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Same sign
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Changed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+People
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Moved into money difficulty & 0.65 & 0.56 to 0.75 & \textless0.001 & 23
+of 23 & 11,135 & 90,143 \\
+Moved out of money difficulty & −0.64 & −0.80 to −0.48 & \textless0.001
+& 23 of 23 & 12,406 & 34,136 \\
+Lost a job & 0.61 & 0.30 to 0.92 & \textless0.001 & 13 of 16 & 2,646 &
+49,504 \\
+Found a job & −0.30 & −0.71 to 0.10 & 0.126 & 11 of 15 & 3,062 &
+6,532 \\
+Support fell by 3 points & 0.35 & 0.23 to 0.46 & \textless0.001 & 23 of
+23 & & 123,465 \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=\textheight,keepaspectratio,alt={Change in distress after a change in money difficulty, by country. Countries are ordered by income per person. Lines are 95\% confidence intervals.}]{figures/fig5_same_people.png}
+\caption{Change in distress after a change in money difficulty, by
+country. Countries are ordered by income per person. Lines are 95\%
+confidence intervals.}
+\end{figure}
+
+The size is modest. Moving into money difficulty is about 21\% of the
+usual spread of distress between people in a country. The share of
+people with a score of 6 or more, a common sign of a problem, rose by
+7.6 percentage points. The money and support results passed every check
+in the plan. Job loss passed too, but it is weaker. It was 0.47 (CI 0.15
+to 0.79) in the 9 countries with at least 100 people in each group.
+
+Several tests limit what we can claim. Some of them we added after an
+independent check.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{It can run both ways.} Among people not in difficulty at
+  first, those with one standard deviation more distress were 3.8
+  percentage points more likely to be in difficulty later. People who
+  later moved into difficulty already started 0.77 points higher.
+\item
+  \textbf{Mood can colour the answers.} A person who feels low may also
+  rate their income as worse. When people moved into difficulty, they
+  also said that fewer people can be trusted (−0.15 standard
+  deviations). Household income brackets depend less on mood. A fall in
+  bracket went with 0.19 points more distress (CI 0.08 to 0.29), and
+  with 0.13 (CI 0.03 to 0.23) among people whose money rating did not
+  change. So the link is real but much smaller with this measure.
+\item
+  \textbf{We cannot compare rich and poor countries.} The links did not
+  clearly differ by income per person (all \(q\) above 0.18). But
+  answers repeat less well in poorer countries. The correlation between
+  a person's two distress scores is 0.16 in Nigeria and 0.72 in the
+  United Kingdom, and noisy answers hide real links. So the links in
+  poorer countries may be larger than we can see.
+\end{itemize}
+
 \subsection{Checks}\label{checks}
 
 The main results did not depend on one country. Leaving out each country
@@ -855,24 +1001,38 @@ prices each explain little of it in our data. Climate shocks, migration,
 faster news and changes in how people answer surveys are all possible.
 We did not test them.
 
+The data on the same people add one firm point. When money gets harder,
+people feel worse, and when it gets easier, they feel better, in every
+place we could test. This agrees with trials and natural experiments,
+which find that poverty and mental illness cause each other (Ridley et
+al. 2020). It does not explain the rise since 2006, because two rounds
+cannot show a long trend. But it suggests that average income may not be
+the best place to look. A country can grow while many of its people find
+it harder to live on what they have.
+
 \subsection{Limits}\label{limits}
 
-These are country averages. They cannot show what happens to one person,
-and they cannot prove cause. Low distress may also help growth. WHO
-suicide estimates are partly modelled where death records are poor, and
-suicide is under-reported where it carries stigma or legal risk. The
-Gallup data use about 1,000 people per country each year, so single
-years are noisy. Its survey method also changed in some countries, for
-example between phone and face-to-face interviews. Surveys also miss the
-worst moments. Interviews stop or leave places out during war. In the
-West Bank and Gaza, the 2023 interviews ended the week before 7 October
-(Gallup 2023), and Gallup could not survey Gaza in 2024 or 2025 (Gallup
-2025). Sudan has no survey after 2014 and Syria none after 2015. So our
-figures likely understate distress in countries at war. Trust surveys
-are rare. The change over time is drawn as a straight line, which is a
-simple picture of a more complex path. The tests of the change over
-time, the regression of services and ties, and the gain and loss split
-were not planned in advance.
+Most of our tests use country averages. They cannot show what happens to
+one person. None of our tests can prove cause. Low distress may also
+help growth. WHO suicide estimates are partly modelled where death
+records are poor, and suicide is under-reported where it carries stigma
+or legal risk. The Gallup data use about 1,000 people per country each
+year, so single years are noisy. Its survey method also changed in some
+countries, for example between phone and face-to-face interviews.
+Surveys also miss the worst moments. Interviews stop or leave places out
+during war. In the West Bank and Gaza, the 2023 interviews ended the
+week before 7 October (Gallup 2023), and Gallup could not survey Gaza in
+2024 or 2025 (Gallup 2025). Sudan has no survey after 2014 and Syria
+none after 2015. So our figures likely understate distress in countries
+at war. Trust surveys are rare. The study of the same people lost many
+of them between rounds, from about 10\% in China to about 77\% in Hong
+Kong. Correcting for who dropped out did not change the main results.
+Gallup also reports that some late answers in Germany, Spain and the
+United Kingdom do not match the first round well. The results hold
+without these countries. The change over time is drawn as a straight
+line, which is a simple picture of a more complex path. The tests of the
+change over time, the regression of services and ties, and the gain and
+loss split were not planned in advance.
 
 \section{Conclusion}\label{conclusion}
 
@@ -914,6 +1074,12 @@ Bolt, Jutta, and Jan Luiten van Zanden. 2024. {``Maddison‐style
 Estimates of the Evolution of the World Economy: A New 2023 Update.''}
 \emph{Journal of Economic Surveys} 39 (2): 631--71.
 \url{https://doi.org/10.1111/joes.12618}.
+
+\bibitem[\citeproctext]{ref-Bradshaw_2026}
+Bradshaw, Matt, Koichiro Shiba, Sung Joon Jang, et al. 2026.
+{``Demographic Variation in Symptoms of Depression and Anxiety across 22
+Global Flourishing Study Countries.''} \emph{Communications Medicine} 6
+(1). \url{https://doi.org/10.1038/s43856-025-01366-9}.
 
 \bibitem[\citeproctext]{ref-Cameron_2011}
 Cameron, A. Colin, Jonah B. Gelbach, and Douglas L. Miller. 2011.
@@ -1011,6 +1177,12 @@ Killingsworth, Matthew A., Daniel Kahneman, and Barbara Mellers. 2023.
 \emph{Proceedings of the National Academy of Sciences} 120 (10).
 \url{https://doi.org/10.1073/pnas.2208661120}.
 
+\bibitem[\citeproctext]{ref-Kroenke_2009}
+Kroenke, Kurt, Robert L. Spitzer, Janet B. W. Williams, and Bernd Löwe.
+2009. {``An Ultra-Brief Screening Scale for Anxiety and Depression: The
+PHQ--4.''} \emph{Psychosomatics} 50 (6): 613--21.
+\url{https://doi.org/10.1016/s0033-3182(09)70864-3}.
+
 \bibitem[\citeproctext]{ref-Lima_de_Miranda_2020}
 Lima de Miranda, Katharina, and Dennis J. Snower. 2020. {``Recoupling
 Economic and Social Prosperity.''} \emph{Global Perspectives} 1 (1).
@@ -1033,6 +1205,12 @@ Health: A Systematic Review and Meta-Analysis.''} \emph{Clinical
 Psychology Review} 33 (8): 1148--62.
 \url{https://doi.org/10.1016/j.cpr.2013.08.009}.
 
+\bibitem[\citeproctext]{ref-Ridley_2020}
+Ridley, Matthew, Gautam Rao, Frank Schilbach, and Vikram Patel. 2020.
+{``Poverty, Depression, and Anxiety: Causal Evidence and Mechanisms.''}
+\emph{Science} 370 (6522).
+\url{https://doi.org/10.1126/science.aay0214}.
+
 \bibitem[\citeproctext]{ref-Stevenson_2008}
 Stevenson, Betsey, and Justin Wolfers. 2008. {``Economic Growth and
 Subjective Well-Being: Reassessing the Easterlin Paradox.''}
@@ -1045,6 +1223,12 @@ McKee. 2009. {``The Public Health Effect of Economic Crises and
 Alternative Policy Responses in Europe: An Empirical Analysis.''}
 \emph{The Lancet} 374 (9686): 315--23.
 \url{https://doi.org/10.1016/s0140-6736(09)61124-7}.
+
+\bibitem[\citeproctext]{ref-VanderWeele_2025}
+VanderWeele, Tyler J., Byron R. Johnson, Piotr T. Bialowolski, et al.
+2025. {``The Global Flourishing Study: Study Profile and Initial Results
+on Flourishing.''} \emph{Nature Mental Health} 3 (6): 636--53.
+\url{https://doi.org/10.1038/s44220-025-00423-5}.
 
 \end{CSLReferences}
 

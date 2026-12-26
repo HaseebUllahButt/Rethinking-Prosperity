@@ -128,6 +128,29 @@ def same_income(r):
     save(fig, "fig4_same_income")
 
 
+def same_people(r):
+    """Figure 5. Change in distress for people whose money situation changed, by country."""
+    t = pd.DataFrame(r["countries"])
+    pooled = {x["test"]: x for x in r["links"]}
+    order = t[t.test == "money_worse"].sort_values("gdp_pc_ppp").code.tolist()
+    names = t.drop_duplicates("code").set_index("code").country.replace({"Hong Kong SAR, China": "Hong Kong", "Egypt, Arab Rep.": "Egypt"})
+    fig, axes = plt.subplots(1, 2, figsize=(8.2, 5.6), sharey=True)
+    for ax, (test, title, colour) in zip(axes, (("money_worse", "Moved into money difficulty", ORANGE), ("money_better", "Moved out of money difficulty", BLUE))):
+        s = t[t.test == test].set_index("code")
+        for i, c in enumerate(order):
+            ax.plot([s.effect[c] - 1.96 * s.se[c], s.effect[c] + 1.96 * s.se[c]], [i + 1.5] * 2, color=colour, lw=1.6, alpha=0.55, solid_capstyle="round")
+            ax.plot(s.effect[c], i + 1.5, "o", ms=6, color=colour, mec="white", mew=1)
+        m = pooled[test]
+        ax.plot([m["low"], m["high"]], [0, 0], color=INK, lw=2.4, solid_capstyle="round")
+        ax.plot(m["effect"], 0, "D", ms=7, color=INK, mec="white", mew=1)
+        ax.axvline(0, color=AXIS, lw=1, zorder=0)
+        ax.set(title=title, xlabel="change in distress, 0 to 12", yticks=[0, *(i + 1.5 for i in range(len(order)))], yticklabels=["All together", *names[order]], ylim=(-0.8, len(order) + 1.2))
+        ax.tick_params(length=0)
+        ax.spines["left"].set_visible(False)
+    fig.tight_layout(w_pad=1.5)
+    save(fig, "fig5_same_people")
+
+
 if __name__ == "__main__":
     import json
     results = json.loads((ROOT / "results" / "results.json").read_text())
@@ -136,3 +159,4 @@ if __name__ == "__main__":
     tide(panel)
     countries(panel)
     same_income(results)
+    same_people(json.loads((ROOT / "results" / "people.json").read_text()))

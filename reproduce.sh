@@ -12,6 +12,8 @@ echo "Raw files match."
 one=$!
 "$py" pipeline/causes.py > /dev/null &
 two=$!
-wait $one && wait $two
+"$py" pipeline/people.py > /dev/null &
+three=$!
+wait $one && wait $two && wait $three
 "$py" -m pytest -q pipeline
 "$py" pipeline/compare.py

@@ -62,3 +62,14 @@ One more check for money: the household income bracket went down or up, against 
 - We give the size next to the typical spread of distress between people (one standard deviation in wave 1), so readers can judge if it matters.
 - Null results are reported. Any test not listed here will be marked as added later.
 - One year and two interviews cannot explain a rise over fifteen years, and they do not prove cause.
+
+## Changes after the plan
+
+The plan above is unchanged. These points were added after the first run and an independent check:
+
+1. Details the plan did not state: weights that correct for dropout are capped at the 99th percentile in each country. Marital status is used as living with a partner or not. "Support" is linear, so it uses rises as well as falls.
+2. "Some probability sampling" includes eight countries that mix probability samples with web panels.
+3. Tests added, in `results/people_added_later.csv`: without Germany, Spain and the United Kingdom, where Gallup reports a problem with some late answers; job loss only in countries with at least 100 people in each group; income brackets among people whose money rating did not change; trust in people as the outcome; distress before the change; and how well answers repeat between rounds.
+4. Answers repeat less well in poorer countries. The comparison of poorer and richer countries in this plan is therefore not reliable, and the paper says so.
+
+The rule for a clear link gave the same result before and after these additions.

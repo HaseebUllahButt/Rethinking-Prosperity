@@ -28,6 +28,8 @@ SOURCES = {
     "who_ghe_suicide.json": (GHO.format("MH_12"), "WHO Global Health Observatory", "Estimated suicide rate, age standardised, per 100,000"),
     "whr_life_satisfaction.csv": (owid("happiness-cantril-ladder"), "World Happiness Report (Gallup), via Our World in Data", "Life satisfaction, 0 to 10"),
     "wvs_happy.csv": (owid("share-of-people-who-say-they-are-happy"), "World and European Values Surveys, via Our World in Data", "Percent who are very or rather happy"),
+    # the same people, twice
+    "gfs_all_countries_wave2.csv": ("https://osf.io/download/vrejf/", "Global Flourishing Study (Gallup, Harvard, Baylor), waves 1 and 2", "Answers of 207,919 adults, open non-sensitive file"),
     # social ties
     "wvs_trust.csv": (owid("self-reported-trust-attitudes"), "World and European Values Surveys, via Our World in Data", "Percent who say most people can be trusted"),
     "whr_panel_2005_2023.xls": ("https://web.archive.org/web/2024id_/https://happiness-report.s3.amazonaws.com/2024/DataForTable2.1.xls", "World Happiness Report 2024 (Gallup World Poll), archived copy", "Life satisfaction, social support, positive and negative feelings by year"),

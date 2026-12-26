@@ -16,21 +16,25 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 PAPER = ROOT / "paper"
 R = json.loads((ROOT / "results" / "results.json").read_text())
-R |= {f"causes_{k}": v for k, v in json.loads((ROOT / "results" / "causes.json").read_text()).items()}
+for part in ("causes", "people"):
+    R |= {f"{part}_{k}": v for k, v in json.loads((ROOT / "results" / f"{part}.json").read_text()).items()}
+R["people_size"] = [{"what": "all", **R["people_size"][0]}]
 KEYS = {"main": ["outcome", "test"], "paradox": ["outcome"], "shared_trend": ["outcome", "sample"], "groups": ["outcome", "group"],
         "who_carries_it": ["outcome", "model", "term"], "checks": ["outcome", "check"], "own_trends": ["outcome"],
         "good_and_bad_years": ["outcome", "term"], "strain": ["outcome", "strain"],
         "trend_checks": ["outcome", "sample"], "strain_surveyed": ["outcome"], "long_full": ["outcome"],
         "by_income": ["outcome", "group"], "strain_joint": ["outcome", "term"], "causes_links": ["outcome", "measure"],
-        "causes_checks": ["measure", "check"], "causes_explained": ["sample", "held_fixed"], "causes_coverage": ["group", "heavy"], "causes_added_later": ["measure", "check"]}
+        "causes_checks": ["measure", "check"], "causes_explained": ["sample", "held_fixed"], "causes_coverage": ["group", "heavy"], "causes_added_later": ["measure", "check"],
+        "people_links": ["test"], "people_checks": ["test", "check"], "people_added_later": ["test", "check"], "people_by_income": ["test"],
+        "people_other_way": ["test"], "people_sample": ["code"], "people_size": ["what"]}
 NAMES = {"log_suicide": "Suicide rate (%)", "life_satisfaction": "Life satisfaction (0 to 10)", "social_support": "Social support (points)",
          "trust": "Trust (points)", "negative_affect": "Negative feelings (points)", "one_person_households": "One-person households (points)",
          "marriage_rate": "Marriages per 1,000", "divorce_rate": "Divorces per 1,000", "fertility": "Births per woman"}
 
 
 def number(v, digits):
-    text = f"{v:.{digits}f}"
-    if float(text) == 0:
+    text = f"{v:,.{digits}f}"
+    if float(text.replace(",", "")) == 0:
         text = text.lstrip("-")
     return text.replace("-", "\u2212")
 
@@ -119,6 +123,19 @@ def causes_table():
                  "Change in each outcome for one typical within-country rise in conflict deaths or in food prices, at the same income.", "causes", [14, 7, 11, 6, 7, 11, 6])
 
 
+def people_table():
+    names = {"money_worse": "Moved into money difficulty", "money_better": "Moved out of money difficulty", "job_lost": "Lost a job",
+             "job_found": "Found a job", "support_fell": "Support fell by 3 points"}
+    rows = []
+    for t, name in names.items():
+        r = row("people_links", [t])
+        same = r["countries_above_zero"] if r["effect"] > 0 else r["countries"] - r["countries_above_zero"]
+        changed = "" if t == "support_fell" else f"{r['changed']:,}"
+        rows.append([name, number(r["effect"], 2), interval(r, 2), p_text(r["q"]), f"{same} of {r['countries']}", changed, f"{r['people']:,}"])
+    return table(rows, ["Change", "Distress", "95% CI", "q", "Same sign", "Changed", "People"],
+                 "Change in distress (0 to 12) for people whose life changed between the two rounds. Same sign counts the countries that agree with the joint result.", "people", [15, 7, 11, 7, 8, 8, 8])
+
+
 def data_table():
     c = pd.read_csv(ROOT / "data" / "COVERAGE.csv").set_index("variable")
     use = [("gdp_pc_ppp", "GDP per person", "World Bank"), ("suicide", "Suicide, estimated", "WHO Global Health Observatory"),
@@ -146,7 +163,7 @@ def references(text):
 
 def main():
     text = (PAPER / "paper.template.md").read_text()
-    for name, make in (("data", data_table), ("main", main_table), ("strain", strain_table), ("where", where_table), ("causes", causes_table)):
+    for name, make in (("data", data_table), ("main", main_table), ("strain", strain_table), ("where", where_table), ("causes", causes_table), ("people", people_table)):
         text = text.replace("{{TABLE " + name + "}}", make())
     removed = pd.read_csv(ROOT / "data" / "REMOVED.csv").groupby("reason").size()
     for tag, reason in (("REMOVED", "impossible value"), ("FORECASTS", "UN forecast"), ("GUESSED", "no survey in or around this year")):
