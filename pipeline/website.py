@@ -1,6 +1,6 @@
 """Write the data for the website.
 
-    python pipeline/website.py ../DV-Project/public/data
+    python pipeline/website.py ../Rethinking-Prosperity-Site/public/data
 
 story.json   the numbers behind the story page (small, loaded first)
 series.json  every measure by country and year from 1990 (loaded by the Countries and Explore pages)
