@@ -1,0 +1,14 @@
+code,country,year,column,removed_value
+CUW,Curaçao,2012,education_spend,6.31813e-06
+CUW,Curaçao,2015,education_spend,7.32209e-06
+CUW,Curaçao,2016,education_spend,7.21067e-06
+CUW,Curaçao,2018,education_spend,6.75489e-06
+CUW,Curaçao,2019,education_spend,6.55689e-06
+CUW,Curaçao,2020,education_spend,7.80099e-06
+CUW,Curaçao,2021,education_spend,7.21188e-06
+CUW,Curaçao,2022,education_spend,6.18258e-06
+FSM,"Micronesia, Fed. Sts.",1972,education_spend,66.9003067016602
+FSM,"Micronesia, Fed. Sts.",2014,education_spend,0.0123500004410744
+QAT,Qatar,2013,education_spend,0.0
+TUR,Türkiye,1998,education_spend,0.0
+ZWE,Zimbabwe,2020,education_spend,60.4277304

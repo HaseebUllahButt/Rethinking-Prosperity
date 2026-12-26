@@ -1,8 +1,7 @@
-pandas
+pandas>=2.2
 numpy
+scipy
+statsmodels
 matplotlib
-seaborn
-jupyter
-scikit-learn
-openpyxl
-pycountry
+xlrd
+pytest

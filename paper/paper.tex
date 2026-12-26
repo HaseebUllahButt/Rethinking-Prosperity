@@ -1,0 +1,758 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Rethinking prosperity: income growth{,} rising distress and weaker social support in 154 countries},
+  pdfauthor={Haseeb Ullah Butt},
+  pdfkeywords={\xmpquote{economic growth}, \xmpquote{subjective
+wellbeing}, \xmpquote{suicide}, \xmpquote{social
+support}, \xmpquote{negative affect}, \xmpquote{Easterlin
+paradox}, \xmpquote{panel data}},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Rethinking prosperity: income growth, rising distress and weaker
+social support in 154 countries}
+\author{Haseeb Ullah Butt}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Does a country feel better when it gets richer? We joined open data on
+income, suicide, life satisfaction, social support, trust and negative
+feelings for up to 179 countries between 1990 and 2023. We compared each
+country with itself over time. A doubling of income went with a suicide
+rate 9\% lower (95\% CI −16 to −2), life satisfaction 0.86 points
+higher, social support 7.4 percentage points higher and negative
+feelings 4.9 points lower. Trust showed no clear link. Yet income grew
+in 126 of 141 countries, and negative feelings rose in 79 of those. In
+exploratory tests, negative feelings rose by 4.8 points and social
+support fell by 3.0 points per ten years at the same income. Without
+holding income fixed, the fall in social support was much smaller. Both
+shifts were larger outside high-income countries. Suicide fell over the
+same period. Growth and distress rose together, but growth does not look
+like the source of the distress. It looks like a partial shield against
+it. These are associations and do not prove cause.
+\end{abstract}
+
+\section{Introduction}\label{introduction}
+
+Most governments treat income growth as the main sign of progress.
+Easterlin questioned this in 1974. He found that richer people were
+happier than poorer people in the same country, but that countries did
+not become happier as they grew (Easterlin 1974). Later work with longer
+data supported him (Easterlin et al. 2010). Other studies disagreed, and
+found that income and life satisfaction move together across countries
+and over time (Stevenson and Wolfers 2008; Deaton 2008).
+
+Part of the disagreement is about what is measured. Income has a
+stronger link with how people judge their life than with how they felt
+yesterday (Kahneman and Deaton 2010), although later work found that
+daily feelings also improve with income for most people (Killingsworth
+et al. 2023). Suicide adds another puzzle. Some happy places have high
+suicide rates (Daly et al. 2011), and deaths of despair rose in the
+United States while its economy grew (Case and Deaton 2015). At the same
+time, suicide has fallen across most of the world since 1990 (Davis
+Weaver et al. 2025).
+
+Social ties may explain part of this. People with stronger relationships
+live longer (Holt-Lunstad et al. 2010) and report higher wellbeing
+(Helliwell and Putnam 2004). Some authors argue that economic and social
+progress have come apart, and that social progress needs its own
+measures (Lima de Miranda and Snower 2020). Daly and Macchia showed that
+emotional distress rose from 25\% to 31\% of people between 2009 and
+2021 in 113 countries (Daly and Macchia 2023).
+
+This leaves an open question. Is rising distress a cost of growth, or
+does it happen beside growth? A chart of the two lines cannot answer
+this, because both go up. We separate them by asking two questions of
+the same data:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  When a country's income is higher than usual for that country, are its
+  people better or worse off?
+\item
+  At the same level of income, how have things changed over time?
+\end{enumerate}
+
+We look at five outcomes together: suicide, life satisfaction, social
+support, trust and negative feelings.
+
+\section{Data}\label{data}
+
+All data are open. Table 1 lists the sources. Income is GDP per person
+in constant international dollars. Suicide is the age-standardised rate
+estimated by the World Health Organization for 2000 to 2023. Life
+satisfaction, social support and negative feelings come from the Gallup
+World Poll as published by the World Happiness Report. Social support is
+the share of people who have someone to count on in times of trouble.
+Negative feelings are the average share of people who felt worry,
+sadness and anger during much of the day before. Trust is the share who
+say that most people can be trusted, from the World and European Values
+Surveys.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2930}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3694}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1592}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1783}}@{}}
+\caption{Data sources and coverage in the merged table.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Measure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Countries
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Years
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Measure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Countries
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Years
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+GDP per person & World Bank & 199 & 1990 to 2024 \\
+Suicide, estimated & WHO Global Health Observatory & 185 & 2000 to
+2023 \\
+Suicide, registered deaths & WHO Mortality Database & 112 & 1960 to
+2024 \\
+Life satisfaction & World Happiness Report & 163 & 2005 to 2023 \\
+Social support & World Happiness Report & 162 & 2005 to 2023 \\
+Negative feelings & World Happiness Report & 162 & 2005 to 2023 \\
+Trust & World and European Values Surveys & 114 & 1984 to 2022 \\
+One-person households & UN and national statistics & 148 & 1960 to
+2018 \\
+Household debt & Bank for International Settlements & 43 & 1960 to
+2024 \\
+House price to income & OECD & 40 & 1960 to 2024 \\
+Income inequality (Gini) & World Bank & 171 & 1963 to 2024 \\
+Wealth share of top 10\% & World Inequality Database & 209 & 1960 to
+2024 \\
+Unemployment & World Bank & 187 & 1991 to 2024 \\
+\end{longtable}
+
+The unit is one country in one year. We follow four rules. Missing
+values stay missing. Regional totals are never counted as countries.
+Projected population figures are not used as records. Each value must
+fall inside a believable range, and 13 impossible education figures in
+the source were removed and logged.
+
+\section{Methods}\label{methods}
+
+\subsection{Main tests}\label{main-tests}
+
+The analysis plan was written after we checked data coverage and before
+any model was run on this dataset. An earlier version of the project had
+already shown that suicide fell while GDP rose. The plan has three main
+tests for each outcome.
+
+\textbf{Between countries.} We compare country averages. This is the
+picture that most charts show.
+
+\textbf{Within countries.} We compare each country with itself, after
+removing whatever changed for all countries in the same year:
+
+\[y_{ct} = \beta \log(\mathrm{GDP}_{ct}) + \alpha_c + \gamma_t + \varepsilon_{ct}\]
+
+Here \(\alpha_c\) absorbs everything fixed about a country, such as
+religion or climate, and \(\gamma_t\) absorbs world events. Standard
+errors are grouped by country. This is our main test. The difference
+between the first two tests follows the logic of Mundlak (Mundlak 1978).
+
+\textbf{Long change.} We take each country's first three and last three
+observations, at least eight years apart, and relate the two changes.
+Each country counts once.
+
+Effects are reported for a doubling of income, which is
+\(\beta \log 2\). Suicide is modelled as a logarithm, so its results are
+close to percent changes. We correct for testing several outcomes with
+the Benjamini and Hochberg method (Benjamini and Hochberg 1995) and
+report the corrected value as \(q\).
+
+\subsection{Strain}\label{strain}
+
+We then ask if some kinds of economic strain go with worse outcomes at
+the same income. We test household debt, house prices relative to
+income, income inequality, wealth concentration and unemployment. Debt
+can hold back whole economies (Mian et al. 2017) and goes with worse
+mental health in individuals (Richardson et al. 2013). Unemployment has
+been linked to suicide in Europe (Stuckler et al. 2009). Each effect is
+for one typical move inside a country, which is one standard deviation
+of the within-country values.
+
+\subsection{Exploratory tests}\label{exploratory-tests}
+
+The first results suggested a shift over time that was separate from
+income. We studied it with tests that were not in the plan, so they
+should be read as leads and not as confirmed findings. We replaced the
+year effects with a straight line over time and kept income in the
+model. The slope of that line is the change per ten years at the same
+income:
+
+\[y_{ct} = \beta \log(\mathrm{GDP}_{ct}) + \delta\, \frac{t}{10} + \alpha_c + \varepsilon_{ct}\]
+
+We also gave each country its own trend line, split income changes into
+gains and losses, and compared countries by their public services and
+social support at the start of the period.
+
+\section{Results}\label{results}
+
+\subsection{Richer years are better
+years}\label{richer-years-are-better-years}
+
+Table 2 and Figure 1 show the main results. Inside countries, a doubling
+of income went with a suicide rate 9.0\% lower (95\% CI −16.0 to −1.9;
+\(q\) = 0.017). Life satisfaction was 0.86 points higher (CI 0.49 to
+1.22) and social support was 7.4 points higher (CI 4.3 to 10.4).
+Negative feelings, a secondary outcome, were 4.9 points lower (CI −8.7
+to −1.2).
+
+Trust was different. Richer countries have more trust, but a country did
+not gain trust when its income grew (−3.4 points, CI −7.9 to 1.2). Trust
+has far fewer surveys, so this range is wide.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Income effects by outcome. Each dot is the change that goes with a doubling of income. Lines are 95\% confidence intervals.}]{figures/fig1_income_effects.png}}
+\caption{Income effects by outcome. Each dot is the change that goes
+with a doubling of income. Lines are 95\% confidence intervals.}
+\end{figure}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2312}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1256}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1106}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1709}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1106}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1407}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1106}}@{}}
+\caption{Change in each outcome for a doubling of income. The interval,
+q value and counts are for the within-country test. The first four
+outcomes are the main ones.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Outcome
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Between
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Within
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Countries
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Rows
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Outcome
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Between
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Within
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Countries
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Rows
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Suicide rate (\%) & −9.5 & −9.0 & −16.0 to −1.9 & 0.017 & 179 & 4,265 \\
+Life satisfaction (0 to 10) & 0.53 & 0.86 & 0.49 to 1.22 &
+\textless0.001 & 154 & 2,297 \\
+Social support (points) & 5.5 & 7.4 & 4.3 to 10.4 & \textless0.001 & 154
+& 2,286 \\
+Trust (points) & 5.7 & −3.4 & −7.9 to 1.2 & 0.148 & 91 & 367 \\
+Negative feelings (points) & −1.3 & −4.9 & −8.7 to −1.2 & 0.023 & 154 &
+2,283 \\
+One-person households (points) & 4.6 & 1.2 & −0.6 to 3.0 & 0.317 & 121 &
+813 \\
+Marriages per 1,000 & −0.38 & 1.28 & 0.40 to 2.17 & 0.023 & 46 &
+1,374 \\
+Divorces per 1,000 & 0.19 & −0.06 & −0.56 to 0.45 & 0.825 & 45 &
+1,267 \\
+Births per woman & −0.73 & 0.07 & −0.06 to 0.21 & 0.339 & 199 & 6,792 \\
+\end{longtable}
+
+The long-change test gave similar sizes for suicide, life satisfaction
+and social support. For suicide it was close to the usual limit after
+correction (\(q\) = 0.055).
+
+\subsection{Growth and distress rose
+together}\label{growth-and-distress-rose-together}
+
+These links predict that a growing world should feel better. It mostly
+did not. Of 126 countries whose income grew, negative feelings rose in
+79 (63\%) and social support fell in 79 (63\%). Life satisfaction fell
+in 51 (40\%). Suicide was the exception. It rose in only 39 of 160
+growing countries (24\%).
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio,alt={Income growth and change in negative feelings, one dot per country. Above the line, negative feelings rose.}]{figures/fig3_countries.png}
+\caption{Income growth and change in negative feelings, one dot per
+country. Above the line, negative feelings rose.}
+\end{figure}
+
+Figure 2 shows why both statements can be true. The dots slope down, so
+faster growth goes with a smaller rise, although this slope alone is
+uncertain (−5.0 points per doubling, CI −11.4 to 1.3). But most dots sit
+above zero. On average negative feelings rose by 3.4 points per ten
+years.
+
+\subsection{The shift at the same
+income}\label{the-shift-at-the-same-income}
+
+Figure 3 measures that shift. At the same income, negative feelings rose
+by 4.8 points per ten years (CI 3.5 to 6.1) and social support fell by
+3.0 points (CI −4.0 to −1.9). Without holding income fixed the changes
+were smaller: 3.5 points for negative feelings and −0.9 for social
+support. So the plain lines for social support look almost flat (Figure
+4), but they should have risen with income and did not. Both shifts
+appear before 2020, so the pandemic is not the only reason. Both also
+appear when we keep only countries that were surveyed from 2008 or
+earlier to 2021 or later. For life satisfaction the change was small and
+uncertain (−0.11, CI −0.24 to 0.01).
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Change per ten years at the same income. Lines are 95\% confidence intervals.}]{figures/fig4_same_income.png}}
+\caption{Change per ten years at the same income. Lines are 95\%
+confidence intervals.}
+\end{figure}
+
+The rise was much larger outside high-income countries: 7.6 points per
+ten years against 1.4. Figure 4 shows the same split without any model.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Negative feelings and social support in the same countries every year. Bands are 95\% confidence intervals for the average country.}]{figures/fig2_shared_trend.png}}
+\caption{Negative feelings and social support in the same countries
+every year. Bands are 95\% confidence intervals for the average
+country.}
+\end{figure}
+
+Suicide moved the other way. At the same income it fell by 7.6\% per ten
+years. So the world has fewer suicides and more daily distress at the
+same time, and one should not be used as a stand-in for the other.
+
+To see the balance, compare the two sizes. With an income effect of −4.8
+points per doubling, a country would need to double its income about
+every ten years just to hold negative feelings level. Very few countries
+grow that fast.
+
+\subsection{Who carries the rise}\label{who-carries-the-rise}
+
+We grouped countries by public services (public health spending and
+control of corruption) and social support in the years up to 2010, and
+then looked at what changed. Negative feelings rose by 7.4 points per
+ten years in the 51 countries that started weak on both. They rose by
+0.6 in the 53 that started strong on both. With income growth, starting
+income, starting level and region held fixed, stronger starting ties
+still went with a smaller rise (−2.2 points per standard deviation, CI
+−3.9 to −0.5). Services did not. The result for ties was not clear in a
+simpler model with income only (\(p\) = 0.15), so it needs a separate
+test.
+
+\subsection{Which kinds of strain
+matter}\label{which-kinds-of-strain-matter}
+
+Unemployment was the clearest strain (Table 3). At the same income, a
+typical rise in unemployment went with worse results on four of five
+outcomes. A rise in house prices relative to income went with lower life
+satisfaction and lower social support. Household debt and income
+inequality showed no clear link with any outcome. Wealth concentration
+went with slightly fewer negative feelings, which we did not expect.
+Wealth shares are heavily estimated in many countries, so we do not read
+much into it.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2164}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1462}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1637}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1637}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1287}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1813}}@{}}
+\caption{Change in each outcome for one typical within-country rise in
+each strain, at the same income. A star marks q below
+0.05.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Strain
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Suicide (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Life satisfaction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Social support
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Trust
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Negative feelings
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Strain
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Suicide (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Life satisfaction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Social support
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Trust
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Negative feelings
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Unemployment & 2.16* & −0.10* & −0.87* & −0.70 & 1.26* \\
+House price to income & 0.33 & −0.06* & −0.49* & 0.83 & 0.16 \\
+Household debt & 0.63 & 0.01 & 0.38 & 0.01 & 0.21 \\
+Income inequality & −1.03 & −0.02 & 0.10 & 0.31 & 0.00 \\
+Wealth share of top 10\% & 0.31 & 0.00 & 0.18 & 0.04 & −0.61* \\
+\end{longtable}
+
+\subsection{Checks}\label{checks}
+
+The main results did not depend on one country. Leaving out each country
+in turn kept the suicide effect between −10.5\% and −7.6\%. Results were
+similar before 2020, with Maddison income data (Bolt and Zanden 2024),
+and without very small countries. There was one exception. With Maddison
+data the fall in trust became significant on its own (−3.9 points, CI
+−7.4 to −0.4), so a cost of growth for trust is possible.
+
+Two checks were weaker, both for suicide. With registered deaths in
+place of WHO estimates, the effect had the same sign but was uncertain
+(−19.7\%, CI −41.4 to 2.0; 107 countries). When each country had its own
+trend line, the effect fell to −5.6\% (CI −12.2 to 0.9). The same hard
+test left the other links in place: life satisfaction 1.16, social
+support 8.5 and negative feelings −7.2.
+
+Earlier work found that wellbeing reacts more to recessions than to
+growth (De Neve et al. 2018). Our estimates point the same way. A 10\%
+loss of income went with 1.7 points more negative feelings, and a 10\%
+gain with 0.4 points fewer. But the difference between the two was not
+significant (\(p\) = 0.12).
+
+\section{Discussion}\label{discussion}
+
+The popular version of the prosperity paradox says that growth makes
+people unwell. Our data do not support that version. In the same
+country, richer years went with fewer suicides, better lives and
+stronger support. Trust is the one outcome where a cost remains
+possible. The data support a different version. Daily distress rose and
+social support fell short for reasons other than income growth, and
+growth was only strong enough to cancel part of it.
+
+This changes the policy question. If growth caused the distress, slower
+growth might help. If growth is a partial shield, slower growth would
+remove protection. The better question is what else is pushing, and why
+it pushes hardest in poorer countries. Our results give some leads. Jobs
+and housing costs matter beyond income. Countries that began with strong
+social ties saw a smaller rise.
+
+We cannot say what the shared force is. Conflict, food prices, climate
+shocks, migration, faster news and changes in how people answer surveys
+are all possible. We did not test them.
+
+\subsection{Limits}\label{limits}
+
+These are country averages. They cannot show what happens to one person,
+and they cannot prove cause. Low distress may also help growth. WHO
+suicide estimates are partly modelled where death records are poor, and
+suicide is under-reported where it carries stigma or legal risk. The
+Gallup data use about 1,000 people per country each year, so single
+years are noisy. Its survey method also changed in some countries, for
+example between phone and face-to-face interviews. Trust surveys are
+rare. The shared shift is drawn as a straight line, which is a simple
+picture of a more complex path. The tests of the shared shift, the ties
+result and the gain and loss split were not planned in advance.
+
+\section{Conclusion}\label{conclusion}
+
+Prosperity and distress grew together, but not because one fed the other
+in any way that we can see. Inside countries, more income still goes
+with better lives. It is no longer enough to keep people from feeling
+worse. A fair measure of progress should follow income, social support
+and daily feelings side by side.
+
+\section*{Data and code}\label{data-and-code}
+\addcontentsline{toc}{section}{Data and code}
+
+All sources, code, the merged table and every result are at
+\url{https://github.com/HaseebUllahButt/Rethinking-Prosperity}. The
+numbers in this paper are filled in by the code.
+
+\section*{Use of AI tools}\label{use-of-ai-tools}
+\addcontentsline{toc}{section}{Use of AI tools}
+
+Claude (Anthropic) was used to write analysis code and to draft and edit
+the text. The author is responsible for the content.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-Benjamini_1995}
+Benjamini, Yoav, and Yosef Hochberg. 1995. {``Controlling the False
+Discovery Rate: A Practical and Powerful Approach to Multiple
+Testing.''} \emph{Journal of the Royal Statistical Society Series B:
+Statistical Methodology} 57 (1): 289--300.
+\url{https://doi.org/10.1111/j.2517-6161.1995.tb02031.x}.
+
+\bibitem[\citeproctext]{ref-Bolt_2024}
+Bolt, Jutta, and Jan Luiten van Zanden. 2024. {``Maddison‐style
+Estimates of the Evolution of the World Economy: A New 2023 Update.''}
+\emph{Journal of Economic Surveys} 39 (2): 631--71.
+\url{https://doi.org/10.1111/joes.12618}.
+
+\bibitem[\citeproctext]{ref-Case_2015}
+Case, Anne, and Angus Deaton. 2015. {``Rising Morbidity and Mortality in
+Midlife among White Non-Hispanic Americans in the 21st Century.''}
+\emph{Proceedings of the National Academy of Sciences} 112 (49):
+15078--83. \url{https://doi.org/10.1073/pnas.1518393112}.
+
+\bibitem[\citeproctext]{ref-Daly_2011}
+Daly, Mary C., Andrew J. Oswald, Daniel Wilson, and Stephen Wu. 2011.
+{``Dark Contrasts: The Paradox of High Rates of Suicide in Happy
+Places.''} \emph{Journal of Economic Behavior \& Organization} 80 (3):
+435--42. \url{https://doi.org/10.1016/j.jebo.2011.04.007}.
+
+\bibitem[\citeproctext]{ref-Daly_2023}
+Daly, Michael, and Lucía Macchia. 2023. {``Global Trends in Emotional
+Distress.''} \emph{Proceedings of the National Academy of Sciences} 120
+(14). \url{https://doi.org/10.1073/pnas.2216207120}.
+
+\bibitem[\citeproctext]{ref-Davis_Weaver_2025}
+Davis Weaver, Nicole, Gregory J Bertolacci, Emily Rosenblad, et al.
+2025. {``Global, Regional, and National Burden of Suicide, 1990--2021: A
+Systematic Analysis for the Global Burden of Disease Study 2021.''}
+\emph{The Lancet Public Health} 10 (3): e189--202.
+\url{https://doi.org/10.1016/s2468-2667(25)00006-4}.
+
+\bibitem[\citeproctext]{ref-De_Neve_2018}
+De Neve, Jan-Emmanuel, George Ward, Femke De Keulenaer, Bert Van
+Landeghem, Georgios Kavetsos, and Michael I. Norton. 2018. {``The
+Asymmetric Experience of Positive and Negative Economic Growth: Global
+Evidence Using Subjective Well-Being Data.''} \emph{The Review of
+Economics and Statistics} 100 (2): 362--75.
+\url{https://doi.org/10.1162/rest_a_00697}.
+
+\bibitem[\citeproctext]{ref-Deaton_2008}
+Deaton, Angus. 2008. {``Income, Health, and Well-Being around the World:
+Evidence from the Gallup World Poll.''} \emph{Journal of Economic
+Perspectives} 22 (2): 53--72. \url{https://doi.org/10.1257/jep.22.2.53}.
+
+\bibitem[\citeproctext]{ref-EASTERLIN_1974}
+Easterlin, Richard A. 1974. {``Does Economic Growth Improve the Human
+Lot? Some Empirical Evidence.''} In \emph{Nations and Households in
+Economic Growth}. Elsevier.
+\url{https://doi.org/10.1016/b978-0-12-205050-3.50008-7}.
+
+\bibitem[\citeproctext]{ref-Easterlin_2010}
+Easterlin, Richard A., Laura Angelescu McVey, Malgorzata Switek, Onnicha
+Sawangfa, and Jacqueline Smith Zweig. 2010. {``The Happiness--Income
+Paradox Revisited.''} \emph{Proceedings of the National Academy of
+Sciences} 107 (52): 22463--68.
+\url{https://doi.org/10.1073/pnas.1015962107}.
+
+\bibitem[\citeproctext]{ref-Helliwell_2004}
+Helliwell, John F., and Robert D. Putnam. 2004. {``The Social Context of
+Well--Being.''} \emph{Philosophical Transactions of the Royal Society of
+London. Series B: Biological Sciences} 359 (1449): 1435--46.
+\url{https://doi.org/10.1098/rstb.2004.1522}.
+
+\bibitem[\citeproctext]{ref-Holt_Lunstad_2010}
+Holt-Lunstad, Julianne, Timothy B. Smith, and J. Bradley Layton. 2010.
+{``Social Relationships and Mortality Risk: A Meta-Analytic Review.''}
+\emph{PLoS Medicine} 7 (7): e1000316.
+\url{https://doi.org/10.1371/journal.pmed.1000316}.
+
+\bibitem[\citeproctext]{ref-Kahneman_2010}
+Kahneman, Daniel, and Angus Deaton. 2010. {``High Income Improves
+Evaluation of Life but Not Emotional Well-Being.''} \emph{Proceedings of
+the National Academy of Sciences} 107 (38): 16489--93.
+\url{https://doi.org/10.1073/pnas.1011492107}.
+
+\bibitem[\citeproctext]{ref-Killingsworth_2023}
+Killingsworth, Matthew A., Daniel Kahneman, and Barbara Mellers. 2023.
+{``Income and Emotional Well-Being: A Conflict Resolved.''}
+\emph{Proceedings of the National Academy of Sciences} 120 (10).
+\url{https://doi.org/10.1073/pnas.2208661120}.
+
+\bibitem[\citeproctext]{ref-Lima_de_Miranda_2020}
+Lima de Miranda, Katharina, and Dennis J. Snower. 2020. {``Recoupling
+Economic and Social Prosperity.''} \emph{Global Perspectives} 1 (1).
+\url{https://doi.org/10.1525/001c.11867}.
+
+\bibitem[\citeproctext]{ref-Mian_2017}
+Mian, Atif, Amir Sufi, and Emil Verner. 2017. {``Household Debt and
+Business Cycles Worldwide*.''} \emph{The Quarterly Journal of Economics}
+132 (4): 1755--817. \url{https://doi.org/10.1093/qje/qjx017}.
+
+\bibitem[\citeproctext]{ref-Mundlak_1978}
+Mundlak, Yair. 1978. {``On the Pooling of Time Series and Cross Section
+Data.''} \emph{Econometrica} 46 (1): 69.
+\url{https://doi.org/10.2307/1913646}.
+
+\bibitem[\citeproctext]{ref-Richardson_2013}
+Richardson, Thomas, Peter Elliott, and Ronald Roberts. 2013. {``The
+Relationship between Personal Unsecured Debt and Mental and Physical
+Health: A Systematic Review and Meta-Analysis.''} \emph{Clinical
+Psychology Review} 33 (8): 1148--62.
+\url{https://doi.org/10.1016/j.cpr.2013.08.009}.
+
+\bibitem[\citeproctext]{ref-Stevenson_2008}
+Stevenson, Betsey, and Justin Wolfers. 2008. {``Economic Growth and
+Subjective Well-Being: Reassessing the Easterlin Paradox.''}
+\emph{Brookings Papers on Economic Activity} 2008 (1): 1--87.
+\url{https://doi.org/10.1353/eca.0.0001}.
+
+\bibitem[\citeproctext]{ref-Stuckler_2009}
+Stuckler, David, Sanjay Basu, Marc Suhrcke, Adam Coutts, and Martin
+McKee. 2009. {``The Public Health Effect of Economic Crises and
+Alternative Policy Responses in Europe: An Empirical Analysis.''}
+\emph{The Lancet} 374 (9686): 315--23.
+\url{https://doi.org/10.1016/s0140-6736(09)61124-7}.
+
+\end{CSLReferences}
+
+\end{document}

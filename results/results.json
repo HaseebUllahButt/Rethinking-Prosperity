@@ -1,0 +1,3120 @@
+{
+ "main": [
+  {
+   "outcome": "log_suicide",
+   "family": "main",
+   "test": "between",
+   "effect": -9.494056410747746,
+   "low": -15.5087469812617,
+   "high": -3.4793658402337897,
+   "p": 0.0021458337174125697,
+   "rows": 179,
+   "countries": 179,
+   "r": -0.19505444973010672,
+   "q": 0.0021458337174125697
+  },
+  {
+   "outcome": "log_suicide",
+   "family": "main",
+   "test": "within",
+   "effect": -8.971154595523277,
+   "low": -16.02678720525643,
+   "high": -1.9155219857901258,
+   "p": 0.012996012141517872,
+   "rows": 4265,
+   "countries": 179,
+   "q": 0.017328016188690495
+  },
+  {
+   "outcome": "log_suicide",
+   "family": "main",
+   "test": "long_change",
+   "effect": -9.729221927923907,
+   "low": -19.056657168419523,
+   "high": -0.4017866874282933,
+   "p": 0.041010825947333525,
+   "rows": 179,
+   "countries": 179,
+   "average_change_per_decade": -10.301335058284016,
+   "average_low": -13.113599065542617,
+   "average_high": -7.489071051025432,
+   "q": 0.05468110126311137
+  },
+  {
+   "outcome": "life_satisfaction",
+   "family": "main",
+   "test": "between",
+   "effect": 0.5322254179344345,
+   "low": 0.476090574556061,
+   "high": 0.5883602613128079,
+   "p": 2.48712266124357e-41,
+   "rows": 154,
+   "countries": 154,
+   "r": 0.8345346414253525,
+   "q": 9.94849064497428e-41
+  },
+  {
+   "outcome": "life_satisfaction",
+   "family": "main",
+   "test": "within",
+   "effect": 0.8561241872352681,
+   "low": 0.49154082190836107,
+   "high": 1.2207075525621751,
+   "p": 7.460385169539012e-06,
+   "rows": 2297,
+   "countries": 154,
+   "q": 1.4920770339078023e-05
+  },
+  {
+   "outcome": "life_satisfaction",
+   "family": "main",
+   "test": "long_change",
+   "effect": 0.678198642633655,
+   "low": 0.2016302352583456,
+   "high": 1.1547670500089644,
+   "p": 0.005608030110494192,
+   "rows": 141,
+   "countries": 141,
+   "average_change_per_decade": 0.12514557867818932,
+   "average_low": 0.03722174978108041,
+   "average_high": 0.21306940757529824,
+   "q": 0.022432120441976768
+  },
+  {
+   "outcome": "social_support",
+   "family": "main",
+   "test": "between",
+   "effect": 5.451178646662668,
+   "low": 4.6001198827924625,
+   "high": 6.302237410532873,
+   "p": 1.5925723357950772e-25,
+   "rows": 154,
+   "countries": 154,
+   "r": 0.7670145425297674,
+   "q": 3.1851446715901544e-25
+  },
+  {
+   "outcome": "social_support",
+   "family": "main",
+   "test": "within",
+   "effect": 7.365282301668907,
+   "low": 4.329935180778021,
+   "high": 10.400629422559794,
+   "p": 3.8444268129648995e-06,
+   "rows": 2286,
+   "countries": 154,
+   "q": 1.4920770339078023e-05
+  },
+  {
+   "outcome": "social_support",
+   "family": "main",
+   "test": "long_change",
+   "effect": 6.60312839877028,
+   "low": 1.4963038077099333,
+   "high": 11.709952989830626,
+   "p": 0.011647106467791626,
+   "rows": 141,
+   "countries": 141,
+   "average_change_per_decade": -1.1914433569524285,
+   "average_low": -2.1512407186707536,
+   "average_high": -0.23164599523410234,
+   "q": 0.02329421293558325
+  },
+  {
+   "outcome": "trust",
+   "family": "main",
+   "test": "between",
+   "effect": 5.7436446747332095,
+   "low": 3.4243200245723093,
+   "high": 8.06296932489411,
+   "p": 3.930443033071621e-06,
+   "rows": 91,
+   "countries": 91,
+   "r": 0.5054285712326462,
+   "q": 5.240590710762162e-06
+  },
+  {
+   "outcome": "trust",
+   "family": "main",
+   "test": "within",
+   "effect": -3.356137311411201,
+   "low": -7.9224012594217195,
+   "high": 1.2101266365993177,
+   "p": 0.14772355554871822,
+   "rows": 367,
+   "countries": 91,
+   "q": 0.14772355554871822
+  },
+  {
+   "outcome": "trust",
+   "family": "main",
+   "test": "long_change",
+   "effect": 0.4431994677223813,
+   "low": -6.26701734142985,
+   "high": 7.153416276874612,
+   "p": 0.8958308969427564,
+   "rows": 87,
+   "countries": 87,
+   "average_change_per_decade": -1.287014559494445,
+   "average_low": -2.7937757961649012,
+   "average_high": 0.21974667717601015,
+   "q": 0.8958308969427564
+  },
+  {
+   "outcome": "negative_affect",
+   "family": "secondary",
+   "test": "between",
+   "effect": -1.3419699360924313,
+   "low": -1.9298724867132198,
+   "high": -0.7540673854716425,
+   "p": 1.2895320459751159e-05,
+   "rows": 154,
+   "countries": 154,
+   "r": -0.32147741523627515,
+   "q": 2.149220076625193e-05
+  },
+  {
+   "outcome": "negative_affect",
+   "family": "secondary",
+   "test": "within",
+   "effect": -4.945940527089177,
+   "low": -8.658300584352247,
+   "high": -1.2335804698261084,
+   "p": 0.009356657454243895,
+   "rows": 2283,
+   "countries": 154,
+   "q": 0.023391643635609735
+  },
+  {
+   "outcome": "negative_affect",
+   "family": "secondary",
+   "test": "long_change",
+   "effect": -5.009863198111661,
+   "low": -11.357103681049814,
+   "high": 1.3373772848264918,
+   "p": 0.12089630228596217,
+   "rows": 141,
+   "countries": 141,
+   "average_change_per_decade": 3.3573352187456424,
+   "average_low": 2.261769704032008,
+   "average_high": 4.45290073345928,
+   "q": 0.47241295091055224
+  },
+  {
+   "outcome": "one_person_households",
+   "family": "secondary",
+   "test": "between",
+   "effect": 4.634128733894449,
+   "low": 3.8995267298242067,
+   "high": 5.3687307379646905,
+   "p": 2.1659080868866424e-23,
+   "rows": 121,
+   "countries": 121,
+   "r": 0.7718618684060774,
+   "q": 5.414770217216606e-23
+  },
+  {
+   "outcome": "one_person_households",
+   "family": "secondary",
+   "test": "within",
+   "effect": 1.1899840750697561,
+   "low": -0.5983581283682373,
+   "high": 2.97832627850775,
+   "p": 0.1901913409082122,
+   "rows": 813,
+   "countries": 121,
+   "q": 0.31698556818035367
+  },
+  {
+   "outcome": "one_person_households",
+   "family": "secondary",
+   "test": "long_change",
+   "effect": 1.1517156965891278,
+   "low": -0.5753985040668227,
+   "high": 2.8788298972450783,
+   "p": 0.1889651803642209,
+   "rows": 107,
+   "countries": 107,
+   "average_change_per_decade": 2.405020375279246,
+   "average_low": 1.908555249017771,
+   "average_high": 2.901485501540717,
+   "q": 0.47241295091055224
+  },
+  {
+   "outcome": "marriage_rate",
+   "family": "secondary",
+   "test": "between",
+   "effect": -0.3764555267173442,
+   "low": -1.2961617025470742,
+   "high": 0.5432506491123857,
+   "p": 0.4138595131014852,
+   "rows": 46,
+   "countries": 46,
+   "r": -0.17121022122909982,
+   "q": 0.4138595131014852
+  },
+  {
+   "outcome": "marriage_rate",
+   "family": "secondary",
+   "test": "within",
+   "effect": 1.2823362886339105,
+   "low": 0.39744269090108164,
+   "high": 2.1672298863667394,
+   "p": 0.005470814133009904,
+   "rows": 1374,
+   "countries": 46,
+   "q": 0.023391643635609735
+  },
+  {
+   "outcome": "marriage_rate",
+   "family": "secondary",
+   "test": "long_change",
+   "effect": -0.5507356613807137,
+   "low": -1.585619013042249,
+   "high": 0.48414769028082155,
+   "p": 0.28877435433217685,
+   "rows": 43,
+   "countries": 43,
+   "average_change_per_decade": -0.75742248033199,
+   "average_low": -0.8924756301087189,
+   "average_high": -0.6223693305552609,
+   "q": 0.4812905905536281
+  },
+  {
+   "outcome": "divorce_rate",
+   "family": "secondary",
+   "test": "between",
+   "effect": 0.18649291424030023,
+   "low": -0.1477482396094361,
+   "high": 0.5207340680900365,
+   "p": 0.2667324551117211,
+   "rows": 45,
+   "countries": 45,
+   "r": 0.15152713267977663,
+   "q": 0.33341556888965135
+  },
+  {
+   "outcome": "divorce_rate",
+   "family": "secondary",
+   "test": "within",
+   "effect": -0.05565519431503319,
+   "low": -0.5613066631170884,
+   "high": 0.44999627448702206,
+   "p": 0.8254771849591921,
+   "rows": 1267,
+   "countries": 45,
+   "q": 0.8254771849591921
+  },
+  {
+   "outcome": "divorce_rate",
+   "family": "secondary",
+   "test": "long_change",
+   "effect": -0.07126837644441465,
+   "low": -0.8363266245215473,
+   "high": 0.6937898716327181,
+   "p": 0.851615644877342,
+   "rows": 42,
+   "countries": 42,
+   "average_change_per_decade": -0.04663363752150716,
+   "average_low": -0.13869960411369106,
+   "average_high": 0.045432329070676736,
+   "q": 0.9476031582415393
+  },
+  {
+   "outcome": "fertility",
+   "family": "secondary",
+   "test": "between",
+   "effect": -0.7295868537476081,
+   "low": -0.8079757638984871,
+   "high": -0.651197943596729,
+   "p": 1.5975891663696127e-44,
+   "rows": 199,
+   "countries": 199,
+   "r": -0.8055614712644328,
+   "q": 7.987945831848063e-44
+  },
+  {
+   "outcome": "fertility",
+   "family": "secondary",
+   "test": "within",
+   "effect": 0.07368461583305021,
+   "low": -0.057966355787408844,
+   "high": 0.20533558745350927,
+   "p": 0.27104912590589714,
+   "rows": 6792,
+   "countries": 199,
+   "q": 0.3388114073823714
+  },
+  {
+   "outcome": "fertility",
+   "family": "secondary",
+   "test": "long_change",
+   "effect": 0.005990741747385649,
+   "low": -0.17355447417699987,
+   "high": 0.18553595767177114,
+   "p": 0.9476031582415393,
+   "rows": 199,
+   "countries": 199,
+   "average_change_per_decade": -0.44516965924721275,
+   "average_low": -0.4879252438108206,
+   "average_high": -0.4024140746836048,
+   "q": 0.9476031582415393
+  }
+ ],
+ "checks": [
+  {
+   "outcome": "log_suicide",
+   "check": "main",
+   "effect": -8.971154595523277,
+   "low": -16.02678720525643,
+   "high": -1.9155219857901258,
+   "p": 0.012996012141517872,
+   "rows": 4265,
+   "countries": 179
+  },
+  {
+   "outcome": "log_suicide",
+   "check": "before 2020",
+   "effect": -9.217077376032123,
+   "low": -17.23596988427833,
+   "high": -1.1981848677859137,
+   "p": 0.02451555222173434,
+   "rows": 3551,
+   "countries": 179
+  },
+  {
+   "outcome": "log_suicide",
+   "check": "maddison",
+   "effect": -10.647307975506221,
+   "low": -16.61505426944716,
+   "high": -4.679561681565282,
+   "p": 0.0005548274951321658,
+   "rows": 3726,
+   "countries": 162
+  },
+  {
+   "outcome": "log_suicide",
+   "check": "us dollars",
+   "effect": -8.707447094114874,
+   "low": -15.029400833233995,
+   "high": -2.3854933549957567,
+   "p": 0.007209590487559723,
+   "rows": 4352,
+   "countries": 184
+  },
+  {
+   "outcome": "log_suicide",
+   "check": "no year effects",
+   "effect": -21.153539313639683,
+   "low": -27.14556279355978,
+   "high": -15.161515833719585,
+   "p": 6.0649913589113e-11,
+   "rows": 4265,
+   "countries": 179
+  },
+  {
+   "outcome": "log_suicide",
+   "check": "over 1 million people",
+   "effect": -9.862265112573912,
+   "low": -17.281970542212033,
+   "high": -2.4425596829357876,
+   "p": 0.00953966371593896,
+   "rows": 3479,
+   "countries": 145
+  },
+  {
+   "outcome": "log_suicide",
+   "check": "leave one country out",
+   "effect": -8.95925792710526,
+   "low": -10.473451175676566,
+   "high": -7.621368013317975,
+   "p": null,
+   "countries": 179,
+   "rows": 4265,
+   "note": "lowest without GEO, highest without CHN"
+  },
+  {
+   "outcome": "life_satisfaction",
+   "check": "main",
+   "effect": 0.8561241872352681,
+   "low": 0.49154082190836107,
+   "high": 1.2207075525621751,
+   "p": 7.460385169539012e-06,
+   "rows": 2297,
+   "countries": 154
+  },
+  {
+   "outcome": "life_satisfaction",
+   "check": "before 2020",
+   "effect": 0.7368714995467202,
+   "low": 0.42767043249829517,
+   "high": 1.0460725665951451,
+   "p": 5.560292493332058e-06,
+   "rows": 1791,
+   "countries": 154
+  },
+  {
+   "outcome": "life_satisfaction",
+   "check": "maddison",
+   "effect": 0.837656304891675,
+   "low": 0.5747081989081202,
+   "high": 1.1006044108752298,
+   "p": 3.1862297817873945e-09,
+   "rows": 2168,
+   "countries": 152
+  },
+  {
+   "outcome": "life_satisfaction",
+   "check": "us dollars",
+   "effect": 0.8505879235014725,
+   "low": 0.582356314400064,
+   "high": 1.118819532602881,
+   "p": 3.4908701824656016e-09,
+   "rows": 2328,
+   "countries": 157
+  },
+  {
+   "outcome": "life_satisfaction",
+   "check": "no year effects",
+   "effect": 0.6513757999766606,
+   "low": 0.4244585131109979,
+   "high": 0.8782930868423233,
+   "p": 6.886689069211271e-08,
+   "rows": 2297,
+   "countries": 154
+  },
+  {
+   "outcome": "life_satisfaction",
+   "check": "over 1 million people",
+   "effect": 0.8645995216280744,
+   "low": 0.4910395532220401,
+   "high": 1.2381594900341086,
+   "p": 1.027716011420858e-05,
+   "rows": 2193,
+   "countries": 143
+  },
+  {
+   "outcome": "life_satisfaction",
+   "check": "leave one country out",
+   "effect": 0.8560103964809134,
+   "low": 0.7698941437537948,
+   "high": 0.9274923203184061,
+   "p": null,
+   "countries": 154,
+   "rows": 2297,
+   "note": "lowest without LBN, highest without COG"
+  },
+  {
+   "outcome": "social_support",
+   "check": "main",
+   "effect": 7.365282301668907,
+   "low": 4.329935180778021,
+   "high": 10.400629422559794,
+   "p": 3.8444268129648995e-06,
+   "rows": 2286,
+   "countries": 154
+  },
+  {
+   "outcome": "social_support",
+   "check": "before 2020",
+   "effect": 5.908725410443181,
+   "low": 2.452864655490581,
+   "high": 9.364586165395782,
+   "p": 0.0009267432350446229,
+   "rows": 1780,
+   "countries": 154
+  },
+  {
+   "outcome": "social_support",
+   "check": "maddison",
+   "effect": 5.364826972841847,
+   "low": 2.0473319991877816,
+   "high": 8.682321946495911,
+   "p": 0.0017019521804304935,
+   "rows": 2156,
+   "countries": 152
+  },
+  {
+   "outcome": "social_support",
+   "check": "us dollars",
+   "effect": 5.929342706881644,
+   "low": 3.2242778008559134,
+   "high": 8.634407612907374,
+   "p": 2.6596925689707156e-05,
+   "rows": 2317,
+   "countries": 157
+  },
+  {
+   "outcome": "social_support",
+   "check": "no year effects",
+   "effect": 2.0665745113163134,
+   "low": -0.22836593865715807,
+   "high": 4.361514961289785,
+   "p": 0.07722494532769364,
+   "rows": 2286,
+   "countries": 154
+  },
+  {
+   "outcome": "social_support",
+   "check": "over 1 million people",
+   "effect": 7.1298472256339025,
+   "low": 4.024392620633661,
+   "high": 10.235301830634143,
+   "p": 1.1968863377989473e-05,
+   "rows": 2185,
+   "countries": 143
+  },
+  {
+   "outcome": "social_support",
+   "check": "leave one country out",
+   "effect": 7.3683381167472355,
+   "low": 6.795642733627942,
+   "high": 7.819458806765407,
+   "p": null,
+   "countries": 154,
+   "rows": 2286,
+   "note": "lowest without SYR, highest without LAO"
+  },
+  {
+   "outcome": "trust",
+   "check": "main",
+   "effect": -3.356137311411201,
+   "low": -7.9224012594217195,
+   "high": 1.2101266365993177,
+   "p": 0.14772355554871822,
+   "rows": 367,
+   "countries": 91
+  },
+  {
+   "outcome": "trust",
+   "check": "before 2020",
+   "effect": -3.157493613583294,
+   "low": -7.779937898654745,
+   "high": 1.464950671488157,
+   "p": 0.1778831661785813,
+   "rows": 277,
+   "countries": 82
+  },
+  {
+   "outcome": "trust",
+   "check": "maddison",
+   "effect": -3.909750050691124,
+   "low": -7.441403650895908,
+   "high": -0.37809645048634,
+   "p": 0.030414494260469663,
+   "rows": 391,
+   "countries": 91
+  },
+  {
+   "outcome": "trust",
+   "check": "us dollars",
+   "effect": -2.677520588486672,
+   "low": -6.2624131049110385,
+   "high": 0.9073719279376934,
+   "p": 0.14136902849017885,
+   "rows": 393,
+   "countries": 92
+  },
+  {
+   "outcome": "trust",
+   "check": "no year effects",
+   "effect": -1.5125587104970089,
+   "low": -3.782504235321231,
+   "high": 0.7573868143272133,
+   "p": 0.18892093728130852,
+   "rows": 367,
+   "countries": 91
+  },
+  {
+   "outcome": "trust",
+   "check": "over 1 million people",
+   "effect": -3.064484531384882,
+   "low": -7.620423154992674,
+   "high": 1.4914540922229107,
+   "p": 0.18463441964264016,
+   "rows": 349,
+   "countries": 85
+  },
+  {
+   "outcome": "trust",
+   "check": "leave one country out",
+   "effect": -3.3559676802484875,
+   "low": -4.932404039882025,
+   "high": -2.7349398150265714,
+   "p": null,
+   "countries": 91,
+   "rows": 367,
+   "note": "lowest without CHN, highest without IND"
+  },
+  {
+   "outcome": "negative_affect",
+   "check": "main",
+   "effect": -4.945940527089177,
+   "low": -8.658300584352247,
+   "high": -1.2335804698261084,
+   "p": 0.009356657454243895,
+   "rows": 2283,
+   "countries": 154
+  },
+  {
+   "outcome": "negative_affect",
+   "check": "before 2020",
+   "effect": -4.777328763453278,
+   "low": -9.240513996889606,
+   "high": -0.314143530016951,
+   "p": 0.03608106945038296,
+   "rows": 1778,
+   "countries": 154
+  },
+  {
+   "outcome": "negative_affect",
+   "check": "maddison",
+   "effect": -4.050241768806293,
+   "low": -7.680537868657677,
+   "high": -0.41994566895490937,
+   "p": 0.029012552253814466,
+   "rows": 2153,
+   "countries": 152
+  },
+  {
+   "outcome": "negative_affect",
+   "check": "us dollars",
+   "effect": -4.55342588622955,
+   "low": -7.53564767905208,
+   "high": -1.5712040934070208,
+   "p": 0.0029914548274076443,
+   "rows": 2314,
+   "countries": 157
+  },
+  {
+   "outcome": "negative_affect",
+   "check": "no year effects",
+   "effect": 3.798841309123458,
+   "low": 1.1629210885805643,
+   "high": 6.434761529666351,
+   "p": 0.005016869087504143,
+   "rows": 2283,
+   "countries": 154
+  },
+  {
+   "outcome": "negative_affect",
+   "check": "over 1 million people",
+   "effect": -4.940737363637294,
+   "low": -8.695554861771095,
+   "high": -1.1859198655034937,
+   "p": 0.010274514205126248,
+   "rows": 2182,
+   "countries": 143
+  },
+  {
+   "outcome": "negative_affect",
+   "check": "leave one country out",
+   "effect": -4.951836898124822,
+   "low": -5.503431852027039,
+   "high": -4.168696442211759,
+   "p": null,
+   "countries": 154,
+   "rows": 2283,
+   "note": "lowest without BGD, highest without SYR"
+  },
+  {
+   "outcome": "log_suicide",
+   "check": "registered deaths, 2000 on",
+   "effect": -19.709383418592655,
+   "low": -41.40615897487994,
+   "high": 1.9873921376946277,
+   "p": 0.07454715545172043,
+   "rows": 2078,
+   "countries": 107
+  },
+  {
+   "outcome": "log_suicide",
+   "check": "registered deaths, 1990 on",
+   "effect": -13.414189025607046,
+   "low": -28.959302345448126,
+   "high": 2.1309242942340374,
+   "p": 0.09004577486368734,
+   "rows": 2852,
+   "countries": 108
+  },
+  {
+   "outcome": "log_suicide",
+   "check": "WHO estimates, same countries as registered",
+   "effect": -16.421030727532226,
+   "low": -31.496915532797694,
+   "high": -1.3451459222667614,
+   "p": 0.033068963879645676,
+   "rows": 2071,
+   "countries": 106
+  },
+  {
+   "outcome": "log_suicide",
+   "check": "plain rate per 100,000",
+   "effect": -1.8346324973448784,
+   "low": -2.875050140340941,
+   "high": -0.7942148543488163,
+   "p": 0.0006310348791385358,
+   "rows": 4282,
+   "countries": 179
+  }
+ ],
+ "strain": [
+  {
+   "outcome": "log_suicide",
+   "strain": "household_debt",
+   "one_move": 10.895495394244172,
+   "effect": 0.6323449241831021,
+   "low": -1.4705004037572194,
+   "high": 2.7351902521234237,
+   "p": 0.547004339634973,
+   "rows": 976,
+   "countries": 42,
+   "q": 0.804418146522019
+  },
+  {
+   "outcome": "log_suicide",
+   "strain": "log_house_price",
+   "one_move": 0.14964943104974077,
+   "effect": 0.3317986437882284,
+   "low": -1.7962296054735531,
+   "high": 2.45982689305001,
+   "p": 0.7541586559169782,
+   "rows": 865,
+   "countries": 40,
+   "q": 0.9031482658896397
+  },
+  {
+   "outcome": "log_suicide",
+   "strain": "gini",
+   "one_move": 2.679954474847238,
+   "effect": -1.031016328514935,
+   "low": -2.5953412742411492,
+   "high": 0.5333086172112793,
+   "p": 0.19482711515297546,
+   "rows": 1795,
+   "countries": 152,
+   "q": 0.4427888980749442
+  },
+  {
+   "outcome": "log_suicide",
+   "strain": "wealth_top10",
+   "one_move": 0.019453116722432096,
+   "effect": 0.3137133384103879,
+   "low": -1.7218043678320927,
+   "high": 2.3492310446528686,
+   "p": 0.7613788977014115,
+   "rows": 4265,
+   "countries": 179,
+   "q": 0.9031482658896397
+  },
+  {
+   "outcome": "log_suicide",
+   "strain": "unemployment",
+   "one_move": 2.199770490721391,
+   "effect": 2.1610497909918993,
+   "low": 1.0058733492386402,
+   "high": 3.3162262327451586,
+   "p": 0.00029753077943331445,
+   "rows": 4156,
+   "countries": 174,
+   "q": 0.0018595673714582152
+  },
+  {
+   "outcome": "life_satisfaction",
+   "strain": "household_debt",
+   "one_move": 8.901123713296409,
+   "effect": 0.01105467200215766,
+   "low": -0.043743672298413416,
+   "high": 0.06585301630272873,
+   "p": 0.6859909699783832,
+   "rows": 729,
+   "countries": 43,
+   "q": 0.9026196973399778
+  },
+  {
+   "outcome": "life_satisfaction",
+   "strain": "log_house_price",
+   "one_move": 0.13226584004972688,
+   "effect": -0.05841783881913947,
+   "low": -0.1004443875260673,
+   "high": -0.01639129011221164,
+   "p": 0.007675400358800315,
+   "rows": 647,
+   "countries": 40,
+   "q": 0.030538454807986185
+  },
+  {
+   "outcome": "life_satisfaction",
+   "strain": "gini",
+   "one_move": 2.246338805450906,
+   "effect": -0.019336641055725474,
+   "low": -0.06844160527692048,
+   "high": 0.029768323165469526,
+   "p": 0.4370455674741645,
+   "rows": 1263,
+   "countries": 118,
+   "q": 0.7284092791236075
+  },
+  {
+   "outcome": "life_satisfaction",
+   "strain": "wealth_top10",
+   "one_move": 0.01635333306192189,
+   "effect": -0.004271441395299645,
+   "low": -0.036657344751983484,
+   "high": 0.02811446196138419,
+   "p": 0.7947704739828829,
+   "rows": 2281,
+   "countries": 153,
+   "q": 0.9031482658896397
+  },
+  {
+   "outcome": "life_satisfaction",
+   "strain": "unemployment",
+   "one_move": 1.991346850909063,
+   "effect": -0.09904007325590064,
+   "low": -0.13159899587761778,
+   "high": -0.0664811506341835,
+   "p": 1.3211199534091404e-08,
+   "rows": 2278,
+   "countries": 153,
+   "q": 1.6513999417614255e-07
+  },
+  {
+   "outcome": "social_support",
+   "strain": "household_debt",
+   "one_move": 8.869787625481777,
+   "effect": 0.3779399257727913,
+   "low": -0.02736365531392848,
+   "high": 0.783243506859511,
+   "p": 0.06680062464514865,
+   "rows": 727,
+   "countries": 43,
+   "q": 0.2087519520160895
+  },
+  {
+   "outcome": "social_support",
+   "strain": "log_house_price",
+   "one_move": 0.13212624855845664,
+   "effect": -0.4949607621184013,
+   "low": -0.8564526405433193,
+   "high": -0.13346888369348325,
+   "p": 0.008550767346236133,
+   "rows": 645,
+   "countries": 40,
+   "q": 0.030538454807986185
+  },
+  {
+   "outcome": "social_support",
+   "strain": "gini",
+   "one_move": 2.247953794978846,
+   "effect": 0.09836493344722697,
+   "low": -0.25856977837608586,
+   "high": 0.4552996452705398,
+   "p": 0.5862586378214629,
+   "rows": 1261,
+   "countries": 118,
+   "q": 0.8142481080853652
+  },
+  {
+   "outcome": "social_support",
+   "strain": "wealth_top10",
+   "one_move": 0.01636060811594747,
+   "effect": 0.17905296215624997,
+   "low": -0.1227243806562204,
+   "high": 0.48083030496872037,
+   "p": 0.24293686627346645,
+   "rows": 2270,
+   "countries": 153,
+   "q": 0.5061184714030551
+  },
+  {
+   "outcome": "social_support",
+   "strain": "unemployment",
+   "one_move": 1.9947197712747868,
+   "effect": -0.8734498548537822,
+   "low": -1.2784472817832835,
+   "high": -0.468452427924281,
+   "p": 3.555958986020477e-05,
+   "rows": 2267,
+   "countries": 153,
+   "q": 0.0002963299155017064
+  },
+  {
+   "outcome": "trust",
+   "strain": "household_debt",
+   "one_move": 13.205728856344377,
+   "effect": 0.006311061531930099,
+   "low": -1.3966159297294307,
+   "high": 1.409238052793291,
+   "p": 0.9927864815066972,
+   "rows": 165,
+   "countries": 40,
+   "q": 0.9989952649983114
+  },
+  {
+   "outcome": "trust",
+   "strain": "log_house_price",
+   "one_move": 0.19290887510524843,
+   "effect": 0.8294136483339707,
+   "low": -0.34337817479136334,
+   "high": 2.0022054714593045,
+   "p": 0.1602681865827168,
+   "rows": 139,
+   "countries": 38,
+   "q": 0.400670466456792
+  },
+  {
+   "outcome": "trust",
+   "strain": "gini",
+   "one_move": 2.4081681668340953,
+   "effect": 0.3136873056364609,
+   "low": -0.6504065068840637,
+   "high": 1.2777811181569854,
+   "p": 0.5176364189857556,
+   "rows": 217,
+   "countries": 61,
+   "q": 0.804418146522019
+  },
+  {
+   "outcome": "trust",
+   "strain": "wealth_top10",
+   "one_move": 0.029383657387970354,
+   "effect": 0.043636057313526364,
+   "low": -0.819759154330395,
+   "high": 0.9070312689574478,
+   "p": 0.9202448012909992,
+   "rows": 367,
+   "countries": 91,
+   "q": 0.9989952649983114
+  },
+  {
+   "outcome": "trust",
+   "strain": "unemployment",
+   "one_move": 2.69655302679338,
+   "effect": -0.7014043614389385,
+   "low": -1.600468233448054,
+   "high": 0.19765951057017717,
+   "p": 0.1246565702981581,
+   "rows": 364,
+   "countries": 90,
+   "q": 0.346268250828217
+  },
+  {
+   "outcome": "negative_affect",
+   "strain": "household_debt",
+   "one_move": 8.901118292122305,
+   "effect": 0.2087265789964202,
+   "low": -0.2160024443722434,
+   "high": 0.6334556023650838,
+   "p": 0.3269964301104627,
+   "rows": 728,
+   "countries": 43,
+   "q": 0.6258090392085499
+  },
+  {
+   "outcome": "negative_affect",
+   "strain": "log_house_price",
+   "one_move": 0.13226584004972688,
+   "effect": 0.15555540581628505,
+   "low": -0.17738072946745356,
+   "high": 0.4884915411000237,
+   "p": 0.350453061956788,
+   "rows": 647,
+   "countries": 40,
+   "q": 0.6258090392085499
+  },
+  {
+   "outcome": "negative_affect",
+   "strain": "gini",
+   "one_move": 2.2456259266398835,
+   "effect": 0.0002080198709398895,
+   "low": -0.3262509630752933,
+   "high": 0.32666700281717304,
+   "p": 0.9989952649983114,
+   "rows": 1261,
+   "countries": 118,
+   "q": 0.9989952649983114
+  },
+  {
+   "outcome": "negative_affect",
+   "strain": "wealth_top10",
+   "one_move": 0.016375201990017147,
+   "effect": -0.6072896474692537,
+   "low": -0.9636531408036112,
+   "high": -0.2509261541348963,
+   "p": 0.0009631299545366491,
+   "rows": 2267,
+   "countries": 153,
+   "q": 0.0048156497726832455
+  },
+  {
+   "outcome": "negative_affect",
+   "strain": "unemployment",
+   "one_move": 1.9922067882874206,
+   "effect": 1.2613188072145223,
+   "low": 0.9232910560387004,
+   "high": 1.5993465583903441,
+   "p": 1.0067618797342927e-11,
+   "rows": 2264,
+   "countries": 153,
+   "q": 2.5169046993357317e-10
+  }
+ ],
+ "strain_joint": [
+  {
+   "outcome": "log_suicide",
+   "term": "log_gdp",
+   "effect": -11.931587745199023,
+   "low": -35.03508140819477,
+   "high": 11.171905917796725,
+   "p": 0.29997724574448803,
+   "rows": 692,
+   "countries": 31
+  },
+  {
+   "outcome": "log_suicide",
+   "term": "household_debt",
+   "effect": -0.005980641038590084,
+   "low": -0.2283348616747834,
+   "high": 0.21637357959760323,
+   "p": 0.956557779400215,
+   "rows": 692,
+   "countries": 31
+  },
+  {
+   "outcome": "log_suicide",
+   "term": "log_house_price",
+   "effect": 2.423612585102061,
+   "low": -17.864677046735714,
+   "high": 22.711902216939833,
+   "p": 0.8089169874037275,
+   "rows": 692,
+   "countries": 31
+  },
+  {
+   "outcome": "log_suicide",
+   "term": "unemployment",
+   "effect": 1.1760899169898655,
+   "low": 0.1375745012383569,
+   "high": 2.214605332741374,
+   "p": 0.02777365694628002,
+   "rows": 692,
+   "countries": 31
+  },
+  {
+   "outcome": "log_suicide",
+   "term": "wealth_top10",
+   "effect": 64.39777937151179,
+   "low": -101.41129326633391,
+   "high": 230.20685200935748,
+   "p": 0.43389693382982875,
+   "rows": 692,
+   "countries": 31
+  },
+  {
+   "outcome": "life_satisfaction",
+   "term": "log_gdp",
+   "effect": 0.04614099163965801,
+   "low": -0.5752697194606979,
+   "high": 0.667551702740014,
+   "p": 0.8804838375399542,
+   "rows": 510,
+   "countries": 31
+  },
+  {
+   "outcome": "life_satisfaction",
+   "term": "household_debt",
+   "effect": 0.002850306872743353,
+   "low": -0.003100271456423303,
+   "high": 0.00880088520191001,
+   "p": 0.33577804450670723,
+   "rows": 510,
+   "countries": 31
+  },
+  {
+   "outcome": "life_satisfaction",
+   "term": "log_house_price",
+   "effect": -0.3091304577548395,
+   "low": -0.6201742914527376,
+   "high": 0.0019133759430586261,
+   "p": 0.05133714906749298,
+   "rows": 510,
+   "countries": 31
+  },
+  {
+   "outcome": "life_satisfaction",
+   "term": "unemployment",
+   "effect": -0.06120897252290872,
+   "low": -0.09605600357938968,
+   "high": -0.026361941466427764,
+   "p": 0.0011704013628553445,
+   "rows": 510,
+   "countries": 31
+  },
+  {
+   "outcome": "life_satisfaction",
+   "term": "wealth_top10",
+   "effect": 1.3359447938076021,
+   "low": -2.432726785785359,
+   "high": 5.104616373400563,
+   "p": 0.4746990307587219,
+   "rows": 510,
+   "countries": 31
+  },
+  {
+   "outcome": "social_support",
+   "term": "log_gdp",
+   "effect": 0.05763580184305491,
+   "low": -6.266854508716329,
+   "high": 6.382126112402439,
+   "p": 0.9852742917812427,
+   "rows": 508,
+   "countries": 31
+  },
+  {
+   "outcome": "social_support",
+   "term": "household_debt",
+   "effect": 0.04483743435992436,
+   "low": 0.005326166261062727,
+   "high": 0.08434870245878598,
+   "p": 0.027479210320662882,
+   "rows": 508,
+   "countries": 31
+  },
+  {
+   "outcome": "social_support",
+   "term": "log_house_price",
+   "effect": -1.273133288198613,
+   "low": -4.271458173625551,
+   "high": 1.7251915972283252,
+   "p": 0.3927273592181714,
+   "rows": 508,
+   "countries": 31
+  },
+  {
+   "outcome": "social_support",
+   "term": "unemployment",
+   "effect": -0.16431865432506187,
+   "low": -0.44005306794038285,
+   "high": 0.1114157592902591,
+   "p": 0.23307178935514974,
+   "rows": 508,
+   "countries": 31
+  },
+  {
+   "outcome": "social_support",
+   "term": "wealth_top10",
+   "effect": 10.057334471139349,
+   "low": -15.471320757086339,
+   "high": 35.58598969936504,
+   "p": 0.42739317707029123,
+   "rows": 508,
+   "countries": 31
+  },
+  {
+   "outcome": "trust",
+   "term": "log_gdp",
+   "effect": -2.0615784230124072,
+   "low": -14.166649882278028,
+   "high": 10.043493036253214,
+   "p": 0.7294690254877921,
+   "rows": 111,
+   "countries": 28
+  },
+  {
+   "outcome": "trust",
+   "term": "household_debt",
+   "effect": -0.00257251236520222,
+   "low": -0.13423534477900637,
+   "high": 0.1290903200486019,
+   "p": 0.968316374625349,
+   "rows": 111,
+   "countries": 28
+  },
+  {
+   "outcome": "trust",
+   "term": "log_house_price",
+   "effect": 4.48057303217384,
+   "low": -4.2542605235488775,
+   "high": 13.215406587896558,
+   "p": 0.30190079490236754,
+   "rows": 111,
+   "countries": 28
+  },
+  {
+   "outcome": "trust",
+   "term": "unemployment",
+   "effect": -0.3635018336556044,
+   "low": -1.3004831634001275,
+   "high": 0.5734794960889187,
+   "p": 0.4329709679023475,
+   "rows": 111,
+   "countries": 28
+  },
+  {
+   "outcome": "trust",
+   "term": "wealth_top10",
+   "effect": -4.733271899357907,
+   "low": -31.358869050249748,
+   "high": 21.892325251533936,
+   "p": 0.7181343630982878,
+   "rows": 111,
+   "countries": 28
+  },
+  {
+   "outcome": "negative_affect",
+   "term": "log_gdp",
+   "effect": -1.0890020847984048,
+   "low": -5.65490977359914,
+   "high": 3.4769056040023307,
+   "p": 0.6297299988489576,
+   "rows": 510,
+   "countries": 31
+  },
+  {
+   "outcome": "negative_affect",
+   "term": "household_debt",
+   "effect": -0.05445306926623156,
+   "low": -0.09233871664518593,
+   "high": -0.01656742188727718,
+   "p": 0.006337222552473354,
+   "rows": 510,
+   "countries": 31
+  },
+  {
+   "outcome": "negative_affect",
+   "term": "log_house_price",
+   "effect": 2.1615669149331036,
+   "low": -1.5970926066590612,
+   "high": 5.920226436525269,
+   "p": 0.24943770876301294,
+   "rows": 510,
+   "countries": 31
+  },
+  {
+   "outcome": "negative_affect",
+   "term": "unemployment",
+   "effect": 0.6046805979207331,
+   "low": 0.3573491064043608,
+   "high": 0.8520120894371055,
+   "p": 2.376268002295806e-05,
+   "rows": 510,
+   "countries": 31
+  },
+  {
+   "outcome": "negative_affect",
+   "term": "wealth_top10",
+   "effect": -13.947570809241274,
+   "low": -35.66597623370784,
+   "high": 7.770834615225294,
+   "p": 0.19962182870327094,
+   "rows": 510,
+   "countries": 31
+  }
+ ],
+ "by_income": [
+  {
+   "outcome": "log_suicide",
+   "group": "difference per doubling of average income",
+   "effect": -6.720134031004268,
+   "low": -10.1270234178336,
+   "high": -3.313244644174936,
+   "p": 0.00014010488038440004,
+   "rows": 4265,
+   "countries": 179
+  },
+  {
+   "outcome": "log_suicide",
+   "group": "high income",
+   "effect": -19.061649292964542,
+   "low": -36.80560342108058,
+   "high": -1.317695164848504,
+   "p": 0.03571460158639459,
+   "rows": 1380,
+   "countries": 58
+  },
+  {
+   "outcome": "log_suicide",
+   "group": "other",
+   "effect": -7.9676260645486865,
+   "low": -15.292170965691215,
+   "high": -0.6430811634061593,
+   "p": 0.033258425676108,
+   "rows": 2885,
+   "countries": 121
+  },
+  {
+   "outcome": "life_satisfaction",
+   "group": "difference per doubling of average income",
+   "effect": 0.08508251665603062,
+   "low": -0.09673421298675886,
+   "high": 0.26689924629882006,
+   "p": 0.35668576127878154,
+   "rows": 2297,
+   "countries": 154
+  },
+  {
+   "outcome": "life_satisfaction",
+   "group": "high income",
+   "effect": 0.987318901908035,
+   "low": 0.3375139212505395,
+   "high": 1.6371238825655303,
+   "p": 0.0036363556957365126,
+   "rows": 814,
+   "countries": 51
+  },
+  {
+   "outcome": "life_satisfaction",
+   "group": "other",
+   "effect": 0.8606004146971544,
+   "low": 0.39253850768659465,
+   "high": 1.3286623217077143,
+   "p": 0.000419948075826251,
+   "rows": 1483,
+   "countries": 103
+  },
+  {
+   "outcome": "social_support",
+   "group": "difference per doubling of average income",
+   "effect": 1.3547829449949236,
+   "low": -0.7408218517806036,
+   "high": 3.450387741770451,
+   "p": 0.2034681817572178,
+   "rows": 2286,
+   "countries": 154
+  },
+  {
+   "outcome": "social_support",
+   "group": "high income",
+   "effect": 5.409938066832303,
+   "low": 0.04856599218919819,
+   "high": 10.771310141475407,
+   "p": 0.04803717182237037,
+   "rows": 807,
+   "countries": 51
+  },
+  {
+   "outcome": "social_support",
+   "group": "other",
+   "effect": 8.35910358638692,
+   "low": 4.5985321241922055,
+   "high": 12.119675048581637,
+   "p": 2.576667717540409e-05,
+   "rows": 1479,
+   "countries": 103
+  },
+  {
+   "outcome": "trust",
+   "group": "difference per doubling of average income",
+   "effect": 4.521272799641133,
+   "low": 2.2938955846485714,
+   "high": 6.748650014633692,
+   "p": 0.00011532812204576107,
+   "rows": 367,
+   "countries": 91
+  },
+  {
+   "outcome": "trust",
+   "group": "high income",
+   "effect": -4.270673543718224,
+   "low": -10.111762843476672,
+   "high": 1.5704157560402237,
+   "p": 0.14772886656617143,
+   "rows": 199,
+   "countries": 45
+  },
+  {
+   "outcome": "trust",
+   "group": "other",
+   "effect": 1.3916903219808394,
+   "low": -3.6563164294825032,
+   "high": 6.439697073444183,
+   "p": 0.5814598018363533,
+   "rows": 168,
+   "countries": 46
+  },
+  {
+   "outcome": "negative_affect",
+   "group": "difference per doubling of average income",
+   "effect": -5.814351496925344,
+   "low": -7.987998106913765,
+   "high": -3.6407048869369207,
+   "p": 4.269551720431303e-07,
+   "rows": 2283,
+   "countries": 154
+  },
+  {
+   "outcome": "negative_affect",
+   "group": "high income",
+   "effect": -6.5641055251199045,
+   "low": -11.484200276908716,
+   "high": -1.6440107733310925,
+   "p": 0.009950381407140944,
+   "rows": 809,
+   "countries": 51
+  },
+  {
+   "outcome": "negative_affect",
+   "group": "other",
+   "effect": -6.671271362465362,
+   "low": -10.92029339043054,
+   "high": -2.4222493345001834,
+   "p": 0.0023942647858062925,
+   "rows": 1474,
+   "countries": 103
+  }
+ ],
+ "paradox": [
+  {
+   "outcome": "suicide",
+   "countries": 179,
+   "grew": 160,
+   "grew_and_worse": 39,
+   "share_worse": 0.24375,
+   "shrank": 19,
+   "shrank_and_worse": 3
+  },
+  {
+   "outcome": "life_satisfaction",
+   "countries": 141,
+   "grew": 126,
+   "grew_and_worse": 51,
+   "share_worse": 0.40476190476190477,
+   "shrank": 15,
+   "shrank_and_worse": 9
+  },
+  {
+   "outcome": "social_support",
+   "countries": 141,
+   "grew": 126,
+   "grew_and_worse": 79,
+   "share_worse": 0.626984126984127,
+   "shrank": 15,
+   "shrank_and_worse": 8
+  },
+  {
+   "outcome": "trust",
+   "countries": 87,
+   "grew": 82,
+   "grew_and_worse": 46,
+   "share_worse": 0.5609756097560976,
+   "shrank": 5,
+   "shrank_and_worse": 4
+  },
+  {
+   "outcome": "negative_affect",
+   "countries": 141,
+   "grew": 126,
+   "grew_and_worse": 79,
+   "share_worse": 0.626984126984127,
+   "shrank": 15,
+   "shrank_and_worse": 14
+  }
+ ],
+ "groups": [
+  {
+   "outcome": "log_suicide",
+   "group": "Strong services, strong ties",
+   "countries": 55,
+   "change_per_decade": -15.235643425612619,
+   "low": -19.774061828362335,
+   "high": -10.697225022862902,
+   "start_level": 246.50595668436634
+  },
+  {
+   "outcome": "log_suicide",
+   "group": "Strong services, weak ties",
+   "countries": 15,
+   "change_per_decade": -7.386974701349425,
+   "low": -16.895068372714377,
+   "high": 2.1211189700155284,
+   "start_level": 209.15718040493428
+  },
+  {
+   "outcome": "log_suicide",
+   "group": "Weak services, strong ties",
+   "countries": 15,
+   "change_per_decade": -16.860190345303753,
+   "low": -26.061561347611402,
+   "high": -7.658819342996102,
+   "start_level": 268.5508744109376
+  },
+  {
+   "outcome": "log_suicide",
+   "group": "Weak services, weak ties",
+   "countries": 54,
+   "change_per_decade": -6.029112077348841,
+   "low": -9.008319957296935,
+   "high": -3.0499041974007466,
+   "start_level": 235.65853271793372
+  },
+  {
+   "outcome": "life_satisfaction",
+   "group": "Strong services, strong ties",
+   "countries": 53,
+   "change_per_decade": 0.02346142371178579,
+   "low": -0.08660427273765912,
+   "high": 0.1335271201612307,
+   "start_level": 6.427272100868465
+  },
+  {
+   "outcome": "life_satisfaction",
+   "group": "Strong services, weak ties",
+   "countries": 15,
+   "change_per_decade": 0.48256303429034175,
+   "low": 0.2335845135296451,
+   "high": 0.7315415550510385,
+   "start_level": 5.115383428997463
+  },
+  {
+   "outcome": "life_satisfaction",
+   "group": "Weak services, strong ties",
+   "countries": 12,
+   "change_per_decade": 0.41164410370983645,
+   "low": 0.24227629262724756,
+   "high": 0.5810119147924253,
+   "start_level": 5.285252994961208
+  },
+  {
+   "outcome": "life_satisfaction",
+   "group": "Weak services, weak ties",
+   "countries": 51,
+   "change_per_decade": 0.022687995952567538,
+   "low": -0.14782411806321333,
+   "high": 0.1932001099683484,
+   "start_level": 4.450704753788468
+  },
+  {
+   "outcome": "negative_affect",
+   "group": "Strong services, strong ties",
+   "countries": 53,
+   "change_per_decade": 0.5835788962672945,
+   "low": -0.37818118949002866,
+   "high": 1.5453389820246177,
+   "start_level": 24.175119034524233
+  },
+  {
+   "outcome": "negative_affect",
+   "group": "Strong services, weak ties",
+   "countries": 15,
+   "change_per_decade": -1.7175953417614538,
+   "low": -3.6573070297795764,
+   "high": 0.22211634625666865,
+   "start_level": 30.947918262746597
+  },
+  {
+   "outcome": "negative_affect",
+   "group": "Weak services, strong ties",
+   "countries": 12,
+   "change_per_decade": 2.571195149657854,
+   "low": 0.6365557926346106,
+   "high": 4.505834506681097,
+   "start_level": 22.13765097161134
+  },
+  {
+   "outcome": "negative_affect",
+   "group": "Weak services, weak ties",
+   "countries": 51,
+   "change_per_decade": 7.4224608310293165,
+   "low": 5.492452752618441,
+   "high": 9.352468909440192,
+   "start_level": 25.69217865470967
+  },
+  {
+   "outcome": "trust",
+   "group": "Strong services, strong ties",
+   "countries": 41,
+   "change_per_decade": 1.1489057157062303,
+   "low": -0.3920910988264026,
+   "high": 2.6899025302388635,
+   "start_level": 31.128765040650407
+  },
+  {
+   "outcome": "trust",
+   "group": "Strong services, weak ties",
+   "countries": 12,
+   "change_per_decade": -2.6303740206108186,
+   "low": -4.463667699263787,
+   "high": -0.79708034195785,
+   "start_level": 18.149780888888888
+  },
+  {
+   "outcome": "trust",
+   "group": "Weak services, strong ties",
+   "countries": 8,
+   "change_per_decade": -1.016928263888889,
+   "low": -9.698943054721598,
+   "high": 7.665086526943819,
+   "start_level": 23.315933166666667
+  },
+  {
+   "outcome": "trust",
+   "group": "Weak services, weak ties",
+   "countries": 18,
+   "change_per_decade": -6.326669442054769,
+   "low": -10.233417015316059,
+   "high": -2.419921868793479,
+   "start_level": 26.572750722222224
+  }
+ ],
+ "shared_trend": [
+  {
+   "outcome": "log_suicide",
+   "sample": "all",
+   "effect": -7.591229658397487,
+   "low": -10.897647960310318,
+   "high": -4.284811356484656,
+   "p": 1.0749323976869473e-05,
+   "rows": 4265,
+   "countries": 179,
+   "income_effect": -8.917218866959411,
+   "raw_trend": -9.877327800691303
+  },
+  {
+   "outcome": "log_suicide",
+   "sample": "before 2020",
+   "effect": -7.640331484123394,
+   "low": -11.616905047922206,
+   "high": -3.6637579203245814,
+   "p": 0.00020484433655894999,
+   "rows": 3551,
+   "countries": 179,
+   "income_effect": -9.209428621124431,
+   "raw_trend": -10.410150172228738
+  },
+  {
+   "outcome": "log_suicide",
+   "sample": "high income",
+   "effect": -9.39536300949431,
+   "low": -15.700356415162998,
+   "high": -3.090369603825623,
+   "p": 0.0041841889294511264,
+   "rows": 1380,
+   "countries": 58,
+   "income_effect": -19.27664418513428,
+   "raw_trend": -13.462859063365768
+  },
+  {
+   "outcome": "log_suicide",
+   "sample": "other",
+   "effect": -6.109463303336503,
+   "low": -10.010381853876801,
+   "high": -2.208544752796206,
+   "p": 0.0024050342209498386,
+   "rows": 2885,
+   "countries": 121,
+   "income_effect": -7.524921769750975,
+   "raw_trend": -8.243435476155994
+  },
+  {
+   "outcome": "log_suicide",
+   "sample": "same countries throughout",
+   "effect": -7.018698700518028,
+   "low": -11.382705892064624,
+   "high": -2.654691508971431,
+   "p": 0.0018505000589309065,
+   "rows": 2880,
+   "countries": 120,
+   "income_effect": -9.310024479784035,
+   "raw_trend": -9.925119850280034
+  },
+  {
+   "outcome": "log_suicide",
+   "sample": "no conflict region (without Middle East)",
+   "effect": -4.998192233594074,
+   "low": -8.37075359339564,
+   "high": -1.6256308737925083,
+   "p": 0.003929645763143617,
+   "rows": 3751,
+   "countries": 157,
+   "income_effect": -13.429735196868789,
+   "raw_trend": -9.083595698369411
+  },
+  {
+   "outcome": "life_satisfaction",
+   "sample": "all",
+   "effect": -0.11468632098134059,
+   "low": -0.244207329665586,
+   "high": 0.014834687702904817,
+   "p": 0.08224155961713099,
+   "rows": 2297,
+   "countries": 154,
+   "income_effect": 0.856756109655705,
+   "raw_trend": 0.1022530225165727
+  },
+  {
+   "outcome": "life_satisfaction",
+   "sample": "before 2020",
+   "effect": -0.11677293608193101,
+   "low": -0.23608461031826528,
+   "high": 0.002538738154403253,
+   "p": 0.05501422640684242,
+   "rows": 1791,
+   "countries": 154,
+   "income_effect": 0.7742281044546658,
+   "raw_trend": 0.09711559623024331
+  },
+  {
+   "outcome": "life_satisfaction",
+   "sample": "high income",
+   "effect": -0.08858834250831465,
+   "low": -0.21043279365820972,
+   "high": 0.03325610864158039,
+   "p": 0.15045076615685168,
+   "rows": 814,
+   "countries": 51,
+   "income_effect": 1.0021330009694573,
+   "raw_trend": 0.12208994786978583
+  },
+  {
+   "outcome": "life_satisfaction",
+   "sample": "other",
+   "effect": -0.14416177740765276,
+   "low": -0.34385193583246504,
+   "high": 0.05552838101715951,
+   "p": 0.15521844751534342,
+   "rows": 1483,
+   "countries": 103,
+   "income_effect": 0.8456618660000257,
+   "raw_trend": 0.0910163443492101
+  },
+  {
+   "outcome": "life_satisfaction",
+   "sample": "same countries throughout",
+   "effect": -0.11637716732825956,
+   "low": -0.2590170930201666,
+   "high": 0.026262758363647526,
+   "p": 0.10886091283294347,
+   "rows": 2016,
+   "countries": 122,
+   "income_effect": 0.8966949507439299,
+   "raw_trend": 0.1143361683545519
+  },
+  {
+   "outcome": "life_satisfaction",
+   "sample": "no conflict region (without Middle East)",
+   "effect": -0.014822110353180897,
+   "low": -0.1285564590684791,
+   "high": 0.0989122383621173,
+   "p": 0.7969810952996287,
+   "rows": 2012,
+   "countries": 134,
+   "income_effect": 0.6574348006524356,
+   "raw_trend": 0.1675182047932588
+  },
+  {
+   "outcome": "social_support",
+   "sample": "all",
+   "effect": -2.9517006337287177,
+   "low": -3.9785422352631645,
+   "high": -1.9248590321942707,
+   "p": 6.629062238678547e-08,
+   "rows": 2286,
+   "countries": 154,
+   "income_effect": 7.3482117852560815,
+   "raw_trend": -0.9496774001636505
+  },
+  {
+   "outcome": "social_support",
+   "sample": "before 2020",
+   "effect": -1.8659692019414886,
+   "low": -3.1515027571120475,
+   "high": -0.5804356467709297,
+   "p": 0.0047199841389929525,
+   "rows": 1780,
+   "countries": 154,
+   "income_effect": 5.729109311253588,
+   "raw_trend": -0.13520437809261204
+  },
+  {
+   "outcome": "social_support",
+   "sample": "high income",
+   "effect": -1.4235668545026345,
+   "low": -2.3651347906053175,
+   "high": -0.48199891839995157,
+   "p": 0.0037928303752302666,
+   "rows": 807,
+   "countries": 51,
+   "income_effect": 5.561422104552288,
+   "raw_trend": -0.24795796456367405
+  },
+  {
+   "outcome": "social_support",
+   "sample": "other",
+   "effect": -4.014948632957239,
+   "low": -5.572542355837208,
+   "high": -2.45735491007727,
+   "p": 1.4905564692189546e-06,
+   "rows": 1479,
+   "countries": 103,
+   "income_effect": 8.63407999344203,
+   "raw_trend": -1.34618310027935
+  },
+  {
+   "outcome": "social_support",
+   "sample": "same countries throughout",
+   "effect": -2.5255361851356573,
+   "low": -3.565848209369431,
+   "high": -1.4852241609018835,
+   "p": 4.463773686077509e-06,
+   "rows": 2011,
+   "countries": 122,
+   "income_effect": 6.499146100688977,
+   "raw_trend": -0.7321626392646334
+  },
+  {
+   "outcome": "social_support",
+   "sample": "no conflict region (without Middle East)",
+   "effect": -2.5869846312511924,
+   "low": -3.516882335073648,
+   "high": -1.6570869274287368,
+   "p": 1.8538241087628702e-07,
+   "rows": 2009,
+   "countries": 134,
+   "income_effect": 6.064440485612845,
+   "raw_trend": -0.8288654466945297
+  },
+  {
+   "outcome": "negative_affect",
+   "sample": "all",
+   "effect": 4.776565870675399,
+   "low": 3.4887142993333264,
+   "high": 6.064417442017472,
+   "p": 1.261524452578159e-11,
+   "rows": 2283,
+   "countries": 154,
+   "income_effect": -4.761454457366528,
+   "raw_trend": 3.5037338965107345
+  },
+  {
+   "outcome": "negative_affect",
+   "sample": "before 2020",
+   "effect": 5.241634836113238,
+   "low": 3.444178415059456,
+   "high": 7.039091257167019,
+   "p": 4.451055058380224e-08,
+   "rows": 1778,
+   "countries": 154,
+   "income_effect": -4.630626621667081,
+   "raw_trend": 3.828020410586247
+  },
+  {
+   "outcome": "negative_affect",
+   "sample": "high income",
+   "effect": 1.3800119827719588,
+   "low": 0.5236040179218957,
+   "high": 2.236419947622022,
+   "p": 0.002149101335505899,
+   "rows": 809,
+   "countries": 51,
+   "income_effect": -7.238110649828619,
+   "raw_trend": -0.1444142828853716
+  },
+  {
+   "outcome": "negative_affect",
+   "sample": "other",
+   "effect": 7.598395118813076,
+   "low": 5.927833196352364,
+   "high": 9.268957041273787,
+   "p": 1.1860824523027797e-14,
+   "rows": 1474,
+   "countries": 103,
+   "income_effect": -6.4566066291665924,
+   "raw_trend": 5.590978315060231
+  },
+  {
+   "outcome": "negative_affect",
+   "sample": "same countries throughout",
+   "effect": 4.331385155089473,
+   "low": 3.044156839697807,
+   "high": 5.618613470481138,
+   "p": 8.447745424970874e-10,
+   "rows": 2008,
+   "countries": 122,
+   "income_effect": -4.443636877232415,
+   "raw_trend": 3.132889397662586
+  },
+  {
+   "outcome": "negative_affect",
+   "sample": "no conflict region (without Middle East)",
+   "effect": 4.428943744905433,
+   "low": 3.1150248052319514,
+   "high": 5.742862684578914,
+   "p": 6.349957617777505e-10,
+   "rows": 2009,
+   "countries": 134,
+   "income_effect": -3.363856708763202,
+   "raw_trend": 3.499233320769525
+  },
+  {
+   "outcome": "positive_affect",
+   "sample": "all",
+   "effect": -1.2801382860093447,
+   "low": -2.473760041631847,
+   "high": -0.0865165303868427,
+   "p": 0.03572356542275165,
+   "rows": 2276,
+   "countries": 154,
+   "income_effect": 6.625519337174135,
+   "raw_trend": 0.416973716387329
+  },
+  {
+   "outcome": "positive_affect",
+   "sample": "before 2020",
+   "effect": -0.49350495020227175,
+   "low": -1.6496324361073182,
+   "high": 0.6626225357027749,
+   "p": 0.400376526604969,
+   "rows": 1771,
+   "countries": 154,
+   "income_effect": 4.884342324496924,
+   "raw_trend": 0.8535386278807597
+  },
+  {
+   "outcome": "positive_affect",
+   "sample": "high income",
+   "effect": -0.61464853229104,
+   "low": -1.58999691677153,
+   "high": 0.36069985218945,
+   "p": 0.21146498318502557,
+   "rows": 808,
+   "countries": 51,
+   "income_effect": 6.053289490607975,
+   "raw_trend": 0.6607802798807232
+  },
+  {
+   "outcome": "positive_affect",
+   "sample": "other",
+   "effect": -1.766321594767634,
+   "low": -3.59129439566576,
+   "high": 0.058651206130491795,
+   "p": 0.057683457147986734,
+   "rows": 1468,
+   "countries": 103,
+   "income_effect": 7.160311035065345,
+   "raw_trend": 0.27676111382535584
+  },
+  {
+   "outcome": "positive_affect",
+   "sample": "same countries throughout",
+   "effect": -1.3941659680606997,
+   "low": -2.6834374002608476,
+   "high": -0.10489453586055175,
+   "p": 0.034293328752419354,
+   "rows": 2002,
+   "countries": 122,
+   "income_effect": 7.14580912006734,
+   "raw_trend": 0.4677729984130791
+  },
+  {
+   "outcome": "positive_affect",
+   "sample": "no conflict region (without Middle East)",
+   "effect": -0.34749795561752733,
+   "low": -1.2859224914513296,
+   "high": 0.5909265802162751,
+   "p": 0.46519026686427595,
+   "rows": 2006,
+   "countries": 134,
+   "income_effect": 4.75026242544695,
+   "raw_trend": 0.9730674907403507
+  },
+  {
+   "outcome": "trust",
+   "sample": "all",
+   "effect": 0.6439488523475183,
+   "low": -1.2801458747078027,
+   "high": 2.5680435794028393,
+   "p": 0.507819220950685,
+   "rows": 367,
+   "countries": 91,
+   "income_effect": -2.6985796340976034,
+   "raw_trend": 0.05661096841961427
+  },
+  {
+   "outcome": "trust",
+   "sample": "before 2020",
+   "effect": 0.5445911353114457,
+   "low": -1.931338350878446,
+   "high": 3.0205206215013374,
+   "p": 0.6628120871497565,
+   "rows": 277,
+   "countries": 82,
+   "income_effect": -2.6802571087732696,
+   "raw_trend": 0.030399215319768164
+  },
+  {
+   "outcome": "trust",
+   "sample": "high income",
+   "effect": 2.9187758550594465,
+   "low": 0.5393882911931973,
+   "high": 5.298163418925696,
+   "p": 0.01736487588021884,
+   "rows": 199,
+   "countries": 45,
+   "income_effect": -5.233554693008267,
+   "raw_trend": 1.4075667829282175
+  },
+  {
+   "outcome": "trust",
+   "sample": "other",
+   "effect": -3.81911636752319,
+   "low": -6.328296929812354,
+   "high": -1.3099358052340255,
+   "p": 0.0036666451633950033,
+   "rows": 168,
+   "countries": 46,
+   "income_effect": 2.0077256529718204,
+   "raw_trend": -2.7034268750208867
+  },
+  {
+   "outcome": "trust",
+   "sample": "same countries throughout",
+   "effect": 0.6546247766572272,
+   "low": -1.411757948248738,
+   "high": 2.721007501563192,
+   "p": 0.5300834352107299,
+   "rows": 335,
+   "countries": 79,
+   "income_effect": -3.1558351297215297,
+   "raw_trend": -0.08836338672684406
+  },
+  {
+   "outcome": "trust",
+   "sample": "no conflict region (without Middle East)",
+   "effect": 1.365761062392032,
+   "low": -0.6094961409929898,
+   "high": 3.3410182657770537,
+   "p": 0.1726279564340973,
+   "rows": 333,
+   "countries": 80,
+   "income_effect": -3.6022820921979077,
+   "raw_trend": 0.2969493749440891
+  }
+ ],
+ "own_trends": [
+  {
+   "outcome": "log_suicide",
+   "effect": -5.648613989201334,
+   "low": -12.210903719352467,
+   "high": 0.9136757409498006,
+   "p": 0.09113713172038258,
+   "rows": 4265,
+   "countries": 179
+  },
+  {
+   "outcome": "life_satisfaction",
+   "effect": 1.1600497408600656,
+   "low": 0.7648850621033403,
+   "high": 1.5552144196167912,
+   "p": 3.851817833541286e-08,
+   "rows": 2281,
+   "countries": 149
+  },
+  {
+   "outcome": "social_support",
+   "effect": 8.468666646258885,
+   "low": 3.9091542704765003,
+   "high": 13.028179022041268,
+   "p": 0.0003379142072465866,
+   "rows": 2267,
+   "countries": 148
+  },
+  {
+   "outcome": "negative_affect",
+   "effect": -7.236617327930822,
+   "low": -10.927366764726354,
+   "high": -3.54586789113529,
+   "p": 0.00016020398003849858,
+   "rows": 2264,
+   "countries": 148
+  }
+ ],
+ "good_and_bad_years": [
+  {
+   "outcome": "log_suicide",
+   "term": "gain",
+   "effect": -1.3190063240978374,
+   "low": -3.026781065834681,
+   "high": 0.38876841763900627,
+   "p": 0.13008021434655978,
+   "p_equal_and_opposite": 0.6407030145974781,
+   "rows": 4081,
+   "countries": 179
+  },
+  {
+   "outcome": "log_suicide",
+   "term": "loss",
+   "effect": 1.0114650026260243,
+   "low": -0.24255005495233473,
+   "high": 2.2654800602043834,
+   "p": 0.11390772987999817,
+   "p_equal_and_opposite": 0.6407030145974781,
+   "rows": 4081,
+   "countries": 179
+  },
+  {
+   "outcome": "life_satisfaction",
+   "term": "gain",
+   "effect": 0.12562508890121418,
+   "low": 0.059158075243961036,
+   "high": 0.19209210255846731,
+   "p": 0.0002118886024339847,
+   "p_equal_and_opposite": 0.334947216958811,
+   "rows": 1970,
+   "countries": 152
+  },
+  {
+   "outcome": "life_satisfaction",
+   "term": "loss",
+   "effect": -0.19706237877655686,
+   "low": -0.28127519576044263,
+   "high": -0.11284956179267107,
+   "p": 4.509157579741659e-06,
+   "p_equal_and_opposite": 0.334947216958811,
+   "rows": 1970,
+   "countries": 152
+  },
+  {
+   "outcome": "social_support",
+   "term": "gain",
+   "effect": 0.6677225781617111,
+   "low": -0.22821133357633772,
+   "high": 1.5636564898997598,
+   "p": 0.14409118841457833,
+   "p_equal_and_opposite": 0.34648789072223074,
+   "rows": 1954,
+   "countries": 152
+  },
+  {
+   "outcome": "social_support",
+   "term": "loss",
+   "effect": -2.0073736635219497,
+   "low": -3.9985714855205514,
+   "high": -0.016175841523347945,
+   "p": 0.048167679680873196,
+   "p_equal_and_opposite": 0.34648789072223074,
+   "rows": 1954,
+   "countries": 152
+  },
+  {
+   "outcome": "negative_affect",
+   "term": "gain",
+   "effect": -0.44832637061249775,
+   "low": -1.0829234067812297,
+   "high": 0.18627066555623423,
+   "p": 0.16615529490603775,
+   "p_equal_and_opposite": 0.12353890754239959,
+   "rows": 1952,
+   "countries": 152
+  },
+  {
+   "outcome": "negative_affect",
+   "term": "loss",
+   "effect": 1.6709329467391567,
+   "low": 0.5100543064060423,
+   "high": 2.831811587072271,
+   "p": 0.00478575253537197,
+   "p_equal_and_opposite": 0.12353890754239959,
+   "rows": 1952,
+   "countries": 152
+  }
+ ],
+ "who_carries_it": [
+  {
+   "outcome": "negative_affect",
+   "model": "alone",
+   "term": "services",
+   "effect": -0.6946272989094734,
+   "low": -2.1100331736189384,
+   "high": 0.7207785757999915,
+   "p": 0.33611205626023677,
+   "countries": 134
+  },
+  {
+   "outcome": "negative_affect",
+   "model": "alone",
+   "term": "ties",
+   "effect": -3.001174764206924,
+   "low": -5.1663932673458834,
+   "high": -0.8359562610679645,
+   "p": 0.006594137274744298,
+   "countries": 134
+  },
+  {
+   "outcome": "negative_affect",
+   "model": "with income",
+   "term": "services",
+   "effect": 1.1957268882878413,
+   "low": -0.15935031220384865,
+   "high": 2.5508040887795316,
+   "p": 0.0837228640440362,
+   "countries": 134
+  },
+  {
+   "outcome": "negative_affect",
+   "model": "with income",
+   "term": "ties",
+   "effect": -1.2826721129465168,
+   "low": -3.046842943542607,
+   "high": 0.4814987176495733,
+   "p": 0.15414938353407484,
+   "countries": 134
+  },
+  {
+   "outcome": "negative_affect",
+   "model": "with income, start level and region",
+   "term": "services",
+   "effect": 0.9732568547839647,
+   "low": -0.34380684367102454,
+   "high": 2.290320553238954,
+   "p": 0.1475236105193647,
+   "countries": 134
+  },
+  {
+   "outcome": "negative_affect",
+   "model": "with income, start level and region",
+   "term": "ties",
+   "effect": -2.2178242503726464,
+   "low": -3.905302329172718,
+   "high": -0.530346171572575,
+   "p": 0.009996570066315213,
+   "countries": 134
+  },
+  {
+   "outcome": "life_satisfaction",
+   "model": "alone",
+   "term": "services",
+   "effect": -0.11857227454981371,
+   "low": -0.230234356884498,
+   "high": -0.006910192215129438,
+   "p": 0.03741047297682314,
+   "countries": 134
+  },
+  {
+   "outcome": "life_satisfaction",
+   "model": "alone",
+   "term": "ties",
+   "effect": 0.10162286206741884,
+   "low": -0.09599084617696456,
+   "high": 0.29923657031180223,
+   "p": 0.31349690036841127,
+   "countries": 134
+  },
+  {
+   "outcome": "life_satisfaction",
+   "model": "with income",
+   "term": "services",
+   "effect": -0.14461271762813802,
+   "low": -0.28270316729908646,
+   "high": -0.006522267957189576,
+   "p": 0.040117530492249504,
+   "countries": 134
+  },
+  {
+   "outcome": "life_satisfaction",
+   "model": "with income",
+   "term": "ties",
+   "effect": 0.03330861671585871,
+   "low": -0.16529942747790022,
+   "high": 0.23191666090961766,
+   "p": 0.7423777918015114,
+   "countries": 134
+  },
+  {
+   "outcome": "life_satisfaction",
+   "model": "with income, start level and region",
+   "term": "services",
+   "effect": -0.04932099150019706,
+   "low": -0.2076870412152055,
+   "high": 0.10904505821481139,
+   "p": 0.5415938142304746,
+   "countries": 134
+  },
+  {
+   "outcome": "life_satisfaction",
+   "model": "with income, start level and region",
+   "term": "ties",
+   "effect": 0.10723558915225696,
+   "low": -0.07212061731742404,
+   "high": 0.286591795621938,
+   "p": 0.24125880215536033,
+   "countries": 134
+  },
+  {
+   "outcome": "log_suicide",
+   "model": "alone",
+   "term": "services",
+   "effect": 0.6682052747368588,
+   "low": -2.8006375295581156,
+   "high": 4.137048079031834,
+   "p": 0.7057656270152978,
+   "countries": 140
+  },
+  {
+   "outcome": "log_suicide",
+   "model": "alone",
+   "term": "ties",
+   "effect": -3.421434369956006,
+   "low": -7.124618520469725,
+   "high": 0.28174978055771316,
+   "p": 0.07016503070855055,
+   "countries": 140
+  },
+  {
+   "outcome": "log_suicide",
+   "model": "with income",
+   "term": "services",
+   "effect": 2.9168384585462963,
+   "low": -2.4221795078762742,
+   "high": 8.255856424968867,
+   "p": 0.28426965312980257,
+   "countries": 140
+  },
+  {
+   "outcome": "log_suicide",
+   "model": "with income",
+   "term": "ties",
+   "effect": -1.5129719220126492,
+   "low": -5.829489098509708,
+   "high": 2.803545254484409,
+   "p": 0.4920939438698535,
+   "countries": 140
+  },
+  {
+   "outcome": "log_suicide",
+   "model": "with income, start level and region",
+   "term": "services",
+   "effect": 3.576842950096168,
+   "low": -1.9899630286137366,
+   "high": 9.143648928806073,
+   "p": 0.20790872383443815,
+   "countries": 140
+  },
+  {
+   "outcome": "log_suicide",
+   "model": "with income, start level and region",
+   "term": "ties",
+   "effect": -2.407284176213718,
+   "low": -6.251387489956617,
+   "high": 1.4368191375291808,
+   "p": 0.21967835734733376,
+   "countries": 140
+  }
+ ],
+ "trends": [
+  {
+   "outcome": "suicide",
+   "year": 2000,
+   "countries": 185,
+   "mean": 14.032972972972972,
+   "population_weighted": 15.145930139409517
+  },
+  {
+   "outcome": "suicide",
+   "year": 2001,
+   "countries": 185,
+   "mean": 13.747027027027029,
+   "population_weighted": 14.907435063798435
+  },
+  {
+   "outcome": "suicide",
+   "year": 2002,
+   "countries": 185,
+   "mean": 13.686486486486487,
+   "population_weighted": 14.82915832322706
+  },
+  {
+   "outcome": "suicide",
+   "year": 2003,
+   "countries": 185,
+   "mean": 13.536216216216218,
+   "population_weighted": 14.712478302592913
+  },
+  {
+   "outcome": "suicide",
+   "year": 2004,
+   "countries": 185,
+   "mean": 13.419459459459459,
+   "population_weighted": 14.610066543731454
+  },
+  {
+   "outcome": "suicide",
+   "year": 2005,
+   "countries": 185,
+   "mean": 13.240000000000004,
+   "population_weighted": 14.368992472549046
+  },
+  {
+   "outcome": "suicide",
+   "year": 2006,
+   "countries": 185,
+   "mean": 13.045945945945945,
+   "population_weighted": 13.809459997370432
+  },
+  {
+   "outcome": "suicide",
+   "year": 2007,
+   "countries": 185,
+   "mean": 12.781081081081082,
+   "population_weighted": 13.355245970039046
+  },
+  {
+   "outcome": "suicide",
+   "year": 2008,
+   "countries": 185,
+   "mean": 12.76810810810811,
+   "population_weighted": 13.032608323012484
+  },
+  {
+   "outcome": "suicide",
+   "year": 2009,
+   "countries": 185,
+   "mean": 12.714054054054051,
+   "population_weighted": 12.747496889098066
+  },
+  {
+   "outcome": "suicide",
+   "year": 2010,
+   "countries": 185,
+   "mean": 12.532972972972974,
+   "population_weighted": 12.50891207199635
+  },
+  {
+   "outcome": "suicide",
+   "year": 2011,
+   "countries": 185,
+   "mean": 12.442702702702704,
+   "population_weighted": 12.344928738667162
+  },
+  {
+   "outcome": "suicide",
+   "year": 2012,
+   "countries": 185,
+   "mean": 12.348108108108105,
+   "population_weighted": 12.055914078581878
+  },
+  {
+   "outcome": "suicide",
+   "year": 2013,
+   "countries": 185,
+   "mean": 12.209189189189189,
+   "population_weighted": 11.819054101341422
+  },
+  {
+   "outcome": "suicide",
+   "year": 2014,
+   "countries": 185,
+   "mean": 12.080540540540541,
+   "population_weighted": 11.6184967899265
+  },
+  {
+   "outcome": "suicide",
+   "year": 2015,
+   "countries": 185,
+   "mean": 11.86972972972973,
+   "population_weighted": 11.419528153164071
+  },
+  {
+   "outcome": "suicide",
+   "year": 2016,
+   "countries": 185,
+   "mean": 11.66918918918919,
+   "population_weighted": 11.185539762584416
+  },
+  {
+   "outcome": "suicide",
+   "year": 2017,
+   "countries": 185,
+   "mean": 11.582162162162163,
+   "population_weighted": 11.13620846647693
+  },
+  {
+   "outcome": "suicide",
+   "year": 2018,
+   "countries": 185,
+   "mean": 11.54864864864865,
+   "population_weighted": 11.165537032733958
+  },
+  {
+   "outcome": "suicide",
+   "year": 2019,
+   "countries": 185,
+   "mean": 11.525405405405404,
+   "population_weighted": 11.25662739131446
+  },
+  {
+   "outcome": "suicide",
+   "year": 2020,
+   "countries": 185,
+   "mean": 11.392972972972972,
+   "population_weighted": 11.116424190584887
+  },
+  {
+   "outcome": "suicide",
+   "year": 2021,
+   "countries": 185,
+   "mean": 11.0827027027027,
+   "population_weighted": 10.85386966007493
+  },
+  {
+   "outcome": "suicide",
+   "year": 2022,
+   "countries": 185,
+   "mean": 11.154054054054054,
+   "population_weighted": 10.805297436108377
+  },
+  {
+   "outcome": "suicide",
+   "year": 2023,
+   "countries": 185,
+   "mean": 11.070810810810809,
+   "population_weighted": 10.561703146261358
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2006,
+   "countries": 74,
+   "mean": 5.161145761206344,
+   "population_weighted": 5.09616595557699
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2007,
+   "countries": 74,
+   "mean": 5.308856312756066,
+   "population_weighted": 5.1992648054093245
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2008,
+   "countries": 74,
+   "mean": 5.347901720184464,
+   "population_weighted": 5.209769041478608
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2009,
+   "countries": 74,
+   "mean": 5.3847373444754805,
+   "population_weighted": 4.961570853229635
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2010,
+   "countries": 74,
+   "mean": 5.379410997167364,
+   "population_weighted": 5.1348536719895685
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2011,
+   "countries": 74,
+   "mean": 5.462182264070253,
+   "population_weighted": 5.202200296169379
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2012,
+   "countries": 74,
+   "mean": 5.425688305416623,
+   "population_weighted": 5.224246526749727
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2013,
+   "countries": 74,
+   "mean": 5.3449642915983455,
+   "population_weighted": 5.123340219258815
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2014,
+   "countries": 74,
+   "mean": 5.413871504165031,
+   "population_weighted": 5.166075636141288
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2015,
+   "countries": 74,
+   "mean": 5.39325355839085,
+   "population_weighted": 5.122438214130548
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2016,
+   "countries": 74,
+   "mean": 5.364716162552705,
+   "population_weighted": 5.069820298232268
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2017,
+   "countries": 74,
+   "mean": 5.482968478589444,
+   "population_weighted": 5.001442374499465
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2018,
+   "countries": 74,
+   "mean": 5.52314750890474,
+   "population_weighted": 4.977789122858446
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2019,
+   "countries": 74,
+   "mean": 5.521258756921098,
+   "population_weighted": 4.842174524036259
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2020,
+   "countries": 74,
+   "mean": 5.481710727150376,
+   "population_weighted": 5.253665852688068
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2021,
+   "countries": 74,
+   "mean": 5.453315570547774,
+   "population_weighted": 5.066880312341729
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2022,
+   "countries": 74,
+   "mean": 5.477563870919718,
+   "population_weighted": 5.24119618454693
+  },
+  {
+   "outcome": "life_satisfaction",
+   "year": 2023,
+   "countries": 74,
+   "mean": 5.568879472242819,
+   "population_weighted": 5.486019077469179
+  },
+  {
+   "outcome": "social_support",
+   "year": 2006,
+   "countries": 74,
+   "mean": 83.70342145900469,
+   "population_weighted": 77.87468311015579
+  },
+  {
+   "outcome": "social_support",
+   "year": 2007,
+   "countries": 74,
+   "mean": 80.70101522513337,
+   "population_weighted": 74.33389882012364
+  },
+  {
+   "outcome": "social_support",
+   "year": 2008,
+   "countries": 74,
+   "mean": 79.59308475255966,
+   "population_weighted": 75.13592944437866
+  },
+  {
+   "outcome": "social_support",
+   "year": 2009,
+   "countries": 74,
+   "mean": 81.44745174291971,
+   "population_weighted": 76.56850179315117
+  },
+  {
+   "outcome": "social_support",
+   "year": 2010,
+   "countries": 74,
+   "mean": 82.15891859821372,
+   "population_weighted": 75.44251619960617
+  },
+  {
+   "outcome": "social_support",
+   "year": 2011,
+   "countries": 74,
+   "mean": 81.9125678490948,
+   "population_weighted": 74.77158677393761
+  },
+  {
+   "outcome": "social_support",
+   "year": 2012,
+   "countries": 74,
+   "mean": 81.45592788586745,
+   "population_weighted": 73.44223880499874
+  },
+  {
+   "outcome": "social_support",
+   "year": 2013,
+   "countries": 74,
+   "mean": 81.30124332131567,
+   "population_weighted": 73.39045426095377
+  },
+  {
+   "outcome": "social_support",
+   "year": 2014,
+   "countries": 74,
+   "mean": 82.08545414177146,
+   "population_weighted": 77.19345176251865
+  },
+  {
+   "outcome": "social_support",
+   "year": 2015,
+   "countries": 74,
+   "mean": 81.13923890365136,
+   "population_weighted": 76.01866136443309
+  },
+  {
+   "outcome": "social_support",
+   "year": 2016,
+   "countries": 74,
+   "mean": 81.71951126407933,
+   "population_weighted": 74.54923616502742
+  },
+  {
+   "outcome": "social_support",
+   "year": 2017,
+   "countries": 74,
+   "mean": 81.36427325976861,
+   "population_weighted": 75.27399524502464
+  },
+  {
+   "outcome": "social_support",
+   "year": 2018,
+   "countries": 74,
+   "mean": 81.8131195532309,
+   "population_weighted": 76.36813531081084
+  },
+  {
+   "outcome": "social_support",
+   "year": 2019,
+   "countries": 74,
+   "mean": 81.71514490166226,
+   "population_weighted": 75.34011076557546
+  },
+  {
+   "outcome": "social_support",
+   "year": 2020,
+   "countries": 74,
+   "mean": 80.3625504578556,
+   "population_weighted": 75.8234844625429
+  },
+  {
+   "outcome": "social_support",
+   "year": 2021,
+   "countries": 74,
+   "mean": 79.41040877286378,
+   "population_weighted": 75.11654299497918
+  },
+  {
+   "outcome": "social_support",
+   "year": 2022,
+   "countries": 74,
+   "mean": 79.4413657204525,
+   "population_weighted": 75.53754320868732
+  },
+  {
+   "outcome": "social_support",
+   "year": 2023,
+   "countries": 74,
+   "mean": 79.21740211345055,
+   "population_weighted": 74.65674905606313
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2006,
+   "countries": 73,
+   "mean": 26.01108142774399,
+   "population_weighted": 21.534678792788238
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2007,
+   "countries": 73,
+   "mean": 24.055866924322906,
+   "population_weighted": 21.554293419920857
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2008,
+   "countries": 73,
+   "mean": 24.374045057383846,
+   "population_weighted": 21.421593353524077
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2009,
+   "countries": 73,
+   "mean": 23.641854973688517,
+   "population_weighted": 22.5308851893423
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2010,
+   "countries": 73,
+   "mean": 22.798987728071538,
+   "population_weighted": 21.282562262921108
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2011,
+   "countries": 73,
+   "mean": 23.70903181703123,
+   "population_weighted": 20.379555107343148
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2012,
+   "countries": 73,
+   "mean": 24.74272955362111,
+   "population_weighted": 22.54201711465203
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2013,
+   "countries": 73,
+   "mean": 25.705542690949898,
+   "population_weighted": 23.740362970478024
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2014,
+   "countries": 73,
+   "mean": 25.96852244579629,
+   "population_weighted": 22.05417475877746
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2015,
+   "countries": 73,
+   "mean": 26.76844933669861,
+   "population_weighted": 24.733941489708965
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2016,
+   "countries": 73,
+   "mean": 27.99340410659847,
+   "population_weighted": 25.64797987911389
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2017,
+   "countries": 73,
+   "mean": 28.253684441248573,
+   "population_weighted": 26.758213453956724
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2018,
+   "countries": 73,
+   "mean": 28.81590762775238,
+   "population_weighted": 27.701127518271598
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2019,
+   "countries": 73,
+   "mean": 28.646661484078184,
+   "population_weighted": 28.961660451548646
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2020,
+   "countries": 73,
+   "mean": 30.88597008218504,
+   "population_weighted": 31.12090451640166
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2021,
+   "countries": 73,
+   "mean": 29.254940519594168,
+   "population_weighted": 30.98879582743895
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2022,
+   "countries": 73,
+   "mean": 29.15037356010855,
+   "population_weighted": 30.5399001654204
+  },
+  {
+   "outcome": "negative_affect",
+   "year": 2023,
+   "countries": 73,
+   "mean": 28.90771428403789,
+   "population_weighted": 29.06592697280233
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2000,
+   "countries": 191,
+   "mean": 19228.083026479602,
+   "population_weighted": 12229.193931790762
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2001,
+   "countries": 191,
+   "mean": 19497.38208863855,
+   "population_weighted": 12392.676290264162
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2002,
+   "countries": 191,
+   "mean": 19743.17957829413,
+   "population_weighted": 12611.718295486124
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2003,
+   "countries": 191,
+   "mean": 20215.035556184295,
+   "population_weighted": 12956.274223283692
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2004,
+   "countries": 191,
+   "mean": 21042.99662970122,
+   "population_weighted": 13496.157222664493
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2005,
+   "countries": 191,
+   "mean": 21612.96501991529,
+   "population_weighted": 13982.597100574952
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2006,
+   "countries": 191,
+   "mean": 22489.36206485222,
+   "population_weighted": 14565.058861434825
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2007,
+   "countries": 191,
+   "mean": 23236.550426965405,
+   "population_weighted": 15165.844166634504
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2008,
+   "countries": 191,
+   "mean": 23372.26392361941,
+   "population_weighted": 15437.365279833024
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2009,
+   "countries": 191,
+   "mean": 22460.661288977568,
+   "population_weighted": 15202.390216897436
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2010,
+   "countries": 191,
+   "mean": 23031.24523323753,
+   "population_weighted": 15844.779707065793
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2011,
+   "countries": 191,
+   "mean": 23580.84150462442,
+   "population_weighted": 16342.556132617105
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2012,
+   "countries": 191,
+   "mean": 23796.92531794299,
+   "population_weighted": 16715.741907632837
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2013,
+   "countries": 191,
+   "mean": 24013.043932938246,
+   "population_weighted": 17113.3516031741
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2014,
+   "countries": 191,
+   "mean": 24224.402643273675,
+   "population_weighted": 17541.825669962152
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2015,
+   "countries": 191,
+   "mean": 24336.340709160908,
+   "population_weighted": 17966.83609709873
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2016,
+   "countries": 191,
+   "mean": 24632.15851877326,
+   "population_weighted": 18387.778781333367
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2017,
+   "countries": 191,
+   "mean": 25121.180726904433,
+   "population_weighted": 18949.032551395227
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2018,
+   "countries": 191,
+   "mean": 25612.94783493849,
+   "population_weighted": 19511.738864775783
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2019,
+   "countries": 191,
+   "mean": 25941.365371178923,
+   "population_weighted": 19960.372748221835
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2020,
+   "countries": 191,
+   "mean": 24121.18318061645,
+   "population_weighted": 19281.161138128395
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2021,
+   "countries": 191,
+   "mean": 25630.150412854313,
+   "population_weighted": 20486.95149678444
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2022,
+   "countries": 191,
+   "mean": 26405.839378134056,
+   "population_weighted": 21109.57927136998
+  },
+  {
+   "outcome": "gdp_pc_ppp",
+   "year": 2023,
+   "countries": 191,
+   "mean": 26929.366014807674,
+   "population_weighted": 21662.348232266966
+  }
+ ]
+}

@@ -1,9 +1,14 @@
-﻿*.xls
-*.xlsx
-*.csv
-*.xls
-*.xlsx
-.venv
-*.json
-readme.md
-project-datasets-guide.md
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+
+# Large files that pipeline/download.py can fetch again
+data/raw/*
+!data/raw/suicide GBD/
+!data/raw/wid_all_data/
+
+# Old files taken back out of this repository's own history
+data/recovered/
+.tools/

@@ -6,6 +6,30 @@ When national income grows, what changes at home? This project compares economic
 
 ![Rethinking Prosperity opening slide](docs/preview.png)
 
+## The finding
+
+![Negative feelings and social support in the same countries, 2008 to 2023](paper/figures/fig2_shared_trend.png)
+
+Inside a country, richer years go with fewer suicides, higher life satisfaction and more social support. But daily worry, sadness and anger rose in 79 of the 126 countries whose income grew. The rise is separate from growth and much larger outside high-income countries.
+
+[Read the paper (PDF)](paper/paper.pdf) · [Word version](paper/paper.docx) · [Analysis plan](paper/ANALYSIS_PLAN.md) · [All results](results)
+
+## Rebuild everything
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python pipeline/download.py   # fetch the raw files (about 1.3 GB)
+python pipeline/extract.py    # pull the needed tables out of the two big archives
+python pipeline/build.py      # one row per country and year, in data/panel.csv
+python pipeline/analyse.py    # every test, in results/
+python pipeline/figures.py
+python pipeline/paper.py      # needs pandoc and typst
+python -m pytest pipeline
+```
+
+[data/SOURCES.csv](data/SOURCES.csv) lists each file with its publisher, address and checksum. [data/COVERAGE.csv](data/COVERAGE.csv) shows the countries and years behind each measure.
+
 ## Read the charts
 
 ![World GDP, GDP per person, country coverage and population from 1950 to 2022](Complete/GDP/outputs/1_global_economic_trends.png)
