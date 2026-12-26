@@ -4,7 +4,6 @@ author:
   - Haseeb Ullah Butt
   - Huda Noor Ahmad
   - Jameel Anwar
-  - Ahmed Roshan
 # The date field prints under the authors in the PDF, Word and LaTeX versions.
 date: "School of Electrical Engineering and Computer Science (SEECS), National University of Sciences and Technology (NUST), Islamabad, Pakistan"
 abstract: |
