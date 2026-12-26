@@ -2,7 +2,7 @@
 
 When national income grows, do people feel better? This project follows income, feelings, social ties, health and money problems in 217 countries from 1960 to 2024.
 
-[Open the website](https://rethinking-prosperity.130-210-33-163.sslip.io) · [Read the paper (PDF)](paper/paper.pdf) · [Word version](paper/paper.docx) · [Website code](https://github.com/HaseebUllahButt/Rethinking-Prosperity-Site)
+[Open the website](https://rethinking-prosperity.vercel.app) · [Read the paper (PDF)](paper/paper.pdf) · [Word version](paper/paper.docx) · [Website code](https://github.com/HaseebUllahButt/Rethinking-Prosperity-Site)
 
 ![One arrow for each country, from its first years to its last](docs/preview.png)
 
