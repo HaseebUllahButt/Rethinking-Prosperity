@@ -183,6 +183,16 @@ def strain(d):
     return adjust(out)
 
 
+def strain_surveyed(d):
+    """Unemployment again, with only the years that have a national survey."""
+    out = []
+    for y in MAIN + ["negative_affect"]:
+        t = usable(d, y, ["log_gdp", "unemployment_surveyed"])
+        sd = t.unemployment_surveyed.sub(t.groupby("code").unemployment_surveyed.transform("mean")).std()
+        out.append({"outcome": y, "one_move": float(sd), **within(d.assign(z=d.unemployment_surveyed / sd), y, ["log_gdp", "z"])["z"]})
+    return out
+
+
 def strain_joint(d):
     out = []
     for y in MAIN + ["negative_affect"]:
@@ -278,9 +288,51 @@ def shared_trend(d):
                "no conflict region (without Middle East)": d[~d.region.str.contains("Middle East")]}
     for y in ["log_suicide", "life_satisfaction", "social_support", "negative_affect", "positive_affect", "trust"]:
         for name, s in samples.items():
-            r = within(s, y, ["log_gdp", "decade"], year_effects=False)
+            r, raw = within_two_way(s, y, ["log_gdp", "decade"]), within_two_way(s, y, ["decade"])["decade"]
             out.append({"outcome": y, "sample": name, **r["decade"], "income_effect": r["log_gdp"]["effect"],
-                        "raw_trend": within(s, y, ["decade"], year_effects=False)["decade"]["effect"]})
+                        "raw_trend": raw["effect"], "raw_low": raw["low"], "raw_high": raw["high"]})
+    return out
+
+
+def within_two_way(d, y, xs, weight=None):
+    """Country effects only. Errors grouped by country and also by year, because a world event moves many countries at once."""
+    s = usable(d, y, xs if weight is None else [*xs, weight])
+    w = np.ones(len(s)) if weight is None else s[weight].to_numpy(float)
+    codes, years = pd.factorize(s.code)[0], pd.factorize(s.year)[0]
+    m = s[[y, *xs]].to_numpy(float)
+    means = np.stack([np.bincount(codes, w * v) / np.bincount(codes, w) for v in m.T], axis=1)
+    m = (m - means[codes]) * np.sqrt(w)[:, None]
+    x = m[:, 1:]
+    bread = np.linalg.inv(x.T @ x)
+    b = bread @ x.T @ m[:, 0]
+    scores = x * (m[:, 0] - x @ b)[:, None]
+
+    def meat(g):
+        t = np.stack([np.bincount(g, v) for v in scores.T], axis=1)
+        return len(t) / (len(t) - 1) * t.T @ t
+
+    cover = bread @ (meat(codes) + meat(years) - meat(np.arange(len(s)))) @ bread
+    groups = min(s.code.nunique(), s.year.nunique())  # the smaller number of groups limits what we can know
+    return pack(b, np.sqrt(np.clip(np.diag(cover), 0, None)), xs, len(s), s.code.nunique(), groups - 1)
+
+
+def trend_checks(d):
+    """Exploratory. Harder tests of the change over time at the same income, and where it is largest."""
+    d = d.assign(decade=(d.year - 2010) / 10)
+    size = d[d.year == 2015].set_index("code").population
+    d["people"] = d.code.map(size)
+    regions = sorted(d.region.unique())
+    samples = {"all": d, "before 2020": d[d.year < 2020],
+               **{f"without {r}": d[d.region != r] for r in regions}, **{f"only {r}": d[d.region == r] for r in regions if r != "North America"},
+               **{g: d[d.income_group == g] for g in ("Low income", "Lower middle income", "Upper middle income", "High income")}}
+    out = []
+    for y in ("negative_affect", "social_support"):
+        for name, s in samples.items():
+            out.append({"outcome": y, "sample": name, **within_two_way(s, y, ["log_gdp", "decade"])["decade"]})
+        out.append({"outcome": y, "sample": "weighted by population", **within_two_way(d, y, ["log_gdp", "decade"], "people")["decade"]})
+        known = d.dropna(subset=["unemployment"])  # the same rows with and without unemployment, so only the control differs
+        out.append({"outcome": y, "sample": "rows with unemployment", **within_two_way(known, y, ["log_gdp", "decade"])["decade"]})
+        out.append({"outcome": y, "sample": "unemployment held fixed", **within_two_way(known, y, ["log_gdp", "unemployment", "decade"])["decade"]})
     return out
 
 
@@ -344,8 +396,8 @@ def who_carries_it(d):
 def main():
     RESULTS.mkdir(exist_ok=True)
     d = load()
-    found = {"main": main_table, "checks": checks, "strain": strain, "strain_joint": strain_joint, "by_income": by_income,
-             "paradox": paradox, "groups": groups, "shared_trend": shared_trend, "own_trends": own_trends,
+    found = {"main": main_table, "checks": checks, "strain": strain, "strain_surveyed": strain_surveyed, "strain_joint": strain_joint, "by_income": by_income,
+             "paradox": paradox, "groups": groups, "shared_trend": shared_trend, "trend_checks": trend_checks, "own_trends": own_trends,
              "good_and_bad_years": good_and_bad_years, "who_carries_it": who_carries_it, "trends": world_trends}
     results = {}
     for name, f in found.items():

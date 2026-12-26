@@ -26,7 +26,7 @@ LIMITS = {
     "household_debt": (0, 200), "house_price_to_income": (10, 500),
     "wealth_top10": (0, 1.5), "wealth_top1": (0, 1.2), "income_top10": (0, 1), "income_top1": (0, 1),
     "fertility": (0.4, 9.5), "life_expectancy": (10, 90), "urban_share": (0, 100), "unemployment": (0, 60),
-    "gini": (15, 75), "education_spend": (0.1, 25), "public_health_spend": (0, 30), "median_age": (10, 65),
+    "gini": (15, 75), "education_spend": (0.1, 25), "public_health_spend": (0, 30), "median_age": (10, 65), "unemployment_surveyed": (0, 90),
 }
 
 # World Happiness Report names that differ from the World Bank's
@@ -39,6 +39,12 @@ WHR_NAMES = {
     "Yemen": "YEM", "Eswatini": "SWZ", "North Macedonia": "MKD", "Cuba": "CUB", "Bahamas": "BHS", "Belize": "BLZ",
     "Puerto Rico": "PRI", "United States": "USA", "United Kingdom": "GBR",
 }
+
+
+# In UN World Population Prospects 2024, years after this one are forecasts.
+LAST_RECORD = 2023
+# UN column -> our column. The World Bank fills these with UN numbers for countries that have not reported their own.
+UN_SAME = {"MedianAgePop": "median_age", "LEx": "life_expectancy", "TFR": "fertility", "TPopulation1July": "population"}
 
 
 def owid(name, column):
@@ -58,6 +64,12 @@ def corruption():
     rows = json.loads((RAW / "wgi_corruption.json").read_text())[1]
     return pd.DataFrame([(r["countryiso3code"], int(r["date"]), r["value"]) for r in rows if r["value"] is not None and r["countryiso3code"]],
                         columns=["code", "year", "corruption_control"])
+
+
+def unemployment_surveys():
+    rows = json.loads((RAW / "wb_unemployment_national.json").read_text())[1]
+    return pd.DataFrame([(r["countryiso3code"], int(r["date"]), r["value"]) for r in rows if r["value"] is not None and r["countryiso3code"]],
+                        columns=["code", "year", "unemployment_surveyed"])
 
 
 def happiness(countries):
@@ -92,24 +104,24 @@ def house_prices():
 def population_facts():
     # keep_default_na: Namibia's two-letter code is "NA", which pandas would read as missing
     d = pd.read_csv(RAW / "WPP2024_Demographic_Indicators_Medium.csv.gz", low_memory=False,
-                    usecols=["ISO3_code", "ISO2_code", "Time", "MedianAgePop"], keep_default_na=False, na_values=[""])
+                    usecols=["ISO3_code", "ISO2_code", "Time", *UN_SAME], keep_default_na=False, na_values=[""])
     d = d[d.ISO3_code.notna()]
     iso2 = d.drop_duplicates("ISO2_code").set_index("ISO2_code").ISO3_code.to_dict()
-    # 2024 onwards is a projection, not a record
-    d = d[d.Time <= 2023]
-    return iso2, pd.DataFrame({"code": d.ISO3_code, "year": d.Time, "median_age": d.MedianAgePop})
+    forecast = d[d.Time > LAST_RECORD].rename(columns={"ISO3_code": "code", "Time": "year", **UN_SAME})
+    d = d[d.Time <= LAST_RECORD]
+    return iso2, pd.DataFrame({"code": d.ISO3_code, "year": d.Time, "median_age": d.MedianAgePop}), forecast[["code", "year", *UN_SAME.values()]]
 
 
 def build():
     countries = pd.read_csv(RAW / "wdi_countries.csv")
-    iso2, ages = population_facts()
+    iso2, ages, forecast = population_facts()
     wdi = pd.read_csv(RAW / "wdi_selected.csv").pivot(index=["code", "year"], columns="indicator", values="value").reset_index()
     wid = pd.read_csv(RAW / "wid_selected.csv", keep_default_na=False, na_values=[""])
     wid["code"] = wid.iso2.map(iso2)
     wid = wid.dropna(subset=["code"]).pivot(index=["code", "year"], columns="indicator", values="value").reset_index()
 
     panel = pd.MultiIndex.from_product([countries.code, YEARS], names=["code", "year"]).to_frame(index=False)
-    tables = [wdi, wid, ages, who_estimates(), corruption(), happiness(countries), household_debt(iso2), house_prices(),
+    tables = [wdi, wid, ages, who_estimates(), corruption(), unemployment_surveys(), happiness(countries), household_debt(iso2), house_prices(),
               owid("maddison_gdp", "gdp_pc_maddison"), owid("who_mdb_suicide", "suicide_registered"),
               owid("wvs_trust", "trust"), owid("wvs_happy", "happy"),
               owid("one_person_households", "one_person_households"), owid("marriage_rate", "marriage_rate"),
@@ -121,21 +133,40 @@ def build():
     panel = panel.merge(countries, on="code", validate="many_to_one")
     values = [c for c in panel.columns if c not in ("code", "year", "country", "region", "income_group")]
     panel = panel.dropna(subset=values, how="all")
-    return panel[["code", "country", "region", "income_group", "year", *values]].sort_values(["code", "year"])
+    return panel[["code", "country", "region", "income_group", "year", *values]].sort_values(["code", "year"]).reset_index(drop=True), forecast
 
 
 # Columns whose publisher is known to hold a few impossible entries. These are removed and logged.
 KNOWN_BAD = ["education_spend"]
 
 
-def remove_known_bad(panel):
+def take_out(panel, column, wrong, reason):
+    log = panel.loc[wrong, ["code", "country", "year"]].assign(column=column, removed_value=panel.loc[wrong, column], reason=reason)
+    panel.loc[wrong, column] = float("nan")
+    return log
+
+
+def remove(panel, forecast):
+    """Take out values that are not records. Every one is logged in REMOVED.csv."""
     log = []
     for column in KNOWN_BAD:
-        low, high = LIMITS[column]
-        wrong = panel[column].notna() & ~panel[column].between(low, high)
-        log.append(panel.loc[wrong, ["code", "country", "year"]].assign(column=column, removed_value=panel.loc[wrong, column]))
-        panel.loc[wrong, column] = float("nan")
-    pd.concat(log).to_csv(ROOT / "data" / "REMOVED.csv", index=False)
+        log.append(take_out(panel, column, panel[column].notna() & ~panel[column].between(*LIMITS[column]), "impossible value"))
+
+    # a number after LAST_RECORD that equals the UN forecast was not reported by the country
+    un = panel[["code", "year"]].merge(forecast, on=["code", "year"], how="left")
+    un["population"] *= 1000
+    for column, near in (("life_expectancy", 0.02), ("fertility", 0.006), ("population", None)):
+        near = near or 0.0005 * un[column]
+        log.append(take_out(panel, column, (panel[column] - un[column]).abs() <= near, "UN forecast"))
+    log.append(take_out(panel, "share_65_plus", panel.share_65_plus.notna() & (panel.year > LAST_RECORD), "UN forecast"))
+
+    # the World Bank guesses unemployment for years before a country's first survey and after its last one
+    known = panel[panel.unemployment_surveyed.notna()].groupby("code").year.agg(["min", "max"])
+    first, last = panel.code.map(known["min"]), panel.code.map(known["max"])
+    log.append(take_out(panel, "unemployment", panel.unemployment.notna() & ~panel.year.between(first, last), "no survey in or around this year"))
+    log = pd.concat(log)
+    log.to_csv(ROOT / "data" / "REMOVED.csv", index=False)
+    return log
 
 
 def check(panel):
@@ -147,8 +178,8 @@ def check(panel):
 
 
 if __name__ == "__main__":
-    table = build()
-    remove_known_bad(table)
+    table, forecast = build()
+    print(remove(table, forecast).groupby(["reason", "column"]).size().to_string(), "\n")
     problems = check(table)
     table.to_csv(OUT, index=False)
     cover = table.melt(["code", "year"], [c for c in table.columns[5:]]).dropna().groupby("variable").agg(

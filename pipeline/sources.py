@@ -15,6 +15,7 @@ SOURCES = {
     "maddison_gdp.csv": (owid("gdp-per-capita-maddison-project-database"), "Maddison Project Database 2023, via Our World in Data", "GDP per person, 2011 international dollars"),
     "WDI_CSV.zip": ("https://databank.worldbank.org/data/download/WDI_CSV.zip", "World Bank, World Development Indicators", "All World Bank indicators"),
     "wgi_corruption.json": ("https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_CC.EST?format=json&per_page=20000&source=3", "World Bank, Worldwide Governance Indicators", "Control of corruption"),
+    "wb_unemployment_national.json": ("https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.NE.ZS?format=json&per_page=20000", "World Bank, World Development Indicators", "Unemployment from national surveys, used to find the years with real records"),
     # wealth, debt and housing
     "wid_all_data.zip": ("https://wid.world/bulk_download/wid_all_data.zip", "World Inequality Database", "Income and wealth shares"),
     "WS_TC_csv_flat.zip": ("https://data.bis.org/static/bulk/WS_TC_csv_flat.zip", "Bank for International Settlements, total credit", "Household debt, percent of GDP"),

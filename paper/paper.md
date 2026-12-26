@@ -6,7 +6,7 @@ author:
   - Huda Noor
   - Ahmed Roshan
 abstract: |
-  Does a country feel better when it gets richer? We joined open data on income, suicide, life satisfaction, social support, trust and negative feelings for up to 179 countries between 1990 and 2023. We compared each country with itself over time. A doubling of income went with a suicide rate 9% lower (95% CI −16 to −2), life satisfaction 0.86 points higher, social support 7.4 percentage points higher and negative feelings 4.9 points lower. Trust showed no clear link. Yet income grew in 126 of 141 countries, and negative feelings rose in 79 of those. In exploratory tests, negative feelings rose by 4.8 points and social support fell by 3.0 points per ten years at the same income. Without holding income fixed, the fall in social support was much smaller. Both shifts were larger outside high-income countries. Suicide fell over the same period. Growth and distress rose together, but growth does not look like the source of the distress. It looks like a partial shield against it. These are associations and do not prove cause.
+  Does a country feel better when it gets richer? We joined open data on income, suicide, life satisfaction, social support, trust and negative feelings for up to 179 countries between 1990 and 2023. We compared each country with itself over time. A doubling of income went with a suicide rate 9% lower (95% CI −16 to −2), life satisfaction 0.86 points higher, social support 7.4 percentage points higher and negative feelings 4.9 points lower. Trust showed no clear link. Yet income grew in 126 of 141 countries, and negative feelings rose in 79 of those. In exploratory tests, negative feelings rose by 4.8 points and social support fell by 3.0 points per ten years at the same income. Without holding income fixed, the fall in social support was much smaller. The rise in negative feelings was largest in low-income countries and in Sub-Saharan Africa, and was not clear in East Asia or in Europe and Central Asia. Suicide fell over the same period. Growth and distress rose together, but growth does not look like the source of the distress. It looks like a partial shield against it. These are associations and do not prove cause.
 keywords: [economic growth, subjective wellbeing, suicide, social support, negative affect, Easterlin paradox, panel data]
 bibliography: references.bib
 margin: {x: 2.2cm, y: 2.2cm}
@@ -45,12 +45,12 @@ All data are open. Table 1 lists the sources. Income is GDP per person in consta
 | House price to income | OECD | 40 | 1960 to 2024 |
 | Income inequality (Gini) | World Bank | 171 | 1963 to 2024 |
 | Wealth share of top 10% | World Inequality Database | 209 | 1960 to 2024 |
-| Unemployment | World Bank | 187 | 1991 to 2024 |
+| Unemployment | World Bank | 182 | 1991 to 2024 |
 
 : Data sources and coverage in the merged table.
 
 
-The unit is one country in one year. We follow four rules. Missing values stay missing. Regional totals are never counted as countries. Projected population figures are not used as records. Each value must fall inside a believable range, and 13 impossible education figures in the source were removed and logged.
+The unit is one country in one year. We follow four rules. Missing values stay missing. Regional totals are never counted as countries. Forecasts and guesses are not used as records. Each value must fall inside a believable range. The World Bank fills recent gaps in life expectancy, births, ageing and population with United Nations forecasts, and we removed 687 of these. It also estimates unemployment for years without any survey. We kept its unemployment figures only from the first to the last year in which a country has a national survey, which removed 1,048 values. We also removed 13 impossible education figures. Every removed value is listed in the project files.
 
 # Methods
 
@@ -76,7 +76,7 @@ We then ask if some kinds of economic strain go with worse outcomes at the same 
 
 ## Exploratory tests
 
-The first results suggested a shift over time that was separate from income. We studied it with tests that were not in the plan, so they should be read as leads and not as confirmed findings. We replaced the year effects with a straight line over time and kept income in the model. The slope of that line is the change per ten years at the same income:
+The first results suggested a shift over time that was separate from income. We studied it with tests that were not in the plan, so they should be read as leads and not as confirmed findings. We replaced the year effects with a straight line over time and kept income in the model. The slope of that line is the change per ten years at the same income. A world event moves many countries in the same year, so in this test we group the errors by country and also by year [@Cameron_2011]:
 
 $$y_{ct} = \beta \log(\mathrm{GDP}_{ct}) + \delta\, \frac{t}{10} + \alpha_c + \varepsilon_{ct}$$
 
@@ -102,7 +102,7 @@ Trust was different. Richer countries have more trust, but a country did not gai
 | One-person households (points) | 4.6 | 1.2 | −0.6 to 3.0 | 0.317 | 121 | 813 |
 | Marriages per 1,000 | −0.38 | 1.28 | 0.40 to 2.17 | 0.023 | 46 | 1,374 |
 | Divorces per 1,000 | 0.19 | −0.06 | −0.56 to 0.45 | 0.825 | 45 | 1,267 |
-| Births per woman | −0.73 | 0.07 | −0.06 to 0.21 | 0.339 | 199 | 6,792 |
+| Births per woman | −0.73 | 0.07 | −0.06 to 0.20 | 0.381 | 199 | 6,647 |
 
 : Change in each outcome for a doubling of income. The interval, q value and counts are for the within-country test. The first four outcomes are the main ones.
 
@@ -119,11 +119,30 @@ Figure 2 shows why both statements can be true. The dots slope down, so faster g
 
 ## The shift at the same income
 
-Figure 3 measures that shift. At the same income, negative feelings rose by 4.8 points per ten years (CI 3.5 to 6.1) and social support fell by 3.0 points (CI −4.0 to −1.9). Without holding income fixed the changes were smaller: 3.5 points for negative feelings and −0.9 for social support. So the plain lines for social support look almost flat (Figure 4), but they should have risen with income and did not. Both shifts appear before 2020, so the pandemic is not the only reason. Both also appear when we keep only countries that were surveyed from 2008 or earlier to 2021 or later. For life satisfaction the change was small and uncertain (−0.11, CI −0.24 to 0.01).
+Figure 3 measures that shift. At the same income, negative feelings rose by 4.8 points per ten years (CI 3.2 to 6.4) and social support fell by 3.0 points (CI −4.5 to −1.4). Without holding income fixed the changes were smaller: 3.5 points for negative feelings and −0.9 for social support. So the plain lines for social support look almost flat (Figure 4), but they should have risen with income and did not. The rise in negative feelings appears before 2020 (5.2 points, CI 3.0 to 7.5), so the pandemic is not the only reason. The fall in social support is less certain before 2020 (−1.9 points, CI −3.9 to 0.2). Both shifts also appear when we keep only countries that were surveyed from 2008 or earlier to 2021 or later. For life satisfaction the change was small and uncertain (−0.11, CI −0.26 to 0.03).
 
 ![Change per ten years at the same income. Lines are 95% confidence intervals.](figures/fig4_same_income.png)
 
-The rise was much larger outside high-income countries: 7.6 points per ten years against 1.4. Figure 4 shows the same split without any model.
+The rise was much larger outside high-income countries: 7.6 points per ten years against 1.4. Figure 4 shows the same split without any model. Table 3 shows where the rise is found. It was 16.8 points in low-income countries and 10.2 in Sub-Saharan Africa. It was not clear in East Asia and the Pacific or in Europe and Central Asia. So this is not one shift that every country shares. The groups are small in some rows, and the result for South Asia rests on only 5 countries.
+
+| Group | Countries | Negative feelings | 95% CI | Social support | 95% CI |
+|:---------------------------------------|------------------------:|---------------------------:|------------------------------:|---------------------------:|------------------------------:|
+| All countries | 154 | 4.8 | 3.2 to 6.4 | −3.0 | −4.5 to −1.4 |
+| Low income | 20 | 16.8 | 11.9 to 21.7 | −8.8 | −12.4 to −5.1 |
+| Lower middle income | 39 | 6.6 | 4.3 to 8.9 | −4.4 | −7.7 to −1.0 |
+| Upper middle income | 44 | 4.1 | 2.3 to 5.9 | −1.4 | −3.7 to 0.9 |
+| High income | 51 | 1.4 | 0.3 to 2.4 | −1.4 | −2.6 to −0.3 |
+| East Asia & Pacific | 16 | 0.4 | −2.6 to 3.4 | −2.5 | −4.2 to −0.8 |
+| Europe & Central Asia | 49 | 1.3 | −0.1 to 2.7 | −0.5 | −2.1 to 1.1 |
+| Latin America & Caribbean | 21 | 4.5 | 2.2 to 6.7 | −2.4 | −4.3 to −0.6 |
+| Middle East & North Africa | 20 | 4.8 | 1.8 to 7.8 | −3.2 | −6.4 to −0.1 |
+| South Asia | 5 | 13.1 | 8.4 to 17.9 | −3.8 | −8.0 to 0.5 |
+| Sub-Saharan Africa | 41 | 10.2 | 6.6 to 13.8 | −5.2 | −8.5 to −2.0 |
+
+: Change per ten years at the same income, in percentage points, by today's World Bank income group and by region.
+
+
+The rise did not depend on any one region. Without Sub-Saharan Africa it was 2.9 points (CI 1.4 to 4.5). When each country counts by its population it was 4.6 (CI 2.4 to 6.8). Unemployment explains little of it. In the same rows, holding unemployment fixed moved the rise from 3.8 to 3.3 points.
 
 ![Negative feelings and social support in the same countries every year. Bands are 95% confidence intervals for the average country.](figures/fig2_shared_trend.png)
 
@@ -137,11 +156,11 @@ We grouped countries by public services (public health spending and control of c
 
 ## Which kinds of strain matter
 
-Unemployment was the clearest strain (Table 3). At the same income, a typical rise in unemployment went with worse results on four of five outcomes. A rise in house prices relative to income went with lower life satisfaction and lower social support. Household debt and income inequality showed no clear link with any outcome. Wealth concentration went with slightly fewer negative feelings, which we did not expect. Wealth shares are heavily estimated in many countries, so we do not read much into it.
+Unemployment was the clearest strain (Table 4). At the same income, a typical rise in unemployment went with worse results on four of five outcomes. The four links remained when we used only years with a national unemployment survey. The one with suicide was then weaker ($p$ = 0.034). A rise in house prices relative to income went with lower life satisfaction and lower social support. Household debt and income inequality showed no clear link with any outcome. Wealth concentration went with slightly fewer negative feelings, which we did not expect. Wealth shares are heavily estimated in many countries, so we do not read much into it.
 
 | Strain | Suicide (%) | Life satisfaction | Social support | Trust | Negative feelings |
 |:------------------------------------|------------------------:|---------------------------:|---------------------------:|---------------------:|------------------------------:|
-| Unemployment | 2.16* | −0.10* | −0.87* | −0.70 | 1.26* |
+| Unemployment | 2.45* | −0.10* | −0.91* | −0.66 | 1.21* |
 | House price to income | 0.33 | −0.06* | −0.49* | 0.83 | 0.16 |
 | Household debt | 0.63 | 0.01 | 0.38 | 0.01 | 0.21 |
 | Income inequality | −1.03 | −0.02 | 0.10 | 0.31 | 0.00 |
@@ -164,11 +183,11 @@ The popular version of the prosperity paradox says that growth makes people unwe
 
 This changes the policy question. If growth caused the distress, slower growth might help. If growth is a partial shield, slower growth would remove protection. The better question is what else is pushing, and why it pushes hardest in poorer countries. Our results give some leads. Jobs and housing costs matter beyond income. Countries that began with strong social ties saw a smaller rise.
 
-We cannot say what the shared force is. Conflict, food prices, climate shocks, migration, faster news and changes in how people answer surveys are all possible. We did not test them.
+We cannot say what drives the rise. Conflict, food prices, climate shocks, migration, faster news and changes in how people answer surveys are all possible. We did not test them.
 
 ## Limits
 
-These are country averages. They cannot show what happens to one person, and they cannot prove cause. Low distress may also help growth. WHO suicide estimates are partly modelled where death records are poor, and suicide is under-reported where it carries stigma or legal risk. The Gallup data use about 1,000 people per country each year, so single years are noisy. Its survey method also changed in some countries, for example between phone and face-to-face interviews. Trust surveys are rare. The shared shift is drawn as a straight line, which is a simple picture of a more complex path. The tests of the shared shift, the ties result and the gain and loss split were not planned in advance.
+These are country averages. They cannot show what happens to one person, and they cannot prove cause. Low distress may also help growth. WHO suicide estimates are partly modelled where death records are poor, and suicide is under-reported where it carries stigma or legal risk. The Gallup data use about 1,000 people per country each year, so single years are noisy. Its survey method also changed in some countries, for example between phone and face-to-face interviews. Surveys also miss the worst moments. Interviews stop or leave places out during war. In the West Bank and Gaza, the 2023 interviews ended the week before 7 October [@Gallup_2023], and Gallup could not survey Gaza in 2024 or 2025 [@Gallup_2025]. Sudan has no survey after 2014 and Syria none after 2015. So our figures likely understate distress in countries at war. Trust surveys are rare. The shared shift is drawn as a straight line, which is a simple picture of a more complex path. The tests of the shared shift, the ties result and the gain and loss split were not planned in advance.
 
 # Conclusion
 

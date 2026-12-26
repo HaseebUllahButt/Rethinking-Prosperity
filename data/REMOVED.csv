@@ -1,14 +1,1749 @@
-code,country,year,column,removed_value
-CUW,Curaçao,2012,education_spend,6.31813e-06
-CUW,Curaçao,2015,education_spend,7.32209e-06
-CUW,Curaçao,2016,education_spend,7.21067e-06
-CUW,Curaçao,2018,education_spend,6.75489e-06
-CUW,Curaçao,2019,education_spend,6.55689e-06
-CUW,Curaçao,2020,education_spend,7.80099e-06
-CUW,Curaçao,2021,education_spend,7.21188e-06
-CUW,Curaçao,2022,education_spend,6.18258e-06
-FSM,"Micronesia, Fed. Sts.",1972,education_spend,66.9003067016602
-FSM,"Micronesia, Fed. Sts.",2014,education_spend,0.0123500004410744
-QAT,Qatar,2013,education_spend,0.0
-TUR,Türkiye,1998,education_spend,0.0
-ZWE,Zimbabwe,2020,education_spend,60.4277304
+code,country,year,column,removed_value,reason
+CUW,Curaçao,2012,education_spend,6.31813e-06,impossible value
+CUW,Curaçao,2015,education_spend,7.32209e-06,impossible value
+CUW,Curaçao,2016,education_spend,7.21067e-06,impossible value
+CUW,Curaçao,2018,education_spend,6.75489e-06,impossible value
+CUW,Curaçao,2019,education_spend,6.55689e-06,impossible value
+CUW,Curaçao,2020,education_spend,7.80099e-06,impossible value
+CUW,Curaçao,2021,education_spend,7.21188e-06,impossible value
+CUW,Curaçao,2022,education_spend,6.18258e-06,impossible value
+FSM,"Micronesia, Fed. Sts.",1972,education_spend,66.9003067016602,impossible value
+FSM,"Micronesia, Fed. Sts.",2014,education_spend,0.0123500004410744,impossible value
+QAT,Qatar,2013,education_spend,0.0,impossible value
+TUR,Türkiye,1998,education_spend,0.0,impossible value
+ZWE,Zimbabwe,2020,education_spend,60.4277304,impossible value
+ABW,Aruba,2024,life_expectancy,76.5,UN forecast
+AFG,Afghanistan,2024,life_expectancy,66.289,UN forecast
+AGO,Angola,2024,life_expectancy,64.805,UN forecast
+ALB,Albania,2024,life_expectancy,79.776,UN forecast
+AND,Andorra,2024,life_expectancy,84.188,UN forecast
+ARE,United Arab Emirates,2024,life_expectancy,83.069,UN forecast
+ARG,Argentina,2024,life_expectancy,77.543,UN forecast
+ASM,American Samoa,2024,life_expectancy,72.992,UN forecast
+ATG,Antigua and Barbuda,2024,life_expectancy,77.766,UN forecast
+AZE,Azerbaijan,2024,life_expectancy,74.576,UN forecast
+BDI,Burundi,2024,life_expectancy,63.818,UN forecast
+BEN,Benin,2024,life_expectancy,60.961,UN forecast
+BFA,Burkina Faso,2024,life_expectancy,61.292,UN forecast
+BGD,Bangladesh,2024,life_expectancy,74.93,UN forecast
+BHR,Bahrain,2024,life_expectancy,81.423,UN forecast
+BHS,"Bahamas, The",2024,life_expectancy,74.71,UN forecast
+BIH,Bosnia and Herzegovina,2024,life_expectancy,78.044,UN forecast
+BLZ,Belize,2024,life_expectancy,73.739,UN forecast
+BMU,Bermuda,2024,life_expectancy,82.49,UN forecast
+BOL,Bolivia,2024,life_expectancy,68.739,UN forecast
+BRA,Brazil,2024,life_expectancy,76.023,UN forecast
+BRB,Barbados,2024,life_expectancy,76.332,UN forecast
+BRN,Brunei Darussalam,2024,life_expectancy,75.501,UN forecast
+BTN,Bhutan,2024,life_expectancy,73.262,UN forecast
+BWA,Botswana,2024,life_expectancy,69.293,UN forecast
+CAF,Central African Republic,2024,life_expectancy,57.671,UN forecast
+CHL,Chile,2024,life_expectancy,81.359,UN forecast
+CHN,China,2024,life_expectancy,78.017,UN forecast
+CIV,Côte d'Ivoire,2024,life_expectancy,62.11,UN forecast
+CMR,Cameroon,2024,life_expectancy,63.968,UN forecast
+COD,"Congo, Dem. Rep.",2024,life_expectancy,62.074,UN forecast
+COG,"Congo, Rep.",2024,life_expectancy,66.001,UN forecast
+COL,Colombia,2024,life_expectancy,77.913,UN forecast
+COM,Comoros,2024,life_expectancy,67.023,UN forecast
+CPV,Cabo Verde,2024,life_expectancy,76.224,UN forecast
+CRI,Costa Rica,2024,life_expectancy,80.996,UN forecast
+CUB,Cuba,2024,life_expectancy,78.264,UN forecast
+CUW,Curaçao,2024,life_expectancy,76.989,UN forecast
+CYM,Cayman Islands,2024,life_expectancy,80.54,UN forecast
+CYP,Cyprus,2024,life_expectancy,81.821,UN forecast
+CZE,Czechia,2024,life_expectancy,79.97804878048781,UN forecast
+DJI,Djibouti,2024,life_expectancy,66.202,UN forecast
+DMA,Dominica,2024,life_expectancy,71.294,UN forecast
+DOM,Dominican Republic,2024,life_expectancy,73.868,UN forecast
+DZA,Algeria,2024,life_expectancy,76.475,UN forecast
+ECU,Ecuador,2024,life_expectancy,77.579,UN forecast
+EGY,"Egypt, Arab Rep.",2024,life_expectancy,71.806,UN forecast
+ERI,Eritrea,2024,life_expectancy,68.893,UN forecast
+EST,Estonia,2024,life_expectancy,79.29512195121953,UN forecast
+ETH,Ethiopia,2024,life_expectancy,67.603,UN forecast
+FJI,Fiji,2024,life_expectancy,67.463,UN forecast
+FSM,"Micronesia, Fed. Sts.",2024,life_expectancy,67.357,UN forecast
+GAB,Gabon,2024,life_expectancy,68.511,UN forecast
+GEO,Georgia,2024,life_expectancy,74.657,UN forecast
+GHA,Ghana,2024,life_expectancy,65.695,UN forecast
+GIB,Gibraltar,2024,life_expectancy,83.63,UN forecast
+GIN,Guinea,2024,life_expectancy,60.904,UN forecast
+GMB,"Gambia, The",2024,life_expectancy,66.057,UN forecast
+GNB,Guinea-Bissau,2024,life_expectancy,64.254,UN forecast
+GNQ,Equatorial Guinea,2024,life_expectancy,63.906,UN forecast
+GRD,Grenada,2024,life_expectancy,75.367,UN forecast
+GTM,Guatemala,2024,life_expectancy,72.746,UN forecast
+GUM,Guam,2024,life_expectancy,77.422,UN forecast
+GUY,Guyana,2024,life_expectancy,70.319,UN forecast
+HND,Honduras,2024,life_expectancy,73.044,UN forecast
+HTI,Haiti,2024,life_expectancy,65.119,UN forecast
+IDN,Indonesia,2024,life_expectancy,71.288,UN forecast
+IMN,Isle of Man,2024,life_expectancy,81.091,UN forecast
+IND,India,2024,life_expectancy,72.235,UN forecast
+IRN,"Iran, Islamic Rep.",2024,life_expectancy,77.854,UN forecast
+IRQ,Iraq,2024,life_expectancy,72.424,UN forecast
+JAM,Jamaica,2024,life_expectancy,71.606,UN forecast
+JOR,Jordan,2024,life_expectancy,77.981,UN forecast
+KAZ,Kazakhstan,2024,life_expectancy,74.531,UN forecast
+KEN,Kenya,2024,life_expectancy,63.834,UN forecast
+KHM,Cambodia,2024,life_expectancy,70.817,UN forecast
+KIR,Kiribati,2024,life_expectancy,66.6,UN forecast
+KNA,St. Kitts and Nevis,2024,life_expectancy,72.281,UN forecast
+LAO,Lao PDR,2024,life_expectancy,69.225,UN forecast
+LBN,Lebanon,2024,life_expectancy,77.945,UN forecast
+LBR,Liberia,2024,life_expectancy,62.324,UN forecast
+LBY,Libya,2024,life_expectancy,71.121,UN forecast
+LCA,St. Lucia,2024,life_expectancy,72.846,UN forecast
+LKA,Sri Lanka,2024,life_expectancy,77.672,UN forecast
+LSO,Lesotho,2024,life_expectancy,57.798,UN forecast
+MAF,St. Martin (French part),2024,life_expectancy,80.438,UN forecast
+MAR,Morocco,2024,life_expectancy,75.493,UN forecast
+MCO,Monaco,2024,life_expectancy,86.497,UN forecast
+MDA,Moldova,2024,life_expectancy,71.332,UN forecast
+MDG,Madagascar,2024,life_expectancy,63.835,UN forecast
+MDV,Maldives,2024,life_expectancy,81.285,UN forecast
+MEX,Mexico,2024,life_expectancy,75.264,UN forecast
+MHL,Marshall Islands,2024,life_expectancy,67.075,UN forecast
+MLI,Mali,2024,life_expectancy,60.675,UN forecast
+MMR,Myanmar,2024,life_expectancy,67.095,UN forecast
+MNP,Northern Mariana Islands,2024,life_expectancy,78.947,UN forecast
+MOZ,Mozambique,2024,life_expectancy,63.797,UN forecast
+MRT,Mauritania,2024,life_expectancy,68.713,UN forecast
+MWI,Malawi,2024,life_expectancy,67.561,UN forecast
+MYS,Malaysia,2024,life_expectancy,76.821,UN forecast
+NAM,Namibia,2024,life_expectancy,67.516,UN forecast
+NCL,New Caledonia,2024,life_expectancy,78.921,UN forecast
+NER,Niger,2024,life_expectancy,61.433,UN forecast
+NGA,Nigeria,2024,life_expectancy,54.635,UN forecast
+NIC,Nicaragua,2024,life_expectancy,75.1,UN forecast
+NPL,Nepal,2024,life_expectancy,70.636,UN forecast
+NRU,Naoero,2024,life_expectancy,62.279,UN forecast
+OMN,Oman,2024,life_expectancy,80.246,UN forecast
+PAK,Pakistan,2024,life_expectancy,67.799,UN forecast
+PAN,Panama,2024,life_expectancy,79.775,UN forecast
+PER,Peru,2024,life_expectancy,77.941,UN forecast
+PHL,Philippines,2024,life_expectancy,69.946,UN forecast
+PLW,Palau,2024,life_expectancy,69.383,UN forecast
+PNG,Papua New Guinea,2024,life_expectancy,66.256,UN forecast
+PRI,Puerto Rico (US),2024,life_expectancy,81.902,UN forecast
+PRK,"Korea, Dem. People's Rep.",2024,life_expectancy,73.743,UN forecast
+PRY,Paraguay,2024,life_expectancy,73.982,UN forecast
+PSE,West Bank and Gaza,2024,life_expectancy,69.213,UN forecast
+PYF,French Polynesia,2024,life_expectancy,84.192,UN forecast
+QAT,Qatar,2024,life_expectancy,82.522,UN forecast
+RWA,Rwanda,2024,life_expectancy,68.017,UN forecast
+SAU,Saudi Arabia,2024,life_expectancy,78.982,UN forecast
+SDN,Sudan,2024,life_expectancy,66.521,UN forecast
+SEN,Senegal,2024,life_expectancy,68.924,UN forecast
+SLB,Solomon Islands,2024,life_expectancy,70.694,UN forecast
+SLE,Sierra Leone,2024,life_expectancy,61.964,UN forecast
+SLV,El Salvador,2024,life_expectancy,72.302,UN forecast
+SMR,San Marino,2024,life_expectancy,85.817,UN forecast
+SOM,"Somalia, Fed. Rep.",2024,life_expectancy,58.967,UN forecast
+SSD,South Sudan,2024,life_expectancy,57.738,UN forecast
+STP,São Tomé and Principe,2024,life_expectancy,69.905,UN forecast
+SUR,Suriname,2024,life_expectancy,73.757,UN forecast
+SWZ,Eswatini,2024,life_expectancy,64.264,UN forecast
+SXM,Sint Maarten (Dutch part),2024,life_expectancy,76.528,UN forecast
+SYR,Syrian Arab Republic,2024,life_expectancy,72.56,UN forecast
+TCA,Turks and Caicos Islands,2024,life_expectancy,78.181,UN forecast
+TCD,Chad,2024,life_expectancy,55.238,UN forecast
+TGO,Togo,2024,life_expectancy,62.935,UN forecast
+THA,Thailand,2024,life_expectancy,76.564,UN forecast
+TJK,Tajikistan,2024,life_expectancy,71.927,UN forecast
+TKM,Turkmenistan,2024,life_expectancy,70.201,UN forecast
+TLS,Timor-Leste,2024,life_expectancy,67.904,UN forecast
+TON,Tonga,2024,life_expectancy,73.07,UN forecast
+TTO,Trinidad and Tobago,2024,life_expectancy,73.617,UN forecast
+TUN,Tunisia,2024,life_expectancy,76.711,UN forecast
+TUR,Türkiye,2024,life_expectancy,77.421,UN forecast
+TUV,Tuvalu,2024,life_expectancy,67.259,UN forecast
+TZA,Tanzania,2024,life_expectancy,67.212,UN forecast
+UGA,Uganda,2024,life_expectancy,68.487,UN forecast
+UKR,Ukraine,2024,life_expectancy,74.692,UN forecast
+URY,Uruguay,2024,life_expectancy,78.287,UN forecast
+UZB,Uzbekistan,2024,life_expectancy,72.528,UN forecast
+VCT,St. Vincent and the Grenadines,2024,life_expectancy,71.382,UN forecast
+VEN,"Venezuela, RB",2024,life_expectancy,72.673,UN forecast
+VGB,British Virgin Islands,2024,life_expectancy,77.431,UN forecast
+VNM,Viet Nam,2024,life_expectancy,74.736,UN forecast
+VUT,Vanuatu,2024,life_expectancy,71.654,UN forecast
+WSM,Samoa,2024,life_expectancy,71.826,UN forecast
+XKX,Kosovo,2024,life_expectancy,78.222,UN forecast
+YEM,"Yemen, Rep.",2024,life_expectancy,69.439,UN forecast
+ZAF,South Africa,2024,life_expectancy,66.312,UN forecast
+ZMB,Zambia,2024,life_expectancy,66.528,UN forecast
+ZWE,Zimbabwe,2024,life_expectancy,63.064,UN forecast
+ABW,Aruba,2024,fertility,1.606,UN forecast
+AFG,Afghanistan,2024,fertility,4.761,UN forecast
+AGO,Angola,2024,fertility,5.048,UN forecast
+ALB,Albania,2024,fertility,1.341,UN forecast
+AND,Andorra,2024,fertility,1.087,UN forecast
+ARE,United Arab Emirates,2024,fertility,1.213,UN forecast
+ARG,Argentina,2024,fertility,1.504,UN forecast
+ASM,American Samoa,2024,fertility,2.267,UN forecast
+ATG,Antigua and Barbuda,2024,fertility,1.582,UN forecast
+BDI,Burundi,2024,fertility,4.789,UN forecast
+BEN,Benin,2024,fertility,4.48,UN forecast
+BFA,Burkina Faso,2024,fertility,4.11,UN forecast
+BGD,Bangladesh,2024,fertility,2.138,UN forecast
+BHR,Bahrain,2024,fertility,1.805,UN forecast
+BHS,"Bahamas, The",2024,fertility,1.374,UN forecast
+BIH,Bosnia and Herzegovina,2024,fertility,1.492,UN forecast
+BLR,Belarus,2024,fertility,1.217,UN forecast
+BLZ,Belize,2024,fertility,2.021,UN forecast
+BMU,Bermuda,2024,fertility,1.405,UN forecast
+BOL,Bolivia,2024,fertility,2.523,UN forecast
+BRA,Brazil,2024,fertility,1.614,UN forecast
+BRB,Barbados,2024,fertility,1.708,UN forecast
+BRN,Brunei Darussalam,2024,fertility,1.731,UN forecast
+BTN,Bhutan,2024,fertility,1.449,UN forecast
+BWA,Botswana,2024,fertility,2.703,UN forecast
+CAF,Central African Republic,2024,fertility,5.954,UN forecast
+CHL,Chile,2024,fertility,1.14,UN forecast
+CHN,China,2024,fertility,1.013,UN forecast
+CIV,Côte d'Ivoire,2024,fertility,4.23,UN forecast
+CMR,Cameroon,2024,fertility,4.261,UN forecast
+COD,"Congo, Dem. Rep.",2024,fertility,5.981,UN forecast
+COG,"Congo, Rep.",2024,fertility,4.109,UN forecast
+COL,Colombia,2024,fertility,1.634,UN forecast
+COM,Comoros,2024,fertility,3.822,UN forecast
+CPV,Cabo Verde,2024,fertility,1.511,UN forecast
+CRI,Costa Rica,2024,fertility,1.318,UN forecast
+CUB,Cuba,2024,fertility,1.445,UN forecast
+CYM,Cayman Islands,2024,fertility,1.525,UN forecast
+CYP,Cyprus,2024,fertility,1.38,UN forecast
+DJI,Djibouti,2024,fertility,2.618,UN forecast
+DMA,Dominica,2024,fertility,1.48,UN forecast
+DOM,Dominican Republic,2024,fertility,2.222,UN forecast
+DZA,Algeria,2024,fertility,2.723,UN forecast
+ECU,Ecuador,2024,fertility,1.806,UN forecast
+EGY,"Egypt, Arab Rep.",2024,fertility,2.735,UN forecast
+ERI,Eritrea,2024,fertility,3.68,UN forecast
+ETH,Ethiopia,2024,fertility,3.909,UN forecast
+FJI,Fiji,2024,fertility,2.27,UN forecast
+FSM,"Micronesia, Fed. Sts.",2024,fertility,2.743,UN forecast
+GAB,Gabon,2024,fertility,3.592,UN forecast
+GBR,United Kingdom,2024,fertility,1.551,UN forecast
+GEO,Georgia,2024,fertility,1.802,UN forecast
+GHA,Ghana,2024,fertility,3.344,UN forecast
+GIB,Gibraltar,2024,fertility,1.885,UN forecast
+GIN,Guinea,2024,fertility,4.131,UN forecast
+GMB,"Gambia, The",2024,fertility,3.907,UN forecast
+GNB,Guinea-Bissau,2024,fertility,3.757,UN forecast
+GNQ,Equatorial Guinea,2024,fertility,4.116,UN forecast
+GRD,Grenada,2024,fertility,1.472,UN forecast
+GTM,Guatemala,2024,fertility,2.287,UN forecast
+GUM,Guam,2024,fertility,2.748,UN forecast
+GUY,Guyana,2024,fertility,2.395,UN forecast
+HND,Honduras,2024,fertility,2.476,UN forecast
+HTI,Haiti,2024,fertility,2.625,UN forecast
+IDN,Indonesia,2024,fertility,2.115,UN forecast
+IMN,Isle of Man,2024,fertility,1.544,UN forecast
+IND,India,2024,fertility,1.962,UN forecast
+IRN,"Iran, Islamic Rep.",2024,fertility,1.684,UN forecast
+IRQ,Iraq,2024,fertility,3.221,UN forecast
+JAM,Jamaica,2024,fertility,1.351,UN forecast
+JOR,Jordan,2024,fertility,2.604,UN forecast
+KAZ,Kazakhstan,2024,fertility,2.984,UN forecast
+KEN,Kenya,2024,fertility,3.167,UN forecast
+KHM,Cambodia,2024,fertility,2.548,UN forecast
+KIR,Kiribati,2024,fertility,3.124,UN forecast
+KNA,St. Kitts and Nevis,2024,fertility,1.526,UN forecast
+LAO,Lao PDR,2024,fertility,2.397,UN forecast
+LBN,Lebanon,2024,fertility,2.227,UN forecast
+LBR,Liberia,2024,fertility,3.864,UN forecast
+LBY,Libya,2024,fertility,2.298,UN forecast
+LCA,St. Lucia,2024,fertility,1.385,UN forecast
+LKA,Sri Lanka,2024,fertility,1.952,UN forecast
+LSO,Lesotho,2024,fertility,2.664,UN forecast
+MAF,St. Martin (French part),2024,fertility,2.673,UN forecast
+MAR,Morocco,2024,fertility,2.208,UN forecast
+MCO,Monaco,2024,fertility,2.102,UN forecast
+MDA,Moldova,2024,fertility,1.726,UN forecast
+MDG,Madagascar,2024,fertility,3.912,UN forecast
+MDV,Maldives,2024,fertility,1.56,UN forecast
+MEX,Mexico,2024,fertility,1.892,UN forecast
+MHL,Marshall Islands,2024,fertility,2.864,UN forecast
+MLI,Mali,2024,fertility,5.51,UN forecast
+MMR,Myanmar,2024,fertility,2.098,UN forecast
+MNE,Montenegro,2024,fertility,1.8,UN forecast
+MNP,Northern Mariana Islands,2024,fertility,2.324,UN forecast
+MOZ,Mozambique,2024,fertility,4.69,UN forecast
+MRT,Mauritania,2024,fertility,4.625,UN forecast
+MWI,Malawi,2024,fertility,3.59,UN forecast
+MYS,Malaysia,2024,fertility,1.543,UN forecast
+NAM,Namibia,2024,fertility,3.211,UN forecast
+NCL,New Caledonia,2024,fertility,1.964,UN forecast
+NER,Niger,2024,fertility,5.935,UN forecast
+NGA,Nigeria,2024,fertility,4.382,UN forecast
+NIC,Nicaragua,2024,fertility,2.206,UN forecast
+NLD,Netherlands,2024,fertility,1.43,UN forecast
+NPL,Nepal,2024,fertility,1.961,UN forecast
+NRU,Naoero,2024,fertility,3.29,UN forecast
+OMN,Oman,2024,fertility,2.508,UN forecast
+PAK,Pakistan,2024,fertility,3.547,UN forecast
+PAN,Panama,2024,fertility,2.106,UN forecast
+PER,Peru,2024,fertility,1.965,UN forecast
+PHL,Philippines,2024,fertility,1.894,UN forecast
+PLW,Palau,2024,fertility,1.883,UN forecast
+PNG,Papua New Guinea,2024,fertility,3.072,UN forecast
+PRK,"Korea, Dem. People's Rep.",2024,fertility,1.784,UN forecast
+PRY,Paraguay,2024,fertility,2.416,UN forecast
+PSE,West Bank and Gaza,2024,fertility,3.25,UN forecast
+PYF,French Polynesia,2024,fertility,1.491,UN forecast
+QAT,Qatar,2024,fertility,1.717,UN forecast
+RWA,Rwanda,2024,fertility,3.645,UN forecast
+SAU,Saudi Arabia,2024,fertility,2.308,UN forecast
+SDN,Sudan,2024,fertility,4.264,UN forecast
+SEN,Senegal,2024,fertility,3.765,UN forecast
+SLB,Solomon Islands,2024,fertility,3.513,UN forecast
+SLE,Sierra Leone,2024,fertility,3.703,UN forecast
+SLV,El Salvador,2024,fertility,1.768,UN forecast
+SMR,San Marino,2024,fertility,1.158,UN forecast
+SOM,"Somalia, Fed. Rep.",2024,fertility,6.013,UN forecast
+SSD,South Sudan,2024,fertility,3.785,UN forecast
+STP,São Tomé and Principe,2024,fertility,3.596,UN forecast
+SUR,Suriname,2024,fertility,2.231,UN forecast
+SWE,Sweden,2024,fertility,1.43,UN forecast
+SWZ,Eswatini,2024,fertility,2.718,UN forecast
+SXM,Sint Maarten (Dutch part),2024,fertility,1.44,UN forecast
+SYR,Syrian Arab Republic,2024,fertility,2.7,UN forecast
+TCA,Turks and Caicos Islands,2024,fertility,1.452,UN forecast
+TCD,Chad,2024,fertility,6.028,UN forecast
+TGO,Togo,2024,fertility,4.121673,UN forecast
+THA,Thailand,2024,fertility,1.204,UN forecast
+TJK,Tajikistan,2024,fertility,3.036,UN forecast
+TKM,Turkmenistan,2024,fertility,2.661,UN forecast
+TLS,Timor-Leste,2024,fertility,2.627,UN forecast
+TON,Tonga,2024,fertility,3.1,UN forecast
+TTO,Trinidad and Tobago,2024,fertility,1.536,UN forecast
+TUN,Tunisia,2024,fertility,1.818,UN forecast
+TUV,Tuvalu,2024,fertility,3.174,UN forecast
+TZA,Tanzania,2024,fertility,4.541,UN forecast
+UGA,Uganda,2024,fertility,4.165,UN forecast
+UKR,Ukraine,2024,fertility,0.988,UN forecast
+URY,Uruguay,2024,fertility,1.397,UN forecast
+USA,United States,2024,fertility,1.6265,UN forecast
+UZB,Uzbekistan,2024,fertility,3.486,UN forecast
+VCT,St. Vincent and the Grenadines,2024,fertility,1.761,UN forecast
+VEN,"Venezuela, RB",2024,fertility,2.077,UN forecast
+VGB,British Virgin Islands,2024,fertility,1.048,UN forecast
+VNM,Viet Nam,2024,fertility,1.895,UN forecast
+VUT,Vanuatu,2024,fertility,3.569,UN forecast
+WSM,Samoa,2024,fertility,3.801,UN forecast
+XKX,Kosovo,2024,fertility,1.538,UN forecast
+YEM,"Yemen, Rep.",2024,fertility,4.499,UN forecast
+ZAF,South Africa,2024,fertility,2.205,UN forecast
+ZMB,Zambia,2024,fertility,4.036,UN forecast
+ZWE,Zimbabwe,2024,fertility,3.674,UN forecast
+ABW,Aruba,2024,population,108016.0,UN forecast
+AFG,Afghanistan,2024,population,42647492.0,UN forecast
+AGO,Angola,2024,population,37885849.0,UN forecast
+AND,Andorra,2024,population,81938.0,UN forecast
+ARG,Argentina,2024,population,45696159.0,UN forecast
+ASM,American Samoa,2024,population,46765.0,UN forecast
+ATG,Antigua and Barbuda,2024,population,93772.0,UN forecast
+BDI,Burundi,2024,population,14047786.0,UN forecast
+BEN,Benin,2024,population,14462724.0,UN forecast
+BFA,Burkina Faso,2024,population,23548781.0,UN forecast
+BGD,Bangladesh,2024,population,173562364.0,UN forecast
+BHS,"Bahamas, The",2024,population,401283.0,UN forecast
+BIH,Bosnia and Herzegovina,2024,population,3164253.0,UN forecast
+BLZ,Belize,2024,population,417072.0,UN forecast
+BMU,Bermuda,2024,population,64636.0,UN forecast
+BOL,Bolivia,2024,population,12413315.0,UN forecast
+BRA,Brazil,2024,population,211998573.0,UN forecast
+BRB,Barbados,2024,population,282467.0,UN forecast
+BRN,Brunei Darussalam,2024,population,462721.0,UN forecast
+BTN,Bhutan,2024,population,791524.0,UN forecast
+BWA,Botswana,2024,population,2521139.0,UN forecast
+CAF,Central African Republic,2024,population,5330690.0,UN forecast
+CHL,Chile,2024,population,19764771.0,UN forecast
+CIV,Côte d'Ivoire,2024,population,31934230.0,UN forecast
+CMR,Cameroon,2024,population,29123744.0,UN forecast
+COD,"Congo, Dem. Rep.",2024,population,109276265.0,UN forecast
+COG,"Congo, Rep.",2024,population,6332961.0,UN forecast
+COL,Colombia,2024,population,52886363.0,UN forecast
+COM,Comoros,2024,population,866628.0,UN forecast
+CPV,Cabo Verde,2024,population,524877.0,UN forecast
+CRI,Costa Rica,2024,population,5129910.0,UN forecast
+CUB,Cuba,2024,population,10979783.0,UN forecast
+CYM,Cayman Islands,2024,population,74457.0,UN forecast
+CYP,Cyprus,2024,population,1358282.0,UN forecast
+DJI,Djibouti,2024,population,1168722.0,UN forecast
+DMA,Dominica,2024,population,66205.0,UN forecast
+DNK,Denmark,2024,population,5976992.0,UN forecast
+DOM,Dominican Republic,2024,population,11427557.0,UN forecast
+DZA,Algeria,2024,population,46814308.0,UN forecast
+ECU,Ecuador,2024,population,18135478.0,UN forecast
+EGY,"Egypt, Arab Rep.",2024,population,116538258.0,UN forecast
+ERI,Eritrea,2024,population,3535603.0,UN forecast
+ETH,Ethiopia,2024,population,132059767.0,UN forecast
+FIN,Finland,2024,population,5619911.0,UN forecast
+FJI,Fiji,2024,population,928784.0,UN forecast
+FSM,"Micronesia, Fed. Sts.",2024,population,113160.0,UN forecast
+GAB,Gabon,2024,population,2538952.0,UN forecast
+GHA,Ghana,2024,population,34427414.0,UN forecast
+GIB,Gibraltar,2024,population,39329.0,UN forecast
+GIN,Guinea,2024,population,14754785.0,UN forecast
+GMB,"Gambia, The",2024,population,2759988.0,UN forecast
+GNB,Guinea-Bissau,2024,population,2201352.0,UN forecast
+GNQ,Equatorial Guinea,2024,population,1892516.0,UN forecast
+GRD,Grenada,2024,population,117207.0,UN forecast
+GTM,Guatemala,2024,population,18406359.0,UN forecast
+GUM,Guam,2024,population,167777.0,UN forecast
+GUY,Guyana,2024,population,831087.0,UN forecast
+HND,Honduras,2024,population,10825703.0,UN forecast
+HTI,Haiti,2024,population,11772557.0,UN forecast
+IDN,Indonesia,2024,population,283487931.0,UN forecast
+IMN,Isle of Man,2024,population,84160.0,UN forecast
+IND,India,2024,population,1450935791.0,UN forecast
+IRN,"Iran, Islamic Rep.",2024,population,91567738.0,UN forecast
+IRQ,Iraq,2024,population,46042015.0,UN forecast
+JAM,Jamaica,2024,population,2839175.0,UN forecast
+JOR,Jordan,2024,population,11552876.0,UN forecast
+KAZ,Kazakhstan,2024,population,20592571.0,UN forecast
+KEN,Kenya,2024,population,56432944.0,UN forecast
+KHM,Cambodia,2024,population,17638801.0,UN forecast
+KIR,Kiribati,2024,population,134518.0,UN forecast
+KNA,St. Kitts and Nevis,2024,population,46843.0,UN forecast
+LAO,Lao PDR,2024,population,7769819.0,UN forecast
+LBN,Lebanon,2024,population,5805962.0,UN forecast
+LBR,Liberia,2024,population,5612817.0,UN forecast
+LBY,Libya,2024,population,7381023.0,UN forecast
+LCA,St. Lucia,2024,population,179744.0,UN forecast
+LSO,Lesotho,2024,population,2337423.0,UN forecast
+MAF,St. Martin (French part),2024,population,26129.0,UN forecast
+MAR,Morocco,2024,population,38081173.0,UN forecast
+MCO,Monaco,2024,population,38631.0,UN forecast
+MDG,Madagascar,2024,population,31964956.0,UN forecast
+MDV,Maldives,2024,population,527799.0,UN forecast
+MEX,Mexico,2024,population,130861007.0,UN forecast
+MHL,Marshall Islands,2024,population,37548.0,UN forecast
+MLI,Mali,2024,population,24478595.0,UN forecast
+MMR,Myanmar,2024,population,54500091.0,UN forecast
+MNP,Northern Mariana Islands,2024,population,44278.0,UN forecast
+MOZ,Mozambique,2024,population,34631766.0,UN forecast
+MRT,Mauritania,2024,population,5169395.0,UN forecast
+MWI,Malawi,2024,population,21655286.0,UN forecast
+MYS,Malaysia,2024,population,35557673.0,UN forecast
+NAM,Namibia,2024,population,3030131.0,UN forecast
+NCL,New Caledonia,2024,population,292639.0,UN forecast
+NER,Niger,2024,population,27032412.0,UN forecast
+NGA,Nigeria,2024,population,232679478.0,UN forecast
+NIC,Nicaragua,2024,population,6916140.0,UN forecast
+NPL,Nepal,2024,population,29651054.0,UN forecast
+NRU,Naoero,2024,population,11947.0,UN forecast
+OMN,Oman,2024,population,5281538.0,UN forecast
+PAK,Pakistan,2024,population,251269164.0,UN forecast
+PAN,Panama,2024,population,4515577.0,UN forecast
+PER,Peru,2024,population,34217848.0,UN forecast
+PHL,Philippines,2024,population,115843670.0,UN forecast
+PLW,Palau,2024,population,17695.0,UN forecast
+PNG,Papua New Guinea,2024,population,10576502.0,UN forecast
+PRK,"Korea, Dem. People's Rep.",2024,population,26498823.0,UN forecast
+PRY,Paraguay,2024,population,6929153.0,UN forecast
+PYF,French Polynesia,2024,population,281807.0,UN forecast
+RWA,Rwanda,2024,population,14256567.0,UN forecast
+SDN,Sudan,2024,population,50448963.0,UN forecast
+SEN,Senegal,2024,population,18501984.0,UN forecast
+SLB,Solomon Islands,2024,population,819198.0,UN forecast
+SLE,Sierra Leone,2024,population,8642022.0,UN forecast
+SLV,El Salvador,2024,population,6338193.0,UN forecast
+SOM,"Somalia, Fed. Rep.",2024,population,19009151.0,UN forecast
+SSD,South Sudan,2024,population,11943408.0,UN forecast
+STP,São Tomé and Principe,2024,population,235536.0,UN forecast
+SUR,Suriname,2024,population,634431.0,UN forecast
+SWZ,Eswatini,2024,population,1242822.0,UN forecast
+SXM,Sint Maarten (Dutch part),2024,population,43350.0,UN forecast
+TCA,Turks and Caicos Islands,2024,population,46535.0,UN forecast
+TCD,Chad,2024,population,20299123.0,UN forecast
+THA,Thailand,2024,population,71668011.0,UN forecast
+TJK,Tajikistan,2024,population,10590927.0,UN forecast
+TKM,Turkmenistan,2024,population,7494498.0,UN forecast
+TLS,Timor-Leste,2024,population,1400638.0,UN forecast
+TON,Tonga,2024,population,104175.0,UN forecast
+TUN,Tunisia,2024,population,12277109.0,UN forecast
+TUV,Tuvalu,2024,population,9646.0,UN forecast
+TZA,Tanzania,2024,population,68560157.0,UN forecast
+UGA,Uganda,2024,population,50015092.0,UN forecast
+UKR,Ukraine,2024,population,37860221.0,UN forecast
+URY,Uruguay,2024,population,3386588.0,UN forecast
+UZB,Uzbekistan,2024,population,36361859.0,UN forecast
+VCT,St. Vincent and the Grenadines,2024,population,100616.0,UN forecast
+VEN,"Venezuela, RB",2024,population,28405543.0,UN forecast
+VGB,British Virgin Islands,2024,population,39471.0,UN forecast
+VNM,Viet Nam,2024,population,100987686.0,UN forecast
+VUT,Vanuatu,2024,population,327777.0,UN forecast
+WSM,Samoa,2024,population,218019.0,UN forecast
+YEM,"Yemen, Rep.",2024,population,40583164.0,UN forecast
+ZAF,South Africa,2024,population,64007187.0,UN forecast
+ZMB,Zambia,2024,population,21314956.0,UN forecast
+ZWE,Zimbabwe,2024,population,16634373.0,UN forecast
+ABW,Aruba,2024,share_65_plus,17.0563223230356,UN forecast
+AFG,Afghanistan,2024,share_65_plus,2.400970026561,UN forecast
+AGO,Angola,2024,share_65_plus,2.85242119224488,UN forecast
+ALB,Albania,2024,share_65_plus,16.922756199529,UN forecast
+AND,Andorra,2024,share_65_plus,15.9456903127384,UN forecast
+ARE,United Arab Emirates,2024,share_65_plus,1.76696037563358,UN forecast
+ARG,Argentina,2024,share_65_plus,12.4160041547474,UN forecast
+ARM,Armenia,2024,share_65_plus,13.7027691969357,UN forecast
+ASM,American Samoa,2024,share_65_plus,8.04447770768737,UN forecast
+ATG,Antigua and Barbuda,2024,share_65_plus,11.7844974219246,UN forecast
+AUS,Australia,2024,share_65_plus,17.7300159228367,UN forecast
+AUT,Austria,2024,share_65_plus,20.6064031791903,UN forecast
+AZE,Azerbaijan,2024,share_65_plus,8.5557671289167,UN forecast
+BDI,Burundi,2024,share_65_plus,2.53180465590806,UN forecast
+BEL,Belgium,2024,share_65_plus,20.5580809256443,UN forecast
+BEN,Benin,2024,share_65_plus,3.11814703786092,UN forecast
+BFA,Burkina Faso,2024,share_65_plus,2.65177208111112,UN forecast
+BGD,Bangladesh,2024,share_65_plus,6.49846299627493,UN forecast
+BGR,Bulgaria,2024,share_65_plus,22.0303362606903,UN forecast
+BHR,Bahrain,2024,share_65_plus,3.85339957070368,UN forecast
+BHS,"Bahamas, The",2024,share_65_plus,11.7758539484603,UN forecast
+BIH,Bosnia and Herzegovina,2024,share_65_plus,22.2302388589029,UN forecast
+BLR,Belarus,2024,share_65_plus,17.6665640538227,UN forecast
+BLZ,Belize,2024,share_65_plus,5.02383883818482,UN forecast
+BMU,Bermuda,2024,share_65_plus,21.7439063068081,UN forecast
+BOL,Bolivia,2024,share_65_plus,5.64147449734418,UN forecast
+BRA,Brazil,2024,share_65_plus,11.0491844889702,UN forecast
+BRB,Barbados,2024,share_65_plus,16.5502225919796,UN forecast
+BRN,Brunei Darussalam,2024,share_65_plus,6.8678459937565,UN forecast
+BTN,Bhutan,2024,share_65_plus,6.49423991297806,UN forecast
+BWA,Botswana,2024,share_65_plus,4.03589409389962,UN forecast
+CAF,Central African Republic,2024,share_65_plus,2.15107257700903,UN forecast
+CAN,Canada,2024,share_65_plus,19.7995907648324,UN forecast
+CHE,Switzerland,2024,share_65_plus,20.0190518226838,UN forecast
+CHI,Channel Islands,2024,share_65_plus,20.0299776060146,UN forecast
+CHL,Chile,2024,share_65_plus,14.1350862568788,UN forecast
+CHN,China,2024,share_65_plus,14.665268836569,UN forecast
+CIV,Côte d'Ivoire,2024,share_65_plus,2.60896849556103,UN forecast
+CMR,Cameroon,2024,share_65_plus,2.79479868376124,UN forecast
+COD,"Congo, Dem. Rep.",2024,share_65_plus,3.07557777105384,UN forecast
+COG,"Congo, Rep.",2024,share_65_plus,2.98559394254915,UN forecast
+COL,Colombia,2024,share_65_plus,9.77843560750778,UN forecast
+COM,Comoros,2024,share_65_plus,4.47216106564754,UN forecast
+CPV,Cabo Verde,2024,share_65_plus,6.85817820175012,UN forecast
+CRI,Costa Rica,2024,share_65_plus,12.2251559968888,UN forecast
+CUB,Cuba,2024,share_65_plus,16.5690797350002,UN forecast
+CUW,Curaçao,2024,share_65_plus,16.7817275577349,UN forecast
+CYM,Cayman Islands,2024,share_65_plus,8.99775039452036,UN forecast
+CYP,Cyprus,2024,share_65_plus,14.616184268068,UN forecast
+CZE,Czechia,2024,share_65_plus,20.8453836809891,UN forecast
+DEU,Germany,2024,share_65_plus,23.1955871731941,UN forecast
+DJI,Djibouti,2024,share_65_plus,4.85081139911801,UN forecast
+DMA,Dominica,2024,share_65_plus,12.9559700928933,UN forecast
+DNK,Denmark,2024,share_65_plus,20.8660704666167,UN forecast
+DOM,Dominican Republic,2024,share_65_plus,7.87947502690208,UN forecast
+DZA,Algeria,2024,share_65_plus,6.58221207266603,UN forecast
+ECU,Ecuador,2024,share_65_plus,8.34399866229053,UN forecast
+EGY,"Egypt, Arab Rep.",2024,share_65_plus,5.11629539338187,UN forecast
+ERI,Eritrea,2024,share_65_plus,4.20287571879535,UN forecast
+ESP,Spain,2024,share_65_plus,21.1454438932121,UN forecast
+EST,Estonia,2024,share_65_plus,21.2973321004949,UN forecast
+ETH,Ethiopia,2024,share_65_plus,3.22998448410868,UN forecast
+FIN,Finland,2024,share_65_plus,23.8972369428395,UN forecast
+FJI,Fiji,2024,share_65_plus,6.48697651983669,UN forecast
+FRA,France,2024,share_65_plus,22.1465618989138,UN forecast
+FRO,Faroe Islands,2024,share_65_plus,17.7375247069017,UN forecast
+FSM,"Micronesia, Fed. Sts.",2024,share_65_plus,5.94951418560363,UN forecast
+GAB,Gabon,2024,share_65_plus,4.08255139966242,UN forecast
+GBR,United Kingdom,2024,share_65_plus,19.4997673608515,UN forecast
+GEO,Georgia,2024,share_65_plus,15.6376865642243,UN forecast
+GHA,Ghana,2024,share_65_plus,3.70833260535242,UN forecast
+GIB,Gibraltar,2024,share_65_plus,17.6155000127133,UN forecast
+GIN,Guinea,2024,share_65_plus,3.45511630785822,UN forecast
+GMB,"Gambia, The",2024,share_65_plus,3.07823857897907,UN forecast
+GNB,Guinea-Bissau,2024,share_65_plus,3.191856640828,UN forecast
+GNQ,Equatorial Guinea,2024,share_65_plus,3.68789387041011,UN forecast
+GRC,Greece,2024,share_65_plus,23.939763430194,UN forecast
+GRD,Grenada,2024,share_65_plus,12.2394044749696,UN forecast
+GRL,Greenland,2024,share_65_plus,10.8086569543065,UN forecast
+GTM,Guatemala,2024,share_65_plus,4.84933494994855,UN forecast
+GUM,Guam,2024,share_65_plus,12.6021445132527,UN forecast
+GUY,Guyana,2024,share_65_plus,6.73491868776595,UN forecast
+HKG,"Hong Kong SAR, China",2024,share_65_plus,22.6671478593232,UN forecast
+HND,Honduras,2024,share_65_plus,4.41772213694935,UN forecast
+HRV,Croatia,2024,share_65_plus,23.1877713482095,UN forecast
+HTI,Haiti,2024,share_65_plus,4.70521824612954,UN forecast
+HUN,Hungary,2024,share_65_plus,20.9931972318078,UN forecast
+IDN,Indonesia,2024,share_65_plus,7.28860130431549,UN forecast
+IMN,Isle of Man,2024,share_65_plus,23.1527854516073,UN forecast
+IND,India,2024,share_65_plus,7.14651714039908,UN forecast
+IRL,Ireland,2024,share_65_plus,15.8920783803289,UN forecast
+IRN,"Iran, Islamic Rep.",2024,share_65_plus,8.23901267627149,UN forecast
+IRQ,Iraq,2024,share_65_plus,3.41438792372575,UN forecast
+ISL,Iceland,2024,share_65_plus,15.6448154592516,UN forecast
+ISR,Israel,2024,share_65_plus,12.5526937672772,UN forecast
+ITA,Italy,2024,share_65_plus,24.624776723376,UN forecast
+JAM,Jamaica,2024,share_65_plus,8.20960314175773,UN forecast
+JOR,Jordan,2024,share_65_plus,4.52316375593402,UN forecast
+JPN,Japan,2024,share_65_plus,29.7807703973917,UN forecast
+KAZ,Kazakhstan,2024,share_65_plus,8.65323470294214,UN forecast
+KEN,Kenya,2024,share_65_plus,2.96616899017204,UN forecast
+KGZ,Kyrgyz Republic,2024,share_65_plus,5.68194389959712,UN forecast
+KHM,Cambodia,2024,share_65_plus,6.16370427229448,UN forecast
+KIR,Kiribati,2024,share_65_plus,4.23660774022807,UN forecast
+KNA,St. Kitts and Nevis,2024,share_65_plus,11.2257968106227,UN forecast
+KOR,"Korea, Rep.",2024,share_65_plus,19.2735131316057,UN forecast
+KWT,Kuwait,2024,share_65_plus,3.1048387301063,UN forecast
+LAO,Lao PDR,2024,share_65_plus,4.66578436383138,UN forecast
+LBN,Lebanon,2024,share_65_plus,10.1385877257367,UN forecast
+LBR,Liberia,2024,share_65_plus,3.30499818540316,UN forecast
+LBY,Libya,2024,share_65_plus,5.01919584859714,UN forecast
+LCA,St. Lucia,2024,share_65_plus,9.61675943775436,UN forecast
+LIE,Liechtenstein,2024,share_65_plus,20.7261098570354,UN forecast
+LKA,Sri Lanka,2024,share_65_plus,12.1039396323455,UN forecast
+LSO,Lesotho,2024,share_65_plus,3.8564059343144,UN forecast
+LTU,Lithuania,2024,share_65_plus,20.1664889015269,UN forecast
+LUX,Luxembourg,2024,share_65_plus,15.4763638200631,UN forecast
+LVA,Latvia,2024,share_65_plus,21.7358403074143,UN forecast
+MAC,"Macao SAR, China",2024,share_65_plus,14.2684189919779,UN forecast
+MAF,St. Martin (French part),2024,share_65_plus,18.4067511194458,UN forecast
+MAR,Morocco,2024,share_65_plus,8.13865292437289,UN forecast
+MCO,Monaco,2024,share_65_plus,36.1665501799073,UN forecast
+MDA,Moldova,2024,share_65_plus,16.2115124727323,UN forecast
+MDG,Madagascar,2024,share_65_plus,3.40515250513719,UN forecast
+MDV,Maldives,2024,share_65_plus,4.64021341457638,UN forecast
+MEX,Mexico,2024,share_65_plus,8.24857017950351,UN forecast
+MHL,Marshall Islands,2024,share_65_plus,4.64072653669969,UN forecast
+MKD,North Macedonia,2024,share_65_plus,18.0247601630052,UN forecast
+MLI,Mali,2024,share_65_plus,2.38401749806275,UN forecast
+MLT,Malta,2024,share_65_plus,20.2123026573043,UN forecast
+MMR,Myanmar,2024,share_65_plus,7.3044263357285,UN forecast
+MNE,Montenegro,2024,share_65_plus,17.8320804850907,UN forecast
+MNG,Mongolia,2024,share_65_plus,5.13764767489369,UN forecast
+MNP,Northern Mariana Islands,2024,share_65_plus,9.75213144373553,UN forecast
+MOZ,Mozambique,2024,share_65_plus,2.75374348509978,UN forecast
+MRT,Mauritania,2024,share_65_plus,3.22841423141255,UN forecast
+MUS,Mauritius,2024,share_65_plus,13.5258962419631,UN forecast
+MWI,Malawi,2024,share_65_plus,2.58611915815843,UN forecast
+MYS,Malaysia,2024,share_65_plus,7.73785157794421,UN forecast
+NAM,Namibia,2024,share_65_plus,3.67296001393999,UN forecast
+NCL,New Caledonia,2024,share_65_plus,11.4260036666274,UN forecast
+NER,Niger,2024,share_65_plus,2.59438183698921,UN forecast
+NGA,Nigeria,2024,share_65_plus,3.04866208065127,UN forecast
+NIC,Nicaragua,2024,share_65_plus,5.5335856079826,UN forecast
+NLD,Netherlands,2024,share_65_plus,20.4960775816586,UN forecast
+NOR,Norway,2024,share_65_plus,18.7852406279027,UN forecast
+NPL,Nepal,2024,share_65_plus,6.50345841831696,UN forecast
+NRU,Naoero,2024,share_65_plus,2.85020717364919,UN forecast
+NZL,New Zealand,2024,share_65_plus,17.1957543080631,UN forecast
+OMN,Oman,2024,share_65_plus,2.64409723076876,UN forecast
+PAK,Pakistan,2024,share_65_plus,4.28062891951199,UN forecast
+PAN,Panama,2024,share_65_plus,9.35311257011009,UN forecast
+PER,Peru,2024,share_65_plus,9.22812283852747,UN forecast
+PHL,Philippines,2024,share_65_plus,5.49193411039176,UN forecast
+PLW,Palau,2024,share_65_plus,11.3418665762482,UN forecast
+PNG,Papua New Guinea,2024,share_65_plus,3.46461445686932,UN forecast
+POL,Poland,2024,share_65_plus,20.1434028173028,UN forecast
+PRI,Puerto Rico (US),2024,share_65_plus,24.718679022048,UN forecast
+PRK,"Korea, Dem. People's Rep.",2024,share_65_plus,12.399869609303,UN forecast
+PRT,Portugal,2024,share_65_plus,24.5306498594644,UN forecast
+PRY,Paraguay,2024,share_65_plus,6.53764608747996,UN forecast
+PSE,West Bank and Gaza,2024,share_65_plus,3.83773428275027,UN forecast
+PYF,French Polynesia,2024,share_65_plus,11.324082304702,UN forecast
+QAT,Qatar,2024,share_65_plus,1.67581729963329,UN forecast
+ROU,Romania,2024,share_65_plus,19.9809987731847,UN forecast
+RUS,Russian Federation,2024,share_65_plus,17.1774753758315,UN forecast
+RWA,Rwanda,2024,share_65_plus,3.92606803328137,UN forecast
+SAU,Saudi Arabia,2024,share_65_plus,2.95084263846487,UN forecast
+SDN,Sudan,2024,share_65_plus,3.30171309271226,UN forecast
+SEN,Senegal,2024,share_65_plus,3.61772273671508,UN forecast
+SGP,Singapore,2024,share_65_plus,13.6562182859265,UN forecast
+SLB,Solomon Islands,2024,share_65_plus,3.63880282910847,UN forecast
+SLE,Sierra Leone,2024,share_65_plus,3.24269579256476,UN forecast
+SLV,El Salvador,2024,share_65_plus,8.14861585944133,UN forecast
+SMR,San Marino,2024,share_65_plus,22.4099937464638,UN forecast
+SOM,"Somalia, Fed. Rep.",2024,share_65_plus,2.591583390547,UN forecast
+SRB,Serbia,2024,share_65_plus,22.6860376805019,UN forecast
+SSD,South Sudan,2024,share_65_plus,2.99167528264649,UN forecast
+STP,São Tomé and Principe,2024,share_65_plus,3.90024476036623,UN forecast
+SUR,Suriname,2024,share_65_plus,7.89928297955175,UN forecast
+SVK,Slovak Republic,2024,share_65_plus,18.5373993543753,UN forecast
+SVN,Slovenia,2024,share_65_plus,21.7723491779025,UN forecast
+SWE,Sweden,2024,share_65_plus,20.7467682423653,UN forecast
+SWZ,Eswatini,2024,share_65_plus,4.26195555838067,UN forecast
+SXM,Sint Maarten (Dutch part),2024,share_65_plus,13.942169063794,UN forecast
+SYC,Seychelles,2024,share_65_plus,8.53904929131987,UN forecast
+SYR,Syrian Arab Republic,2024,share_65_plus,4.74170917120154,UN forecast
+TCA,Turks and Caicos Islands,2024,share_65_plus,11.2518668944547,UN forecast
+TCD,Chad,2024,share_65_plus,2.10053656012627,UN forecast
+TGO,Togo,2024,share_65_plus,3.52969669631733,UN forecast
+THA,Thailand,2024,share_65_plus,15.3627543814492,UN forecast
+TJK,Tajikistan,2024,share_65_plus,3.85166927070363,UN forecast
+TKM,Turkmenistan,2024,share_65_plus,4.53024308431045,UN forecast
+TLS,Timor-Leste,2024,share_65_plus,5.2777020186515,UN forecast
+TON,Tonga,2024,share_65_plus,6.71559051792408,UN forecast
+TTO,Trinidad and Tobago,2024,share_65_plus,12.3783519031106,UN forecast
+TUN,Tunisia,2024,share_65_plus,9.52962134652384,UN forecast
+TUR,Türkiye,2024,share_65_plus,10.2841810756946,UN forecast
+TUV,Tuvalu,2024,share_65_plus,6.66632108237002,UN forecast
+TZA,Tanzania,2024,share_65_plus,3.04500104922455,UN forecast
+UGA,Uganda,2024,share_65_plus,2.18856638123782,UN forecast
+UKR,Ukraine,2024,share_65_plus,18.9624484896371,UN forecast
+URY,Uruguay,2024,share_65_plus,16.0451929855644,UN forecast
+USA,United States,2024,share_65_plus,17.9287302134033,UN forecast
+UZB,Uzbekistan,2024,share_65_plus,5.86451589287555,UN forecast
+VCT,St. Vincent and the Grenadines,2024,share_65_plus,11.8912499006122,UN forecast
+VEN,"Venezuela, RB",2024,share_65_plus,9.67921120184184,UN forecast
+VGB,British Virgin Islands,2024,share_65_plus,9.62352106609916,UN forecast
+VIR,Virgin Islands (US),2024,share_65_plus,22.6900653671751,UN forecast
+VNM,Viet Nam,2024,share_65_plus,9.04718319297274,UN forecast
+VUT,Vanuatu,2024,share_65_plus,4.29574940317746,UN forecast
+WSM,Samoa,2024,share_65_plus,5.88089597490133,UN forecast
+XKX,Kosovo,2024,share_65_plus,10.0741041910268,UN forecast
+YEM,"Yemen, Rep.",2024,share_65_plus,2.52303760097367,UN forecast
+ZAF,South Africa,2024,share_65_plus,6.69054794339382,UN forecast
+ZMB,Zambia,2024,share_65_plus,1.9467528327704,UN forecast
+ZWE,Zimbabwe,2024,share_65_plus,3.60165374437779,UN forecast
+AFG,Afghanistan,1991,unemployment,7.972,no survey in or around this year
+AFG,Afghanistan,1992,unemployment,7.958,no survey in or around this year
+AFG,Afghanistan,1993,unemployment,7.908,no survey in or around this year
+AFG,Afghanistan,1994,unemployment,7.883,no survey in or around this year
+AFG,Afghanistan,1995,unemployment,7.868,no survey in or around this year
+AFG,Afghanistan,1996,unemployment,7.878,no survey in or around this year
+AFG,Afghanistan,1997,unemployment,7.863,no survey in or around this year
+AFG,Afghanistan,1998,unemployment,7.869,no survey in or around this year
+AFG,Afghanistan,1999,unemployment,7.877,no survey in or around this year
+AFG,Afghanistan,2000,unemployment,7.897,no survey in or around this year
+AFG,Afghanistan,2001,unemployment,7.973,no survey in or around this year
+AFG,Afghanistan,2002,unemployment,7.867,no survey in or around this year
+AFG,Afghanistan,2003,unemployment,7.844,no survey in or around this year
+AFG,Afghanistan,2004,unemployment,7.794,no survey in or around this year
+AFG,Afghanistan,2005,unemployment,7.878,no survey in or around this year
+AFG,Afghanistan,2006,unemployment,7.897,no survey in or around this year
+AFG,Afghanistan,2007,unemployment,7.841,no survey in or around this year
+AFG,Afghanistan,2022,unemployment,14.1,no survey in or around this year
+AFG,Afghanistan,2023,unemployment,14.008,no survey in or around this year
+AFG,Afghanistan,2024,unemployment,13.687,no survey in or around this year
+ARM,Armenia,1991,unemployment,1.774,no survey in or around this year
+ARM,Armenia,2024,unemployment,12.405,no survey in or around this year
+AZE,Azerbaijan,2023,unemployment,5.64,no survey in or around this year
+AZE,Azerbaijan,2024,unemployment,5.648,no survey in or around this year
+BDI,Burundi,2021,unemployment,1.118,no survey in or around this year
+BDI,Burundi,2022,unemployment,0.909,no survey in or around this year
+BDI,Burundi,2023,unemployment,0.911,no survey in or around this year
+BDI,Burundi,2024,unemployment,0.915,no survey in or around this year
+BEN,Benin,2023,unemployment,1.641,no survey in or around this year
+BEN,Benin,2024,unemployment,1.637,no survey in or around this year
+BHR,Bahrain,2016,unemployment,1.19,no survey in or around this year
+BHR,Bahrain,2017,unemployment,1.18,no survey in or around this year
+BHR,Bahrain,2018,unemployment,1.188,no survey in or around this year
+BHR,Bahrain,2019,unemployment,1.217,no survey in or around this year
+BHR,Bahrain,2020,unemployment,1.765,no survey in or around this year
+BHR,Bahrain,2021,unemployment,1.548,no survey in or around this year
+BHR,Bahrain,2022,unemployment,1.265,no survey in or around this year
+BHR,Bahrain,2023,unemployment,1.049,no survey in or around this year
+BHR,Bahrain,2024,unemployment,1.084,no survey in or around this year
+BLZ,Belize,1991,unemployment,9.647,no survey in or around this year
+BLZ,Belize,1992,unemployment,9.654,no survey in or around this year
+BLZ,Belize,2020,unemployment,10.763,no survey in or around this year
+BLZ,Belize,2021,unemployment,10.302,no survey in or around this year
+BLZ,Belize,2022,unemployment,8.682,no survey in or around this year
+BLZ,Belize,2023,unemployment,8.278,no survey in or around this year
+BLZ,Belize,2024,unemployment,8.698,no survey in or around this year
+BTN,Bhutan,1991,unemployment,1.381,no survey in or around this year
+BTN,Bhutan,1992,unemployment,1.391,no survey in or around this year
+BTN,Bhutan,1993,unemployment,1.418,no survey in or around this year
+BTN,Bhutan,1994,unemployment,1.405,no survey in or around this year
+BTN,Bhutan,1995,unemployment,1.4,no survey in or around this year
+BTN,Bhutan,1996,unemployment,1.392,no survey in or around this year
+BTN,Bhutan,1997,unemployment,1.393,no survey in or around this year
+CAF,Central African Republic,1991,unemployment,5.697,no survey in or around this year
+CAF,Central African Republic,1992,unemployment,5.825,no survey in or around this year
+CAF,Central African Republic,1993,unemployment,5.897,no survey in or around this year
+CAF,Central African Republic,1994,unemployment,5.924,no survey in or around this year
+CAF,Central African Republic,1995,unemployment,5.871,no survey in or around this year
+CAF,Central African Republic,1996,unemployment,5.84,no survey in or around this year
+CAF,Central African Republic,1997,unemployment,5.797,no survey in or around this year
+CAF,Central African Republic,1998,unemployment,5.773,no survey in or around this year
+CAF,Central African Republic,1999,unemployment,5.767,no survey in or around this year
+CAF,Central African Republic,2000,unemployment,5.722,no survey in or around this year
+CAF,Central African Republic,2001,unemployment,5.77,no survey in or around this year
+CAF,Central African Republic,2002,unemployment,5.809,no survey in or around this year
+CAF,Central African Republic,2003,unemployment,5.809,no survey in or around this year
+CAF,Central African Republic,2004,unemployment,5.729,no survey in or around this year
+CAF,Central African Republic,2005,unemployment,5.691,no survey in or around this year
+CAF,Central African Republic,2006,unemployment,5.61,no survey in or around this year
+CAF,Central African Republic,2007,unemployment,5.562,no survey in or around this year
+CAF,Central African Republic,2008,unemployment,5.51,no survey in or around this year
+CAF,Central African Republic,2009,unemployment,5.575,no survey in or around this year
+CAF,Central African Republic,2010,unemployment,5.658,no survey in or around this year
+CAF,Central African Republic,2011,unemployment,5.638,no survey in or around this year
+CAF,Central African Republic,2012,unemployment,5.58,no survey in or around this year
+CAF,Central African Republic,2013,unemployment,5.566,no survey in or around this year
+CAF,Central African Republic,2014,unemployment,5.633,no survey in or around this year
+CAF,Central African Republic,2015,unemployment,5.775,no survey in or around this year
+CAF,Central African Republic,2016,unemployment,5.793,no survey in or around this year
+CAF,Central African Republic,2017,unemployment,5.836,no survey in or around this year
+CAF,Central African Republic,2018,unemployment,5.825,no survey in or around this year
+CAF,Central African Republic,2019,unemployment,5.916,no survey in or around this year
+CAF,Central African Republic,2020,unemployment,6.519,no survey in or around this year
+CAF,Central African Republic,2021,unemployment,6.701,no survey in or around this year
+CAF,Central African Republic,2022,unemployment,6.287,no survey in or around this year
+CAF,Central African Republic,2023,unemployment,6.181,no survey in or around this year
+CAF,Central African Republic,2024,unemployment,6.253,no survey in or around this year
+CHI,Channel Islands,1991,unemployment,5.679,no survey in or around this year
+CHI,Channel Islands,1992,unemployment,6.121,no survey in or around this year
+CHI,Channel Islands,1993,unemployment,7.082,no survey in or around this year
+CHI,Channel Islands,1994,unemployment,7.235,no survey in or around this year
+CHI,Channel Islands,1995,unemployment,6.974,no survey in or around this year
+CHI,Channel Islands,1996,unemployment,6.897,no survey in or around this year
+CHI,Channel Islands,1997,unemployment,6.685,no survey in or around this year
+CHI,Channel Islands,1998,unemployment,6.278,no survey in or around this year
+CHI,Channel Islands,1999,unemployment,5.91,no survey in or around this year
+CHI,Channel Islands,2000,unemployment,5.351,no survey in or around this year
+CHI,Channel Islands,2001,unemployment,5.041,no survey in or around this year
+CHI,Channel Islands,2002,unemployment,5.313,no survey in or around this year
+CHI,Channel Islands,2003,unemployment,5.644,no survey in or around this year
+CHI,Channel Islands,2004,unemployment,5.848,no survey in or around this year
+CHI,Channel Islands,2005,unemployment,5.833,no survey in or around this year
+CHI,Channel Islands,2006,unemployment,5.571,no survey in or around this year
+CHI,Channel Islands,2007,unemployment,5.23,no survey in or around this year
+CHI,Channel Islands,2008,unemployment,5.295,no survey in or around this year
+CHI,Channel Islands,2009,unemployment,6.674,no survey in or around this year
+CHI,Channel Islands,2010,unemployment,7.024,no survey in or around this year
+CHI,Channel Islands,2011,unemployment,7.244,no survey in or around this year
+CHI,Channel Islands,2012,unemployment,8.028,no survey in or around this year
+CHI,Channel Islands,2013,unemployment,8.572,no survey in or around this year
+CHI,Channel Islands,2014,unemployment,8.319,no survey in or around this year
+CHI,Channel Islands,2015,unemployment,7.928,no survey in or around this year
+CHI,Channel Islands,2016,unemployment,7.469,no survey in or around this year
+CHI,Channel Islands,2017,unemployment,6.881,no survey in or around this year
+CHI,Channel Islands,2018,unemployment,6.344,no survey in or around this year
+CHI,Channel Islands,2019,unemployment,6.185,no survey in or around this year
+CHI,Channel Islands,2020,unemployment,6.633,no survey in or around this year
+CHI,Channel Islands,2021,unemployment,6.643,no survey in or around this year
+CHI,Channel Islands,2022,unemployment,5.923,no survey in or around this year
+CHI,Channel Islands,2023,unemployment,5.928,no survey in or around this year
+CHI,Channel Islands,2024,unemployment,6.031,no survey in or around this year
+CHN,China,2023,unemployment,4.67,no survey in or around this year
+CHN,China,2024,unemployment,4.59,no survey in or around this year
+CIV,Côte d'Ivoire,1991,unemployment,6.595,no survey in or around this year
+CIV,Côte d'Ivoire,2023,unemployment,2.263,no survey in or around this year
+CIV,Côte d'Ivoire,2024,unemployment,2.273,no survey in or around this year
+CMR,Cameroon,1991,unemployment,8.986,no survey in or around this year
+CMR,Cameroon,1992,unemployment,9.055,no survey in or around this year
+CMR,Cameroon,1993,unemployment,9.154,no survey in or around this year
+CMR,Cameroon,1994,unemployment,8.878,no survey in or around this year
+CMR,Cameroon,1995,unemployment,8.598,no survey in or around this year
+CMR,Cameroon,2022,unemployment,3.646,no survey in or around this year
+CMR,Cameroon,2023,unemployment,3.607,no survey in or around this year
+CMR,Cameroon,2024,unemployment,3.603,no survey in or around this year
+COD,"Congo, Dem. Rep.",1991,unemployment,3.272,no survey in or around this year
+COD,"Congo, Dem. Rep.",1992,unemployment,3.372,no survey in or around this year
+COD,"Congo, Dem. Rep.",1993,unemployment,3.45,no survey in or around this year
+COD,"Congo, Dem. Rep.",1994,unemployment,3.403,no survey in or around this year
+COD,"Congo, Dem. Rep.",1995,unemployment,3.285,no survey in or around this year
+COD,"Congo, Dem. Rep.",1996,unemployment,3.156,no survey in or around this year
+COD,"Congo, Dem. Rep.",1997,unemployment,3.171,no survey in or around this year
+COD,"Congo, Dem. Rep.",1998,unemployment,3.195,no survey in or around this year
+COD,"Congo, Dem. Rep.",1999,unemployment,3.23,no survey in or around this year
+COD,"Congo, Dem. Rep.",2000,unemployment,3.245,no survey in or around this year
+COD,"Congo, Dem. Rep.",2001,unemployment,3.251,no survey in or around this year
+COD,"Congo, Dem. Rep.",2002,unemployment,3.179,no survey in or around this year
+COD,"Congo, Dem. Rep.",2003,unemployment,3.057,no survey in or around this year
+COD,"Congo, Dem. Rep.",2004,unemployment,2.976,no survey in or around this year
+COD,"Congo, Dem. Rep.",2021,unemployment,5.289,no survey in or around this year
+COD,"Congo, Dem. Rep.",2022,unemployment,4.54,no survey in or around this year
+COD,"Congo, Dem. Rep.",2023,unemployment,4.469,no survey in or around this year
+COD,"Congo, Dem. Rep.",2024,unemployment,4.421,no survey in or around this year
+COG,"Congo, Rep.",1991,unemployment,19.911,no survey in or around this year
+COG,"Congo, Rep.",1992,unemployment,19.916,no survey in or around this year
+COG,"Congo, Rep.",1993,unemployment,19.99,no survey in or around this year
+COG,"Congo, Rep.",1994,unemployment,20.269,no survey in or around this year
+COG,"Congo, Rep.",1995,unemployment,20.226,no survey in or around this year
+COG,"Congo, Rep.",1996,unemployment,20.049,no survey in or around this year
+COG,"Congo, Rep.",1997,unemployment,19.886,no survey in or around this year
+COG,"Congo, Rep.",1998,unemployment,19.898,no survey in or around this year
+COG,"Congo, Rep.",1999,unemployment,20.141,no survey in or around this year
+COG,"Congo, Rep.",2000,unemployment,19.872,no survey in or around this year
+COG,"Congo, Rep.",2001,unemployment,19.88,no survey in or around this year
+COG,"Congo, Rep.",2002,unemployment,19.644,no survey in or around this year
+COG,"Congo, Rep.",2003,unemployment,19.877,no survey in or around this year
+COG,"Congo, Rep.",2004,unemployment,19.896,no survey in or around this year
+COG,"Congo, Rep.",2013,unemployment,19.845,no survey in or around this year
+COG,"Congo, Rep.",2014,unemployment,19.696,no survey in or around this year
+COG,"Congo, Rep.",2015,unemployment,20.02,no survey in or around this year
+COG,"Congo, Rep.",2016,unemployment,20.298,no survey in or around this year
+COG,"Congo, Rep.",2017,unemployment,20.737,no survey in or around this year
+COG,"Congo, Rep.",2018,unemployment,20.84,no survey in or around this year
+COG,"Congo, Rep.",2019,unemployment,20.494,no survey in or around this year
+COG,"Congo, Rep.",2020,unemployment,22.286,no survey in or around this year
+COG,"Congo, Rep.",2021,unemployment,21.998,no survey in or around this year
+COG,"Congo, Rep.",2022,unemployment,20.131,no survey in or around this year
+COG,"Congo, Rep.",2023,unemployment,19.919,no survey in or around this year
+COG,"Congo, Rep.",2024,unemployment,19.895,no survey in or around this year
+COM,Comoros,1991,unemployment,4.795,no survey in or around this year
+COM,Comoros,1992,unemployment,4.528,no survey in or around this year
+COM,Comoros,1993,unemployment,4.571,no survey in or around this year
+COM,Comoros,1994,unemployment,4.566,no survey in or around this year
+COM,Comoros,1995,unemployment,4.675,no survey in or around this year
+COM,Comoros,1996,unemployment,4.774,no survey in or around this year
+COM,Comoros,1997,unemployment,4.561,no survey in or around this year
+COM,Comoros,1998,unemployment,4.614,no survey in or around this year
+COM,Comoros,1999,unemployment,4.544,no survey in or around this year
+COM,Comoros,2000,unemployment,4.4,no survey in or around this year
+COM,Comoros,2001,unemployment,4.379,no survey in or around this year
+COM,Comoros,2002,unemployment,4.372,no survey in or around this year
+COM,Comoros,2003,unemployment,4.559,no survey in or around this year
+COM,Comoros,2022,unemployment,3.879,no survey in or around this year
+COM,Comoros,2023,unemployment,3.833,no survey in or around this year
+COM,Comoros,2024,unemployment,3.815,no survey in or around this year
+CPV,Cabo Verde,2020,unemployment,14.65,no survey in or around this year
+CPV,Cabo Verde,2021,unemployment,13.932,no survey in or around this year
+CPV,Cabo Verde,2022,unemployment,12.239,no survey in or around this year
+CPV,Cabo Verde,2023,unemployment,11.882,no survey in or around this year
+CPV,Cabo Verde,2024,unemployment,11.883,no survey in or around this year
+CUB,Cuba,1991,unemployment,8.306,no survey in or around this year
+CUB,Cuba,1992,unemployment,8.779,no survey in or around this year
+CUB,Cuba,1993,unemployment,9.27,no survey in or around this year
+CUB,Cuba,1994,unemployment,8.806,no survey in or around this year
+CUB,Cuba,2019,unemployment,1.705,no survey in or around this year
+CUB,Cuba,2020,unemployment,2.233,no survey in or around this year
+CUB,Cuba,2021,unemployment,2.11,no survey in or around this year
+CUB,Cuba,2022,unemployment,1.829,no survey in or around this year
+CUB,Cuba,2023,unemployment,1.73,no survey in or around this year
+CUB,Cuba,2024,unemployment,1.755,no survey in or around this year
+DJI,Djibouti,1991,unemployment,26.118,no survey in or around this year
+DJI,Djibouti,1992,unemployment,26.457,no survey in or around this year
+DJI,Djibouti,1993,unemployment,27.253,no survey in or around this year
+DJI,Djibouti,1994,unemployment,27.118,no survey in or around this year
+DJI,Djibouti,1995,unemployment,27.303,no survey in or around this year
+DJI,Djibouti,1996,unemployment,27.172,no survey in or around this year
+DJI,Djibouti,1997,unemployment,27.176,no survey in or around this year
+DJI,Djibouti,1998,unemployment,27.027,no survey in or around this year
+DJI,Djibouti,1999,unemployment,26.742,no survey in or around this year
+DJI,Djibouti,2000,unemployment,26.664,no survey in or around this year
+DJI,Djibouti,2001,unemployment,26.597,no survey in or around this year
+DJI,Djibouti,2002,unemployment,26.589,no survey in or around this year
+DJI,Djibouti,2003,unemployment,26.484,no survey in or around this year
+DJI,Djibouti,2004,unemployment,26.441,no survey in or around this year
+DJI,Djibouti,2005,unemployment,26.448,no survey in or around this year
+DJI,Djibouti,2006,unemployment,26.382,no survey in or around this year
+DJI,Djibouti,2007,unemployment,26.292,no survey in or around this year
+DJI,Djibouti,2008,unemployment,26.183,no survey in or around this year
+DJI,Djibouti,2009,unemployment,26.325,no survey in or around this year
+DJI,Djibouti,2010,unemployment,26.368,no survey in or around this year
+DJI,Djibouti,2011,unemployment,26.31,no survey in or around this year
+DJI,Djibouti,2012,unemployment,26.179,no survey in or around this year
+DJI,Djibouti,2013,unemployment,26.149,no survey in or around this year
+DJI,Djibouti,2014,unemployment,26.16,no survey in or around this year
+DJI,Djibouti,2015,unemployment,26.063,no survey in or around this year
+DJI,Djibouti,2016,unemployment,25.982,no survey in or around this year
+DJI,Djibouti,2018,unemployment,26.18,no survey in or around this year
+DJI,Djibouti,2019,unemployment,26.257,no survey in or around this year
+DJI,Djibouti,2020,unemployment,27.701,no survey in or around this year
+DJI,Djibouti,2021,unemployment,27.628,no survey in or around this year
+DJI,Djibouti,2022,unemployment,26.272,no survey in or around this year
+DJI,Djibouti,2023,unemployment,26.074,no survey in or around this year
+DJI,Djibouti,2024,unemployment,26.007,no survey in or around this year
+DZA,Algeria,2018,unemployment,12.112,no survey in or around this year
+DZA,Algeria,2019,unemployment,12.302,no survey in or around this year
+DZA,Algeria,2020,unemployment,14.08,no survey in or around this year
+DZA,Algeria,2021,unemployment,13.656,no survey in or around this year
+DZA,Algeria,2022,unemployment,12.382,no survey in or around this year
+DZA,Algeria,2023,unemployment,11.645,no survey in or around this year
+DZA,Algeria,2024,unemployment,11.655,no survey in or around this year
+ERI,Eritrea,1991,unemployment,5.129,no survey in or around this year
+ERI,Eritrea,1992,unemployment,5.297,no survey in or around this year
+ERI,Eritrea,1993,unemployment,5.387,no survey in or around this year
+ERI,Eritrea,1994,unemployment,5.446,no survey in or around this year
+ERI,Eritrea,1995,unemployment,5.349,no survey in or around this year
+ERI,Eritrea,1996,unemployment,5.31,no survey in or around this year
+ERI,Eritrea,1997,unemployment,5.4,no survey in or around this year
+ERI,Eritrea,1998,unemployment,5.501,no survey in or around this year
+ERI,Eritrea,1999,unemployment,5.604,no survey in or around this year
+ERI,Eritrea,2000,unemployment,5.656,no survey in or around this year
+ERI,Eritrea,2001,unemployment,5.74,no survey in or around this year
+ERI,Eritrea,2002,unemployment,5.794,no survey in or around this year
+ERI,Eritrea,2003,unemployment,5.79,no survey in or around this year
+ERI,Eritrea,2004,unemployment,5.704,no survey in or around this year
+ERI,Eritrea,2005,unemployment,5.721,no survey in or around this year
+ERI,Eritrea,2006,unemployment,5.707,no survey in or around this year
+ERI,Eritrea,2007,unemployment,5.719,no survey in or around this year
+ERI,Eritrea,2008,unemployment,5.683,no survey in or around this year
+ERI,Eritrea,2009,unemployment,5.757,no survey in or around this year
+ERI,Eritrea,2010,unemployment,5.854,no survey in or around this year
+ERI,Eritrea,2011,unemployment,5.801,no survey in or around this year
+ERI,Eritrea,2012,unemployment,5.692,no survey in or around this year
+ERI,Eritrea,2013,unemployment,5.624,no survey in or around this year
+ERI,Eritrea,2014,unemployment,5.637,no survey in or around this year
+ERI,Eritrea,2015,unemployment,5.751,no survey in or around this year
+ERI,Eritrea,2016,unemployment,5.772,no survey in or around this year
+ERI,Eritrea,2017,unemployment,5.804,no survey in or around this year
+ERI,Eritrea,2018,unemployment,5.756,no survey in or around this year
+ERI,Eritrea,2019,unemployment,5.812,no survey in or around this year
+ERI,Eritrea,2020,unemployment,6.375,no survey in or around this year
+ERI,Eritrea,2021,unemployment,6.489,no survey in or around this year
+ERI,Eritrea,2022,unemployment,6.033,no survey in or around this year
+ERI,Eritrea,2023,unemployment,5.909,no survey in or around this year
+ERI,Eritrea,2024,unemployment,5.947,no survey in or around this year
+ETH,Ethiopia,2022,unemployment,3.386,no survey in or around this year
+ETH,Ethiopia,2023,unemployment,3.375,no survey in or around this year
+ETH,Ethiopia,2024,unemployment,3.357,no survey in or around this year
+GAB,Gabon,1991,unemployment,17.224,no survey in or around this year
+GAB,Gabon,1992,unemployment,17.716,no survey in or around this year
+GEO,Georgia,1991,unemployment,2.7,no survey in or around this year
+GEO,Georgia,1992,unemployment,5.4,no survey in or around this year
+GEO,Georgia,1993,unemployment,5.4,no survey in or around this year
+GEO,Georgia,1994,unemployment,8.4,no survey in or around this year
+GEO,Georgia,1995,unemployment,7.6,no survey in or around this year
+GIN,Guinea,1991,unemployment,4.56,no survey in or around this year
+GIN,Guinea,1992,unemployment,4.58,no survey in or around this year
+GIN,Guinea,1993,unemployment,4.561,no survey in or around this year
+GIN,Guinea,1994,unemployment,4.527,no survey in or around this year
+GIN,Guinea,1995,unemployment,4.494,no survey in or around this year
+GIN,Guinea,1996,unemployment,4.509,no survey in or around this year
+GIN,Guinea,1997,unemployment,4.477,no survey in or around this year
+GIN,Guinea,1998,unemployment,4.501,no survey in or around this year
+GIN,Guinea,1999,unemployment,4.517,no survey in or around this year
+GIN,Guinea,2000,unemployment,4.586,no survey in or around this year
+GIN,Guinea,2001,unemployment,4.584,no survey in or around this year
+GIN,Guinea,2020,unemployment,6.007,no survey in or around this year
+GIN,Guinea,2021,unemployment,5.815,no survey in or around this year
+GIN,Guinea,2022,unemployment,5.174,no survey in or around this year
+GIN,Guinea,2023,unemployment,5.141,no survey in or around this year
+GIN,Guinea,2024,unemployment,5.132,no survey in or around this year
+GMB,"Gambia, The",1991,unemployment,9.778,no survey in or around this year
+GMB,"Gambia, The",1992,unemployment,9.888,no survey in or around this year
+GMB,"Gambia, The",1993,unemployment,9.917,no survey in or around this year
+GMB,"Gambia, The",1994,unemployment,10.044,no survey in or around this year
+GMB,"Gambia, The",1995,unemployment,10.153,no survey in or around this year
+GMB,"Gambia, The",1996,unemployment,10.192,no survey in or around this year
+GMB,"Gambia, The",1997,unemployment,9.999,no survey in or around this year
+GMB,"Gambia, The",1998,unemployment,9.898,no survey in or around this year
+GMB,"Gambia, The",1999,unemployment,9.737,no survey in or around this year
+GMB,"Gambia, The",2000,unemployment,9.722,no survey in or around this year
+GMB,"Gambia, The",2001,unemployment,9.64,no survey in or around this year
+GMB,"Gambia, The",2002,unemployment,10.039,no survey in or around this year
+GMB,"Gambia, The",2003,unemployment,9.991,no survey in or around this year
+GMB,"Gambia, The",2004,unemployment,9.948,no survey in or around this year
+GMB,"Gambia, The",2005,unemployment,9.92,no survey in or around this year
+GMB,"Gambia, The",2006,unemployment,10.241,no survey in or around this year
+GMB,"Gambia, The",2007,unemployment,10.425,no survey in or around this year
+GMB,"Gambia, The",2008,unemployment,10.065,no survey in or around this year
+GMB,"Gambia, The",2009,unemployment,9.778,no survey in or around this year
+GMB,"Gambia, The",2010,unemployment,9.673,no survey in or around this year
+GMB,"Gambia, The",2011,unemployment,10.276,no survey in or around this year
+GMB,"Gambia, The",2024,unemployment,6.48,no survey in or around this year
+GNB,Guinea-Bissau,1991,unemployment,3.009,no survey in or around this year
+GNB,Guinea-Bissau,1992,unemployment,3.083,no survey in or around this year
+GNB,Guinea-Bissau,1993,unemployment,3.143,no survey in or around this year
+GNB,Guinea-Bissau,1994,unemployment,3.173,no survey in or around this year
+GNB,Guinea-Bissau,1995,unemployment,3.126,no survey in or around this year
+GNB,Guinea-Bissau,1996,unemployment,2.994,no survey in or around this year
+GNB,Guinea-Bissau,1997,unemployment,2.951,no survey in or around this year
+GNB,Guinea-Bissau,1998,unemployment,3.349,no survey in or around this year
+GNB,Guinea-Bissau,1999,unemployment,3.269,no survey in or around this year
+GNB,Guinea-Bissau,2000,unemployment,3.358,no survey in or around this year
+GNB,Guinea-Bissau,2001,unemployment,2.958,no survey in or around this year
+GNB,Guinea-Bissau,2002,unemployment,3.146,no survey in or around this year
+GNB,Guinea-Bissau,2003,unemployment,3.169,no survey in or around this year
+GNB,Guinea-Bissau,2004,unemployment,3.226,no survey in or around this year
+GNB,Guinea-Bissau,2005,unemployment,3.184,no survey in or around this year
+GNB,Guinea-Bissau,2006,unemployment,3.143,no survey in or around this year
+GNB,Guinea-Bissau,2007,unemployment,3.125,no survey in or around this year
+GNB,Guinea-Bissau,2008,unemployment,3.157,no survey in or around this year
+GNB,Guinea-Bissau,2009,unemployment,3.163,no survey in or around this year
+GNB,Guinea-Bissau,2010,unemployment,3.121,no survey in or around this year
+GNB,Guinea-Bissau,2011,unemployment,3.072,no survey in or around this year
+GNB,Guinea-Bissau,2012,unemployment,3.135,no survey in or around this year
+GNB,Guinea-Bissau,2013,unemployment,3.173,no survey in or around this year
+GNB,Guinea-Bissau,2014,unemployment,3.285,no survey in or around this year
+GNB,Guinea-Bissau,2015,unemployment,3.168,no survey in or around this year
+GNB,Guinea-Bissau,2016,unemployment,3.139,no survey in or around this year
+GNB,Guinea-Bissau,2017,unemployment,3.089,no survey in or around this year
+GNB,Guinea-Bissau,2023,unemployment,2.632,no survey in or around this year
+GNB,Guinea-Bissau,2024,unemployment,2.647,no survey in or around this year
+GNQ,Equatorial Guinea,2024,unemployment,8.293,no survey in or around this year
+GUM,Guam,2017,unemployment,5.418,no survey in or around this year
+GUM,Guam,2018,unemployment,5.45,no survey in or around this year
+GUM,Guam,2019,unemployment,5.405,no survey in or around this year
+GUM,Guam,2020,unemployment,6.241,no survey in or around this year
+GUM,Guam,2021,unemployment,6.0,no survey in or around this year
+GUM,Guam,2022,unemployment,5.383,no survey in or around this year
+GUM,Guam,2023,unemployment,5.262,no survey in or around this year
+GUM,Guam,2024,unemployment,5.252,no survey in or around this year
+HTI,Haiti,2013,unemployment,13.704,no survey in or around this year
+HTI,Haiti,2014,unemployment,13.808,no survey in or around this year
+HTI,Haiti,2015,unemployment,13.785,no survey in or around this year
+HTI,Haiti,2016,unemployment,13.902,no survey in or around this year
+HTI,Haiti,2017,unemployment,13.932,no survey in or around this year
+HTI,Haiti,2018,unemployment,13.934,no survey in or around this year
+HTI,Haiti,2019,unemployment,14.095,no survey in or around this year
+HTI,Haiti,2020,unemployment,15.573,no survey in or around this year
+HTI,Haiti,2021,unemployment,15.296,no survey in or around this year
+HTI,Haiti,2022,unemployment,14.54,no survey in or around this year
+HTI,Haiti,2023,unemployment,14.459,no survey in or around this year
+HTI,Haiti,2024,unemployment,14.609,no survey in or around this year
+IDN,Indonesia,2024,unemployment,3.301,no survey in or around this year
+IND,India,1991,unemployment,7.641,no survey in or around this year
+IND,India,1992,unemployment,7.649,no survey in or around this year
+IND,India,1993,unemployment,7.662,no survey in or around this year
+IRQ,Iraq,1991,unemployment,8.639,no survey in or around this year
+IRQ,Iraq,1992,unemployment,8.346,no survey in or around this year
+IRQ,Iraq,1993,unemployment,8.36,no survey in or around this year
+IRQ,Iraq,1994,unemployment,8.221,no survey in or around this year
+IRQ,Iraq,1995,unemployment,8.431,no survey in or around this year
+IRQ,Iraq,1996,unemployment,8.516,no survey in or around this year
+IRQ,Iraq,1997,unemployment,8.269,no survey in or around this year
+IRQ,Iraq,1998,unemployment,8.064,no survey in or around this year
+IRQ,Iraq,1999,unemployment,7.979,no survey in or around this year
+IRQ,Iraq,2000,unemployment,8.038,no survey in or around this year
+IRQ,Iraq,2001,unemployment,8.249,no survey in or around this year
+IRQ,Iraq,2002,unemployment,8.619,no survey in or around this year
+IRQ,Iraq,2003,unemployment,8.959,no survey in or around this year
+IRQ,Iraq,2004,unemployment,8.715,no survey in or around this year
+IRQ,Iraq,2005,unemployment,8.57,no survey in or around this year
+IRQ,Iraq,2006,unemployment,8.411,no survey in or around this year
+IRQ,Iraq,2022,unemployment,15.41,no survey in or around this year
+IRQ,Iraq,2023,unemployment,15.239,no survey in or around this year
+IRQ,Iraq,2024,unemployment,15.293,no survey in or around this year
+JAM,Jamaica,2024,unemployment,3.151,no survey in or around this year
+KAZ,Kazakhstan,2023,unemployment,4.835,no survey in or around this year
+KAZ,Kazakhstan,2024,unemployment,4.833,no survey in or around this year
+KEN,Kenya,1991,unemployment,2.78,no survey in or around this year
+KEN,Kenya,1992,unemployment,2.894,no survey in or around this year
+KEN,Kenya,1993,unemployment,2.979,no survey in or around this year
+KEN,Kenya,1994,unemployment,2.955,no survey in or around this year
+KEN,Kenya,1995,unemployment,2.848,no survey in or around this year
+KEN,Kenya,1996,unemployment,2.773,no survey in or around this year
+KEN,Kenya,1997,unemployment,2.818,no survey in or around this year
+KEN,Kenya,1998,unemployment,2.843,no survey in or around this year
+KEN,Kenya,2022,unemployment,5.565,no survey in or around this year
+KEN,Kenya,2023,unemployment,5.409,no survey in or around this year
+KEN,Kenya,2024,unemployment,5.487,no survey in or around this year
+KGZ,Kyrgyz Republic,1991,unemployment,1.0,no survey in or around this year
+KGZ,Kyrgyz Republic,1992,unemployment,1.1,no survey in or around this year
+KGZ,Kyrgyz Republic,1993,unemployment,1.258,no survey in or around this year
+KGZ,Kyrgyz Republic,1994,unemployment,1.41,no survey in or around this year
+KGZ,Kyrgyz Republic,1995,unemployment,1.539,no survey in or around this year
+KGZ,Kyrgyz Republic,1996,unemployment,1.647,no survey in or around this year
+KGZ,Kyrgyz Republic,1997,unemployment,1.739,no survey in or around this year
+KGZ,Kyrgyz Republic,1998,unemployment,1.861,no survey in or around this year
+KGZ,Kyrgyz Republic,1999,unemployment,2.001,no survey in or around this year
+KGZ,Kyrgyz Republic,2024,unemployment,3.491,no survey in or around this year
+KHM,Cambodia,1991,unemployment,0.768,no survey in or around this year
+KHM,Cambodia,1992,unemployment,0.748,no survey in or around this year
+KHM,Cambodia,1993,unemployment,0.733,no survey in or around this year
+KHM,Cambodia,1994,unemployment,0.996,no survey in or around this year
+KHM,Cambodia,1995,unemployment,0.973,no survey in or around this year
+KHM,Cambodia,2024,unemployment,0.254,no survey in or around this year
+KWT,Kuwait,2017,unemployment,2.23,no survey in or around this year
+KWT,Kuwait,2018,unemployment,2.202,no survey in or around this year
+KWT,Kuwait,2019,unemployment,2.213,no survey in or around this year
+KWT,Kuwait,2020,unemployment,3.489,no survey in or around this year
+KWT,Kuwait,2021,unemployment,2.97,no survey in or around this year
+KWT,Kuwait,2022,unemployment,2.133,no survey in or around this year
+KWT,Kuwait,2023,unemployment,2.08,no survey in or around this year
+KWT,Kuwait,2024,unemployment,2.151,no survey in or around this year
+LAO,Lao PDR,1991,unemployment,2.497,no survey in or around this year
+LAO,Lao PDR,1992,unemployment,2.71,no survey in or around this year
+LAO,Lao PDR,1993,unemployment,2.732,no survey in or around this year
+LAO,Lao PDR,1994,unemployment,2.634,no survey in or around this year
+LAO,Lao PDR,2023,unemployment,1.186,no survey in or around this year
+LAO,Lao PDR,2024,unemployment,1.174,no survey in or around this year
+LBN,Lebanon,1991,unemployment,8.594,no survey in or around this year
+LBN,Lebanon,1992,unemployment,8.225,no survey in or around this year
+LBN,Lebanon,1993,unemployment,8.226,no survey in or around this year
+LBN,Lebanon,1994,unemployment,8.321,no survey in or around this year
+LBN,Lebanon,1995,unemployment,8.421,no survey in or around this year
+LBN,Lebanon,1996,unemployment,8.413,no survey in or around this year
+LBN,Lebanon,2020,unemployment,13.252,no survey in or around this year
+LBN,Lebanon,2021,unemployment,12.715,no survey in or around this year
+LBN,Lebanon,2022,unemployment,11.105,no survey in or around this year
+LBN,Lebanon,2023,unemployment,10.985,no survey in or around this year
+LBR,Liberia,1991,unemployment,2.735,no survey in or around this year
+LBR,Liberia,1992,unemployment,2.724,no survey in or around this year
+LBR,Liberia,1993,unemployment,2.706,no survey in or around this year
+LBR,Liberia,1994,unemployment,2.652,no survey in or around this year
+LBR,Liberia,1995,unemployment,2.588,no survey in or around this year
+LBR,Liberia,1996,unemployment,2.397,no survey in or around this year
+LBR,Liberia,1997,unemployment,2.195,no survey in or around this year
+LBR,Liberia,1998,unemployment,2.061,no survey in or around this year
+LBR,Liberia,1999,unemployment,2.006,no survey in or around this year
+LBR,Liberia,2000,unemployment,2.018,no survey in or around this year
+LBR,Liberia,2001,unemployment,2.104,no survey in or around this year
+LBR,Liberia,2002,unemployment,2.222,no survey in or around this year
+LBR,Liberia,2003,unemployment,2.42,no survey in or around this year
+LBR,Liberia,2004,unemployment,2.424,no survey in or around this year
+LBR,Liberia,2005,unemployment,2.413,no survey in or around this year
+LBR,Liberia,2006,unemployment,2.28,no survey in or around this year
+LBR,Liberia,2018,unemployment,3.058,no survey in or around this year
+LBR,Liberia,2019,unemployment,3.071,no survey in or around this year
+LBR,Liberia,2020,unemployment,4.102,no survey in or around this year
+LBR,Liberia,2021,unemployment,3.844,no survey in or around this year
+LBR,Liberia,2022,unemployment,2.956,no survey in or around this year
+LBR,Liberia,2023,unemployment,2.905,no survey in or around this year
+LBR,Liberia,2024,unemployment,2.914,no survey in or around this year
+LBY,Libya,1991,unemployment,18.601,no survey in or around this year
+LBY,Libya,1992,unemployment,18.828,no survey in or around this year
+LBY,Libya,1993,unemployment,19.006,no survey in or around this year
+LBY,Libya,1994,unemployment,19.328,no survey in or around this year
+LBY,Libya,1995,unemployment,19.331,no survey in or around this year
+LBY,Libya,1996,unemployment,19.212,no survey in or around this year
+LBY,Libya,1997,unemployment,19.151,no survey in or around this year
+LBY,Libya,1998,unemployment,19.192,no survey in or around this year
+LBY,Libya,1999,unemployment,19.233,no survey in or around this year
+LBY,Libya,2000,unemployment,19.275,no survey in or around this year
+LBY,Libya,2001,unemployment,19.239,no survey in or around this year
+LBY,Libya,2002,unemployment,19.281,no survey in or around this year
+LBY,Libya,2003,unemployment,19.074,no survey in or around this year
+LBY,Libya,2004,unemployment,18.938,no survey in or around this year
+LBY,Libya,2005,unemployment,18.66,no survey in or around this year
+LBY,Libya,2006,unemployment,18.805,no survey in or around this year
+LBY,Libya,2007,unemployment,18.771,no survey in or around this year
+LBY,Libya,2008,unemployment,19.041,no survey in or around this year
+LBY,Libya,2009,unemployment,19.29,no survey in or around this year
+LBY,Libya,2010,unemployment,19.321,no survey in or around this year
+LBY,Libya,2011,unemployment,19.504,no survey in or around this year
+LBY,Libya,2013,unemployment,19.311,no survey in or around this year
+LBY,Libya,2014,unemployment,19.295,no survey in or around this year
+LBY,Libya,2015,unemployment,19.69,no survey in or around this year
+LBY,Libya,2016,unemployment,19.559,no survey in or around this year
+LBY,Libya,2017,unemployment,19.053,no survey in or around this year
+LBY,Libya,2018,unemployment,18.865,no survey in or around this year
+LBY,Libya,2019,unemployment,19.087,no survey in or around this year
+LBY,Libya,2020,unemployment,19.651,no survey in or around this year
+LBY,Libya,2021,unemployment,19.779,no survey in or around this year
+LBY,Libya,2022,unemployment,19.238,no survey in or around this year
+LBY,Libya,2023,unemployment,18.713,no survey in or around this year
+LBY,Libya,2024,unemployment,19.085,no survey in or around this year
+LCA,St. Lucia,1991,unemployment,16.521,no survey in or around this year
+LCA,St. Lucia,1992,unemployment,16.549,no survey in or around this year
+LTU,Lithuania,1991,unemployment,1.1,no survey in or around this year
+LTU,Lithuania,1992,unemployment,1.2,no survey in or around this year
+LTU,Lithuania,1993,unemployment,13.8,no survey in or around this year
+LVA,Latvia,1991,unemployment,2.7,no survey in or around this year
+LVA,Latvia,1992,unemployment,6.6,no survey in or around this year
+LVA,Latvia,1993,unemployment,16.7,no survey in or around this year
+LVA,Latvia,1994,unemployment,18.7,no survey in or around this year
+LVA,Latvia,1995,unemployment,19.0,no survey in or around this year
+MAC,"Macao SAR, China",2021,unemployment,2.221,no survey in or around this year
+MAC,"Macao SAR, China",2022,unemployment,2.446,no survey in or around this year
+MAC,"Macao SAR, China",2023,unemployment,2.206,no survey in or around this year
+MAC,"Macao SAR, China",2024,unemployment,2.262,no survey in or around this year
+MAR,Morocco,2023,unemployment,8.896,no survey in or around this year
+MAR,Morocco,2024,unemployment,9.103,no survey in or around this year
+MDG,Madagascar,1991,unemployment,6.169,no survey in or around this year
+MDG,Madagascar,1992,unemployment,6.275,no survey in or around this year
+MDG,Madagascar,1993,unemployment,6.317,no survey in or around this year
+MDG,Madagascar,1994,unemployment,6.106,no survey in or around this year
+MDG,Madagascar,1995,unemployment,6.092,no survey in or around this year
+MDG,Madagascar,1996,unemployment,6.092,no survey in or around this year
+MDG,Madagascar,1997,unemployment,5.971,no survey in or around this year
+MDG,Madagascar,1998,unemployment,5.901,no survey in or around this year
+MDG,Madagascar,1999,unemployment,5.822,no survey in or around this year
+MDG,Madagascar,2023,unemployment,3.044,no survey in or around this year
+MDG,Madagascar,2024,unemployment,3.051,no survey in or around this year
+MDV,Maldives,1991,unemployment,0.788,no survey in or around this year
+MDV,Maldives,1992,unemployment,0.789,no survey in or around this year
+MDV,Maldives,1993,unemployment,0.796,no survey in or around this year
+MDV,Maldives,1994,unemployment,0.793,no survey in or around this year
+MDV,Maldives,2020,unemployment,5.42,no survey in or around this year
+MDV,Maldives,2021,unemployment,5.016,no survey in or around this year
+MDV,Maldives,2022,unemployment,4.303,no survey in or around this year
+MDV,Maldives,2023,unemployment,4.019,no survey in or around this year
+MDV,Maldives,2024,unemployment,4.278,no survey in or around this year
+MLI,Mali,1991,unemployment,1.399,no survey in or around this year
+MLI,Mali,1992,unemployment,1.483,no survey in or around this year
+MLI,Mali,1993,unemployment,1.419,no survey in or around this year
+MLI,Mali,1994,unemployment,1.512,no survey in or around this year
+MLI,Mali,1995,unemployment,1.464,no survey in or around this year
+MLI,Mali,1996,unemployment,1.421,no survey in or around this year
+MMR,Myanmar,2021,unemployment,4.34,no survey in or around this year
+MMR,Myanmar,2022,unemployment,3.063,no survey in or around this year
+MMR,Myanmar,2023,unemployment,2.977,no survey in or around this year
+MMR,Myanmar,2024,unemployment,2.887,no survey in or around this year
+MNE,Montenegro,1991,unemployment,30.118,no survey in or around this year
+MNE,Montenegro,1992,unemployment,30.181,no survey in or around this year
+MNE,Montenegro,1993,unemployment,30.238,no survey in or around this year
+MNE,Montenegro,1994,unemployment,30.226,no survey in or around this year
+MNE,Montenegro,1995,unemployment,30.196,no survey in or around this year
+MNE,Montenegro,1996,unemployment,30.173,no survey in or around this year
+MNE,Montenegro,1997,unemployment,30.219,no survey in or around this year
+MNE,Montenegro,1998,unemployment,30.21,no survey in or around this year
+MNE,Montenegro,1999,unemployment,30.471,no survey in or around this year
+MNE,Montenegro,2000,unemployment,30.447,no survey in or around this year
+MNE,Montenegro,2001,unemployment,30.542,no survey in or around this year
+MNE,Montenegro,2002,unemployment,30.356,no survey in or around this year
+MNE,Montenegro,2003,unemployment,30.39,no survey in or around this year
+MNE,Montenegro,2004,unemployment,30.342,no survey in or around this year
+MNG,Mongolia,1991,unemployment,5.665,no survey in or around this year
+MNG,Mongolia,1992,unemployment,5.857,no survey in or around this year
+MOZ,Mozambique,1991,unemployment,2.838,no survey in or around this year
+MOZ,Mozambique,1992,unemployment,3.028,no survey in or around this year
+MOZ,Mozambique,1993,unemployment,2.896,no survey in or around this year
+MOZ,Mozambique,1994,unemployment,2.879,no survey in or around this year
+MOZ,Mozambique,1995,unemployment,2.758,no survey in or around this year
+MOZ,Mozambique,1996,unemployment,2.763,no survey in or around this year
+MOZ,Mozambique,2023,unemployment,6.661,no survey in or around this year
+MOZ,Mozambique,2024,unemployment,6.668,no survey in or around this year
+MRT,Mauritania,2020,unemployment,11.051,no survey in or around this year
+MRT,Mauritania,2021,unemployment,11.131,no survey in or around this year
+MRT,Mauritania,2022,unemployment,10.52,no survey in or around this year
+MRT,Mauritania,2023,unemployment,10.37,no survey in or around this year
+MRT,Mauritania,2024,unemployment,10.257,no survey in or around this year
+MUS,Mauritius,1991,unemployment,9.493,no survey in or around this year
+MUS,Mauritius,1992,unemployment,9.428,no survey in or around this year
+MUS,Mauritius,1993,unemployment,9.5,no survey in or around this year
+MUS,Mauritius,1994,unemployment,9.513,no survey in or around this year
+MYS,Malaysia,2023,unemployment,3.858,no survey in or around this year
+MYS,Malaysia,2024,unemployment,3.846,no survey in or around this year
+NAM,Namibia,2024,unemployment,19.157,no survey in or around this year
+NCL,New Caledonia,1991,unemployment,18.124,no survey in or around this year
+NCL,New Caledonia,1992,unemployment,18.61,no survey in or around this year
+NCL,New Caledonia,1993,unemployment,18.762,no survey in or around this year
+NCL,New Caledonia,1994,unemployment,18.878,no survey in or around this year
+NCL,New Caledonia,1995,unemployment,18.629,no survey in or around this year
+NCL,New Caledonia,2024,unemployment,10.991,no survey in or around this year
+NER,Niger,1991,unemployment,1.588,no survey in or around this year
+NER,Niger,1992,unemployment,1.569,no survey in or around this year
+NER,Niger,1993,unemployment,1.541,no survey in or around this year
+NER,Niger,1994,unemployment,1.502,no survey in or around this year
+NER,Niger,1995,unemployment,1.494,no survey in or around this year
+NER,Niger,1996,unemployment,1.498,no survey in or around this year
+NER,Niger,1997,unemployment,1.503,no survey in or around this year
+NER,Niger,1998,unemployment,1.381,no survey in or around this year
+NER,Niger,1999,unemployment,1.385,no survey in or around this year
+NER,Niger,2000,unemployment,1.427,no survey in or around this year
+NER,Niger,2023,unemployment,0.407,no survey in or around this year
+NER,Niger,2024,unemployment,0.376,no survey in or around this year
+NIC,Nicaragua,2019,unemployment,5.457,no survey in or around this year
+NIC,Nicaragua,2020,unemployment,6.18,no survey in or around this year
+NIC,Nicaragua,2021,unemployment,6.076,no survey in or around this year
+NIC,Nicaragua,2022,unemployment,4.969,no survey in or around this year
+NIC,Nicaragua,2023,unemployment,4.698,no survey in or around this year
+NIC,Nicaragua,2024,unemployment,4.98,no survey in or around this year
+NPL,Nepal,1991,unemployment,10.465,no survey in or around this year
+NPL,Nepal,1992,unemployment,10.473,no survey in or around this year
+NPL,Nepal,1993,unemployment,10.492,no survey in or around this year
+NPL,Nepal,1994,unemployment,10.458,no survey in or around this year
+NPL,Nepal,1995,unemployment,10.473,no survey in or around this year
+NPL,Nepal,2018,unemployment,10.593,no survey in or around this year
+NPL,Nepal,2019,unemployment,10.477,no survey in or around this year
+NPL,Nepal,2020,unemployment,13.037,no survey in or around this year
+NPL,Nepal,2021,unemployment,12.241,no survey in or around this year
+NPL,Nepal,2022,unemployment,10.661,no survey in or around this year
+NPL,Nepal,2023,unemployment,10.437,no survey in or around this year
+NPL,Nepal,2024,unemployment,10.5,no survey in or around this year
+OMN,Oman,1991,unemployment,4.056,no survey in or around this year
+OMN,Oman,1992,unemployment,4.16,no survey in or around this year
+OMN,Oman,1993,unemployment,4.009,no survey in or around this year
+OMN,Oman,1994,unemployment,4.073,no survey in or around this year
+OMN,Oman,1995,unemployment,4.167,no survey in or around this year
+OMN,Oman,1996,unemployment,4.254,no survey in or around this year
+OMN,Oman,1997,unemployment,4.196,no survey in or around this year
+OMN,Oman,1998,unemployment,4.346,no survey in or around this year
+OMN,Oman,1999,unemployment,4.433,no survey in or around this year
+PAK,Pakistan,2022,unemployment,5.291,no survey in or around this year
+PAK,Pakistan,2023,unemployment,5.237,no survey in or around this year
+PAK,Pakistan,2024,unemployment,5.492,no survey in or around this year
+PNG,Papua New Guinea,2023,unemployment,2.649,no survey in or around this year
+PNG,Papua New Guinea,2024,unemployment,2.625,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",1991,unemployment,2.845,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",1992,unemployment,2.875,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",1993,unemployment,2.98,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",1994,unemployment,3.092,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",1995,unemployment,3.114,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",1996,unemployment,3.153,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",1997,unemployment,3.253,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",1998,unemployment,3.461,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",1999,unemployment,3.67,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2000,unemployment,3.653,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2001,unemployment,3.676,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2002,unemployment,3.644,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2003,unemployment,3.668,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2004,unemployment,3.62,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2005,unemployment,3.576,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2006,unemployment,3.55,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2007,unemployment,3.547,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2008,unemployment,3.48,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2009,unemployment,3.48,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2010,unemployment,3.419,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2011,unemployment,3.516,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2012,unemployment,3.542,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2013,unemployment,3.567,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2014,unemployment,3.509,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2015,unemployment,3.523,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2016,unemployment,3.574,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2017,unemployment,3.498,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2018,unemployment,3.409,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2019,unemployment,3.439,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2020,unemployment,3.624,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2021,unemployment,3.692,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2022,unemployment,3.457,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2023,unemployment,3.463,no survey in or around this year
+PRK,"Korea, Dem. People's Rep.",2024,unemployment,3.539,no survey in or around this year
+PSE,West Bank and Gaza,1991,unemployment,10.666,no survey in or around this year
+PSE,West Bank and Gaza,1992,unemployment,10.692,no survey in or around this year
+PSE,West Bank and Gaza,1993,unemployment,10.705,no survey in or around this year
+PSE,West Bank and Gaza,1994,unemployment,10.778,no survey in or around this year
+PSE,West Bank and Gaza,1995,unemployment,10.714,no survey in or around this year
+PSE,West Bank and Gaza,1996,unemployment,10.726,no survey in or around this year
+PSE,West Bank and Gaza,1997,unemployment,10.522,no survey in or around this year
+PSE,West Bank and Gaza,1998,unemployment,10.451,no survey in or around this year
+PSE,West Bank and Gaza,1999,unemployment,10.382,no survey in or around this year
+PYF,French Polynesia,2013,unemployment,12.027,no survey in or around this year
+PYF,French Polynesia,2014,unemployment,11.894,no survey in or around this year
+PYF,French Polynesia,2015,unemployment,11.794,no survey in or around this year
+PYF,French Polynesia,2016,unemployment,11.727,no survey in or around this year
+PYF,French Polynesia,2017,unemployment,11.595,no survey in or around this year
+PYF,French Polynesia,2018,unemployment,11.599,no survey in or around this year
+PYF,French Polynesia,2019,unemployment,11.591,no survey in or around this year
+PYF,French Polynesia,2020,unemployment,12.963,no survey in or around this year
+PYF,French Polynesia,2021,unemployment,12.558,no survey in or around this year
+PYF,French Polynesia,2022,unemployment,11.793,no survey in or around this year
+PYF,French Polynesia,2023,unemployment,11.613,no survey in or around this year
+PYF,French Polynesia,2024,unemployment,11.613,no survey in or around this year
+QAT,Qatar,1991,unemployment,0.87,no survey in or around this year
+QAT,Qatar,1992,unemployment,0.87,no survey in or around this year
+QAT,Qatar,1993,unemployment,0.87,no survey in or around this year
+QAT,Qatar,1994,unemployment,0.87,no survey in or around this year
+QAT,Qatar,1995,unemployment,0.87,no survey in or around this year
+QAT,Qatar,1996,unemployment,0.87,no survey in or around this year
+QAT,Qatar,1997,unemployment,0.87,no survey in or around this year
+QAT,Qatar,1998,unemployment,0.87,no survey in or around this year
+QAT,Qatar,1999,unemployment,0.87,no survey in or around this year
+QAT,Qatar,2000,unemployment,0.87,no survey in or around this year
+QAT,Qatar,2001,unemployment,0.87,no survey in or around this year
+QAT,Qatar,2002,unemployment,0.87,no survey in or around this year
+QAT,Qatar,2003,unemployment,0.87,no survey in or around this year
+ROU,Romania,1991,unemployment,8.23,no survey in or around this year
+RUS,Russian Federation,1991,unemployment,5.11,no survey in or around this year
+SAU,Saudi Arabia,1991,unemployment,7.316,no survey in or around this year
+SLB,Solomon Islands,1991,unemployment,1.967,no survey in or around this year
+SLB,Solomon Islands,1992,unemployment,1.851,no survey in or around this year
+SLB,Solomon Islands,1993,unemployment,1.829,no survey in or around this year
+SLB,Solomon Islands,1994,unemployment,1.804,no survey in or around this year
+SLB,Solomon Islands,1995,unemployment,1.841,no survey in or around this year
+SLB,Solomon Islands,1996,unemployment,1.875,no survey in or around this year
+SLB,Solomon Islands,1997,unemployment,2.009,no survey in or around this year
+SLB,Solomon Islands,1998,unemployment,2.155,no survey in or around this year
+SLB,Solomon Islands,1999,unemployment,2.194,no survey in or around this year
+SLB,Solomon Islands,2000,unemployment,2.446,no survey in or around this year
+SLB,Solomon Islands,2001,unemployment,2.642,no survey in or around this year
+SLB,Solomon Islands,2002,unemployment,2.698,no survey in or around this year
+SLB,Solomon Islands,2003,unemployment,2.286,no survey in or around this year
+SLB,Solomon Islands,2004,unemployment,2.026,no survey in or around this year
+SLB,Solomon Islands,2005,unemployment,1.879,no survey in or around this year
+SLB,Solomon Islands,2006,unemployment,1.916,no survey in or around this year
+SLB,Solomon Islands,2007,unemployment,1.978,no survey in or around this year
+SLB,Solomon Islands,2008,unemployment,1.998,no survey in or around this year
+SLB,Solomon Islands,2014,unemployment,0.73,no survey in or around this year
+SLB,Solomon Islands,2015,unemployment,0.736,no survey in or around this year
+SLB,Solomon Islands,2016,unemployment,0.736,no survey in or around this year
+SLB,Solomon Islands,2017,unemployment,0.727,no survey in or around this year
+SLB,Solomon Islands,2018,unemployment,0.722,no survey in or around this year
+SLB,Solomon Islands,2019,unemployment,0.746,no survey in or around this year
+SLB,Solomon Islands,2020,unemployment,0.868,no survey in or around this year
+SLB,Solomon Islands,2021,unemployment,0.879,no survey in or around this year
+SLB,Solomon Islands,2022,unemployment,1.475,no survey in or around this year
+SLB,Solomon Islands,2023,unemployment,1.443,no survey in or around this year
+SLB,Solomon Islands,2024,unemployment,1.444,no survey in or around this year
+SLE,Sierra Leone,1991,unemployment,4.135,no survey in or around this year
+SLE,Sierra Leone,1992,unemployment,4.376,no survey in or around this year
+SLE,Sierra Leone,1993,unemployment,4.401,no survey in or around this year
+SLE,Sierra Leone,1994,unemployment,4.457,no survey in or around this year
+SLE,Sierra Leone,1995,unemployment,4.317,no survey in or around this year
+SLE,Sierra Leone,1996,unemployment,4.313,no survey in or around this year
+SLE,Sierra Leone,1997,unemployment,4.363,no survey in or around this year
+SLE,Sierra Leone,1998,unemployment,4.242,no survey in or around this year
+SLE,Sierra Leone,1999,unemployment,4.288,no survey in or around this year
+SLE,Sierra Leone,2000,unemployment,4.137,no survey in or around this year
+SLE,Sierra Leone,2001,unemployment,4.235,no survey in or around this year
+SLE,Sierra Leone,2002,unemployment,3.909,no survey in or around this year
+SLE,Sierra Leone,2019,unemployment,3.204,no survey in or around this year
+SLE,Sierra Leone,2020,unemployment,3.509,no survey in or around this year
+SLE,Sierra Leone,2021,unemployment,3.551,no survey in or around this year
+SLE,Sierra Leone,2022,unemployment,3.137,no survey in or around this year
+SLE,Sierra Leone,2023,unemployment,3.092,no survey in or around this year
+SLE,Sierra Leone,2024,unemployment,3.103,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",1991,unemployment,19.003,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",1992,unemployment,19.377,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",1993,unemployment,19.331,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",1994,unemployment,19.971,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",1995,unemployment,19.585,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",1996,unemployment,19.463,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",1997,unemployment,18.899,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",1998,unemployment,18.825,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",1999,unemployment,18.847,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2000,unemployment,18.678,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2001,unemployment,18.665,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2002,unemployment,18.658,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2003,unemployment,18.648,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2004,unemployment,18.653,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2005,unemployment,18.671,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2006,unemployment,18.705,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2007,unemployment,18.687,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2008,unemployment,18.714,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2009,unemployment,18.724,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2010,unemployment,18.741,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2011,unemployment,18.761,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2012,unemployment,18.771,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2013,unemployment,18.655,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2014,unemployment,18.595,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2015,unemployment,18.495,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2016,unemployment,18.611,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2017,unemployment,18.455,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2018,unemployment,18.7,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2023,unemployment,18.96,no survey in or around this year
+SOM,"Somalia, Fed. Rep.",2024,unemployment,18.949,no survey in or around this year
+SRB,Serbia,1991,unemployment,13.371,no survey in or around this year
+SRB,Serbia,1992,unemployment,13.397,no survey in or around this year
+SRB,Serbia,1993,unemployment,13.416,no survey in or around this year
+SRB,Serbia,1994,unemployment,13.405,no survey in or around this year
+SSD,South Sudan,1991,unemployment,12.334,no survey in or around this year
+SSD,South Sudan,1992,unemployment,12.374,no survey in or around this year
+SSD,South Sudan,1993,unemployment,12.233,no survey in or around this year
+SSD,South Sudan,1994,unemployment,12.326,no survey in or around this year
+SSD,South Sudan,1995,unemployment,12.334,no survey in or around this year
+SSD,South Sudan,1996,unemployment,12.314,no survey in or around this year
+SSD,South Sudan,1997,unemployment,12.068,no survey in or around this year
+SSD,South Sudan,1998,unemployment,12.095,no survey in or around this year
+SSD,South Sudan,1999,unemployment,12.138,no survey in or around this year
+SSD,South Sudan,2000,unemployment,12.309,no survey in or around this year
+SSD,South Sudan,2001,unemployment,12.278,no survey in or around this year
+SSD,South Sudan,2002,unemployment,12.235,no survey in or around this year
+SSD,South Sudan,2003,unemployment,12.234,no survey in or around this year
+SSD,South Sudan,2004,unemployment,12.256,no survey in or around this year
+SSD,South Sudan,2005,unemployment,12.266,no survey in or around this year
+SSD,South Sudan,2006,unemployment,12.268,no survey in or around this year
+SSD,South Sudan,2007,unemployment,12.266,no survey in or around this year
+SSD,South Sudan,2009,unemployment,12.438,no survey in or around this year
+SSD,South Sudan,2010,unemployment,12.473,no survey in or around this year
+SSD,South Sudan,2011,unemployment,12.585,no survey in or around this year
+SSD,South Sudan,2012,unemployment,12.803,no survey in or around this year
+SSD,South Sudan,2013,unemployment,12.665,no survey in or around this year
+SSD,South Sudan,2014,unemployment,12.561,no survey in or around this year
+SSD,South Sudan,2015,unemployment,12.464,no survey in or around this year
+SSD,South Sudan,2016,unemployment,12.854,no survey in or around this year
+SSD,South Sudan,2017,unemployment,12.983,no survey in or around this year
+SSD,South Sudan,2018,unemployment,12.853,no survey in or around this year
+SSD,South Sudan,2019,unemployment,12.656,no survey in or around this year
+SSD,South Sudan,2020,unemployment,14.246,no survey in or around this year
+SSD,South Sudan,2021,unemployment,13.95,no survey in or around this year
+SSD,South Sudan,2022,unemployment,12.475,no survey in or around this year
+SSD,South Sudan,2023,unemployment,12.374,no survey in or around this year
+STP,São Tomé and Principe,2018,unemployment,8.712,no survey in or around this year
+STP,São Tomé and Principe,2019,unemployment,8.835,no survey in or around this year
+STP,São Tomé and Principe,2020,unemployment,9.679,no survey in or around this year
+STP,São Tomé and Principe,2021,unemployment,9.563,no survey in or around this year
+STP,São Tomé and Principe,2022,unemployment,8.964,no survey in or around this year
+STP,São Tomé and Principe,2023,unemployment,9.032,no survey in or around this year
+STP,São Tomé and Principe,2024,unemployment,9.057,no survey in or around this year
+SUR,Suriname,2017,unemployment,7.905,no survey in or around this year
+SUR,Suriname,2018,unemployment,7.817,no survey in or around this year
+SUR,Suriname,2019,unemployment,7.755,no survey in or around this year
+SUR,Suriname,2020,unemployment,8.973,no survey in or around this year
+SUR,Suriname,2021,unemployment,8.706,no survey in or around this year
+SUR,Suriname,2022,unemployment,7.973,no survey in or around this year
+SUR,Suriname,2023,unemployment,7.699,no survey in or around this year
+SUR,Suriname,2024,unemployment,7.621,no survey in or around this year
+SVK,Slovak Republic,1991,unemployment,12.1,no survey in or around this year
+SVK,Slovak Republic,1992,unemployment,12.185,no survey in or around this year
+SWZ,Eswatini,1991,unemployment,20.521,no survey in or around this year
+SWZ,Eswatini,1992,unemployment,20.947,no survey in or around this year
+SWZ,Eswatini,1993,unemployment,21.76,no survey in or around this year
+SWZ,Eswatini,1994,unemployment,21.726,no survey in or around this year
+SWZ,Eswatini,2024,unemployment,34.643,no survey in or around this year
+SYR,Syrian Arab Republic,2012,unemployment,13.8,no survey in or around this year
+SYR,Syrian Arab Republic,2013,unemployment,14.5,no survey in or around this year
+SYR,Syrian Arab Republic,2014,unemployment,14.782,no survey in or around this year
+SYR,Syrian Arab Republic,2015,unemployment,14.244,no survey in or around this year
+SYR,Syrian Arab Republic,2016,unemployment,13.798,no survey in or around this year
+SYR,Syrian Arab Republic,2017,unemployment,13.603,no survey in or around this year
+SYR,Syrian Arab Republic,2018,unemployment,13.505,no survey in or around this year
+SYR,Syrian Arab Republic,2019,unemployment,13.369,no survey in or around this year
+SYR,Syrian Arab Republic,2020,unemployment,15.179,no survey in or around this year
+SYR,Syrian Arab Republic,2021,unemployment,14.887,no survey in or around this year
+SYR,Syrian Arab Republic,2022,unemployment,13.245,no survey in or around this year
+SYR,Syrian Arab Republic,2023,unemployment,13.27,no survey in or around this year
+SYR,Syrian Arab Republic,2024,unemployment,13.359,no survey in or around this year
+TCD,Chad,1991,unemployment,0.668,no survey in or around this year
+TCD,Chad,1992,unemployment,0.658,no survey in or around this year
+TCD,Chad,2023,unemployment,1.059,no survey in or around this year
+TCD,Chad,2024,unemployment,1.053,no survey in or around this year
+TGO,Togo,1991,unemployment,4.057,no survey in or around this year
+TGO,Togo,1992,unemployment,4.209,no survey in or around this year
+TGO,Togo,1993,unemployment,4.507,no survey in or around this year
+TGO,Togo,1994,unemployment,4.201,no survey in or around this year
+TGO,Togo,1995,unemployment,3.99,no survey in or around this year
+TGO,Togo,1996,unemployment,3.606,no survey in or around this year
+TGO,Togo,1997,unemployment,3.618,no survey in or around this year
+TGO,Togo,1998,unemployment,3.78,no survey in or around this year
+TGO,Togo,1999,unemployment,3.889,no survey in or around this year
+TGO,Togo,2000,unemployment,4.162,no survey in or around this year
+TGO,Togo,2001,unemployment,4.108,no survey in or around this year
+TGO,Togo,2002,unemployment,4.087,no survey in or around this year
+TGO,Togo,2003,unemployment,3.957,no survey in or around this year
+TGO,Togo,2004,unemployment,3.992,no survey in or around this year
+TGO,Togo,2005,unemployment,4.149,no survey in or around this year
+TGO,Togo,2023,unemployment,1.942,no survey in or around this year
+TGO,Togo,2024,unemployment,1.948,no survey in or around this year
+TJK,Tajikistan,1991,unemployment,1.823,no survey in or around this year
+TJK,Tajikistan,2017,unemployment,7.035,no survey in or around this year
+TJK,Tajikistan,2018,unemployment,7.028,no survey in or around this year
+TJK,Tajikistan,2019,unemployment,7.026,no survey in or around this year
+TJK,Tajikistan,2020,unemployment,7.576,no survey in or around this year
+TJK,Tajikistan,2021,unemployment,7.687,no survey in or around this year
+TJK,Tajikistan,2022,unemployment,7.051,no survey in or around this year
+TJK,Tajikistan,2023,unemployment,7.037,no survey in or around this year
+TJK,Tajikistan,2024,unemployment,7.041,no survey in or around this year
+TKM,Turkmenistan,1991,unemployment,1.4,no survey in or around this year
+TKM,Turkmenistan,1992,unemployment,1.5,no survey in or around this year
+TKM,Turkmenistan,1993,unemployment,1.5,no survey in or around this year
+TKM,Turkmenistan,1994,unemployment,4.7,no survey in or around this year
+TKM,Turkmenistan,1995,unemployment,8.3,no survey in or around this year
+TKM,Turkmenistan,1996,unemployment,10.3,no survey in or around this year
+TKM,Turkmenistan,1997,unemployment,11.0,no survey in or around this year
+TKM,Turkmenistan,1998,unemployment,12.2,no survey in or around this year
+TKM,Turkmenistan,2011,unemployment,4.003,no survey in or around this year
+TKM,Turkmenistan,2012,unemployment,3.994,no survey in or around this year
+TKM,Turkmenistan,2013,unemployment,3.993,no survey in or around this year
+TKM,Turkmenistan,2014,unemployment,4.005,no survey in or around this year
+TKM,Turkmenistan,2015,unemployment,4.016,no survey in or around this year
+TKM,Turkmenistan,2016,unemployment,4.026,no survey in or around this year
+TKM,Turkmenistan,2017,unemployment,4.035,no survey in or around this year
+TKM,Turkmenistan,2018,unemployment,4.036,no survey in or around this year
+TKM,Turkmenistan,2019,unemployment,4.035,no survey in or around this year
+TKM,Turkmenistan,2020,unemployment,4.489,no survey in or around this year
+TKM,Turkmenistan,2021,unemployment,4.458,no survey in or around this year
+TKM,Turkmenistan,2022,unemployment,4.017,no survey in or around this year
+TKM,Turkmenistan,2023,unemployment,4.007,no survey in or around this year
+TKM,Turkmenistan,2024,unemployment,4.02,no survey in or around this year
+TLS,Timor-Leste,1991,unemployment,3.453,no survey in or around this year
+TLS,Timor-Leste,1992,unemployment,3.36,no survey in or around this year
+TLS,Timor-Leste,1993,unemployment,3.273,no survey in or around this year
+TLS,Timor-Leste,1994,unemployment,3.309,no survey in or around this year
+TLS,Timor-Leste,1995,unemployment,3.348,no survey in or around this year
+TLS,Timor-Leste,1996,unemployment,3.372,no survey in or around this year
+TLS,Timor-Leste,1997,unemployment,3.406,no survey in or around this year
+TLS,Timor-Leste,1998,unemployment,3.5,no survey in or around this year
+TLS,Timor-Leste,1999,unemployment,3.633,no survey in or around this year
+TLS,Timor-Leste,2000,unemployment,3.529,no survey in or around this year
+TLS,Timor-Leste,2023,unemployment,1.525,no survey in or around this year
+TLS,Timor-Leste,2024,unemployment,1.523,no survey in or around this year
+TON,Tonga,2024,unemployment,1.965,no survey in or around this year
+TUN,Tunisia,2024,unemployment,15.341,no survey in or around this year
+UGA,Uganda,1991,unemployment,3.448,no survey in or around this year
+UGA,Uganda,1992,unemployment,3.553,no survey in or around this year
+UGA,Uganda,1993,unemployment,3.487,no survey in or around this year
+UGA,Uganda,1994,unemployment,3.458,no survey in or around this year
+UGA,Uganda,1995,unemployment,3.193,no survey in or around this year
+UGA,Uganda,1996,unemployment,3.169,no survey in or around this year
+UGA,Uganda,1997,unemployment,3.209,no survey in or around this year
+UGA,Uganda,1998,unemployment,3.424,no survey in or around this year
+UGA,Uganda,1999,unemployment,3.46,no survey in or around this year
+UGA,Uganda,2000,unemployment,3.531,no survey in or around this year
+UGA,Uganda,2001,unemployment,3.522,no survey in or around this year
+UGA,Uganda,2022,unemployment,2.885,no survey in or around this year
+UGA,Uganda,2023,unemployment,2.754,no survey in or around this year
+UGA,Uganda,2024,unemployment,2.74,no survey in or around this year
+UKR,Ukraine,1991,unemployment,1.9,no survey in or around this year
+UKR,Ukraine,1992,unemployment,1.9,no survey in or around this year
+UKR,Ukraine,1993,unemployment,2.0,no survey in or around this year
+UKR,Ukraine,1994,unemployment,2.0,no survey in or around this year
+UZB,Uzbekistan,1991,unemployment,1.9,no survey in or around this year
+UZB,Uzbekistan,2021,unemployment,5.364,no survey in or around this year
+UZB,Uzbekistan,2022,unemployment,4.456,no survey in or around this year
+UZB,Uzbekistan,2023,unemployment,4.434,no survey in or around this year
+UZB,Uzbekistan,2024,unemployment,4.439,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2009,unemployment,19.365,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2010,unemployment,19.924,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2011,unemployment,20.006,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2012,unemployment,19.833,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2013,unemployment,19.356,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2014,unemployment,19.237,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2015,unemployment,19.135,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2016,unemployment,19.029,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2017,unemployment,19.024,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2018,unemployment,19.005,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2019,unemployment,19.248,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2020,unemployment,20.635,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2021,unemployment,20.356,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2022,unemployment,19.277,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2023,unemployment,18.348,no survey in or around this year
+VCT,St. Vincent and the Grenadines,2024,unemployment,18.093,no survey in or around this year
+VEN,"Venezuela, RB",2021,unemployment,7.027,no survey in or around this year
+VEN,"Venezuela, RB",2022,unemployment,5.646,no survey in or around this year
+VEN,"Venezuela, RB",2023,unemployment,5.407,no survey in or around this year
+VEN,"Venezuela, RB",2024,unemployment,5.321,no survey in or around this year
+VIR,Virgin Islands (US),1991,unemployment,10.917,no survey in or around this year
+VIR,Virgin Islands (US),1992,unemployment,11.088,no survey in or around this year
+VIR,Virgin Islands (US),1993,unemployment,11.187,no survey in or around this year
+VIR,Virgin Islands (US),1994,unemployment,10.959,no survey in or around this year
+VIR,Virgin Islands (US),1995,unemployment,10.611,no survey in or around this year
+VIR,Virgin Islands (US),1996,unemployment,10.647,no survey in or around this year
+VIR,Virgin Islands (US),1997,unemployment,10.547,no survey in or around this year
+VIR,Virgin Islands (US),1998,unemployment,10.446,no survey in or around this year
+VIR,Virgin Islands (US),1999,unemployment,10.172,no survey in or around this year
+VIR,Virgin Islands (US),2000,unemployment,9.834,no survey in or around this year
+VIR,Virgin Islands (US),2001,unemployment,9.969,no survey in or around this year
+VIR,Virgin Islands (US),2002,unemployment,10.227,no survey in or around this year
+VIR,Virgin Islands (US),2003,unemployment,10.574,no survey in or around this year
+VIR,Virgin Islands (US),2004,unemployment,10.266,no survey in or around this year
+VIR,Virgin Islands (US),2005,unemployment,10.228,no survey in or around this year
+VIR,Virgin Islands (US),2006,unemployment,9.734,no survey in or around this year
+VIR,Virgin Islands (US),2007,unemployment,9.523,no survey in or around this year
+VIR,Virgin Islands (US),2008,unemployment,9.605,no survey in or around this year
+VIR,Virgin Islands (US),2009,unemployment,10.864,no survey in or around this year
+VIR,Virgin Islands (US),2010,unemployment,11.059,no survey in or around this year
+VIR,Virgin Islands (US),2011,unemployment,11.337,no survey in or around this year
+VIR,Virgin Islands (US),2012,unemployment,11.387,no survey in or around this year
+VIR,Virgin Islands (US),2013,unemployment,11.802,no survey in or around this year
+VIR,Virgin Islands (US),2014,unemployment,11.871,no survey in or around this year
+VIR,Virgin Islands (US),2015,unemployment,11.649,no survey in or around this year
+VIR,Virgin Islands (US),2016,unemployment,11.734,no survey in or around this year
+VIR,Virgin Islands (US),2017,unemployment,11.445,no survey in or around this year
+VIR,Virgin Islands (US),2018,unemployment,11.703,no survey in or around this year
+VIR,Virgin Islands (US),2019,unemployment,11.774,no survey in or around this year
+VIR,Virgin Islands (US),2020,unemployment,14.366,no survey in or around this year
+VIR,Virgin Islands (US),2021,unemployment,13.508,no survey in or around this year
+VIR,Virgin Islands (US),2022,unemployment,12.092,no survey in or around this year
+VIR,Virgin Islands (US),2023,unemployment,11.358,no survey in or around this year
+VIR,Virgin Islands (US),2024,unemployment,11.423,no survey in or around this year
+VNM,Viet Nam,1991,unemployment,2.14,no survey in or around this year
+VNM,Viet Nam,1992,unemployment,2.109,no survey in or around this year
+VNM,Viet Nam,1993,unemployment,2.037,no survey in or around this year
+VNM,Viet Nam,1994,unemployment,1.972,no survey in or around this year
+VNM,Viet Nam,1995,unemployment,1.955,no survey in or around this year
+VUT,Vanuatu,1991,unemployment,7.976,no survey in or around this year
+VUT,Vanuatu,1992,unemployment,7.945,no survey in or around this year
+VUT,Vanuatu,1993,unemployment,8.262,no survey in or around this year
+VUT,Vanuatu,1994,unemployment,8.083,no survey in or around this year
+VUT,Vanuatu,1995,unemployment,8.134,no survey in or around this year
+VUT,Vanuatu,1996,unemployment,8.091,no survey in or around this year
+VUT,Vanuatu,1997,unemployment,8.221,no survey in or around this year
+VUT,Vanuatu,1998,unemployment,8.223,no survey in or around this year
+VUT,Vanuatu,1999,unemployment,8.29,no survey in or around this year
+VUT,Vanuatu,2000,unemployment,8.266,no survey in or around this year
+VUT,Vanuatu,2001,unemployment,8.415,no survey in or around this year
+VUT,Vanuatu,2002,unemployment,8.598,no survey in or around this year
+VUT,Vanuatu,2003,unemployment,8.659,no survey in or around this year
+VUT,Vanuatu,2004,unemployment,8.432,no survey in or around this year
+VUT,Vanuatu,2005,unemployment,8.121,no survey in or around this year
+VUT,Vanuatu,2021,unemployment,4.776,no survey in or around this year
+VUT,Vanuatu,2022,unemployment,5.077,no survey in or around this year
+VUT,Vanuatu,2023,unemployment,5.011,no survey in or around this year
+VUT,Vanuatu,2024,unemployment,4.988,no survey in or around this year
+WSM,Samoa,2023,unemployment,4.92,no survey in or around this year
+WSM,Samoa,2024,unemployment,4.855,no survey in or around this year
+YEM,"Yemen, Rep.",2015,unemployment,17.9,no survey in or around this year
+YEM,"Yemen, Rep.",2016,unemployment,18.42,no survey in or around this year
+YEM,"Yemen, Rep.",2017,unemployment,18.611,no survey in or around this year
+YEM,"Yemen, Rep.",2018,unemployment,17.593,no survey in or around this year
+YEM,"Yemen, Rep.",2019,unemployment,17.213,no survey in or around this year
+YEM,"Yemen, Rep.",2020,unemployment,17.963,no survey in or around this year
+YEM,"Yemen, Rep.",2021,unemployment,18.312,no survey in or around this year
+YEM,"Yemen, Rep.",2022,unemployment,17.224,no survey in or around this year
+YEM,"Yemen, Rep.",2023,unemployment,16.944,no survey in or around this year
+YEM,"Yemen, Rep.",2024,unemployment,16.97,no survey in or around this year
+ZAF,South Africa,1991,unemployment,23.137,no survey in or around this year
+ZAF,South Africa,1992,unemployment,23.463,no survey in or around this year
+ZAF,South Africa,1993,unemployment,23.361,no survey in or around this year
+ZAF,South Africa,1994,unemployment,23.067,no survey in or around this year

@@ -37,6 +37,18 @@ def test_within_matches_standard_dummy_regression():
     assert abs(ours - theirs) < 1e-6
 
 
+def test_two_way_errors_match_a_standard_package():
+    d = fake()
+    ours = analyse.within_two_way(d, "y", ["x"])["x"]
+    s = analyse.usable(d, "y", ["x"])
+    fit = smf.ols("y ~ x + C(code)", s).fit(cov_type="cluster", cov_kwds={"groups": s[["code", "year"]].apply(lambda c: pd.factorize(c)[0]).to_numpy()})
+    assert abs(ours["effect"] - fit.params["x"]) < 1e-6
+    from scipy import stats
+    se = (ours["high"] - ours["effect"]) / stats.t.ppf(0.975, 11)  # 12 years, the smaller grouping
+    theirs = fit.bse["x"] / np.sqrt((fit.nobs - 1) / fit.df_resid)  # it also counts country effects as lost data, ours does not
+    assert abs(se / theirs - 1) < 0.03
+
+
 def test_no_effect_is_not_found_too_often():
     hits = 0
     for seed in range(100):
@@ -61,3 +73,12 @@ def test_panel_matches_published_numbers():
     assert 60000 < d.gdp_pc_ppp["USA", 2019] < 75000
     assert 70 < d.household_debt["USA", 2019] < 80
     assert 0.65 < d.wealth_top10["USA", 2019] < 0.75
+
+
+def test_removed_values_are_gone_and_records_are_kept():
+    d = pd.read_csv(PANEL).set_index(["code", "year"])
+    gone = pd.read_csv(PANEL.parent / "REMOVED.csv")
+    assert all(pd.isna(d[r.column].get((r.code, r.year))) for r in gone.itertuples())
+    assert pd.isna(d.life_expectancy["PSE", 2024]) and d.life_expectancy["PSE", 2023] < 66  # 2023 counts the war deaths
+    assert pd.isna(d.unemployment["PSE", 1995]) and d.unemployment["PSE", 2005] > 15
+    assert d.life_expectancy["GBR", 2023] > 80 and d.unemployment["USA", 2024] > 3

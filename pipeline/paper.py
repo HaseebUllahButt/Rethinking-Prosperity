@@ -18,7 +18,8 @@ PAPER = ROOT / "paper"
 R = json.loads((ROOT / "results" / "results.json").read_text())
 KEYS = {"main": ["outcome", "test"], "paradox": ["outcome"], "shared_trend": ["outcome", "sample"], "groups": ["outcome", "group"],
         "who_carries_it": ["outcome", "model", "term"], "checks": ["outcome", "check"], "own_trends": ["outcome"],
-        "good_and_bad_years": ["outcome", "term"], "strain": ["outcome", "strain"]}
+        "good_and_bad_years": ["outcome", "term"], "strain": ["outcome", "strain"],
+        "trend_checks": ["outcome", "sample"], "strain_surveyed": ["outcome"]}
 NAMES = {"log_suicide": "Suicide rate (%)", "life_satisfaction": "Life satisfaction (0 to 10)", "social_support": "Social support (points)",
          "trust": "Trust (points)", "negative_affect": "Negative feelings (points)", "one_person_households": "One-person households (points)",
          "marriage_rate": "Marriages per 1,000", "divorce_rate": "Divorces per 1,000", "fertility": "Births per woman"}
@@ -91,6 +92,17 @@ def strain_table():
                  "Change in each outcome for one typical within-country rise in each strain, at the same income. A star marks q below 0.05.", "strain", [12, 8, 9, 9, 7, 10])
 
 
+def where_table():
+    names = {"all": "All countries", "Low income": "Low income", "Lower middle income": "Lower middle income", "Upper middle income": "Upper middle income", "High income": "High income",
+             **{f"only {r}": r for r in ("East Asia & Pacific", "Europe & Central Asia", "Latin America & Caribbean", "Middle East & North Africa", "South Asia", "Sub-Saharan Africa")}}
+    rows = []
+    for key, name in names.items():
+        n, s = (row("trend_checks", [y, key]) for y in ("negative_affect", "social_support"))
+        rows.append([name, n["countries"], number(n["effect"], 1), interval(n, 1), number(s["effect"], 1), interval(s, 1)])
+    return table(rows, ["Group", "Countries", "Negative feelings", "95% CI", "Social support", "95% CI"],
+                 "Change per ten years at the same income, in percentage points, by today's World Bank income group and by region.", "where", [13, 8, 9, 10, 9, 10])
+
+
 def data_table():
     c = pd.read_csv(ROOT / "data" / "COVERAGE.csv").set_index("variable")
     use = [("gdp_pc_ppp", "GDP per person", "World Bank"), ("suicide", "Suicide, estimated", "WHO Global Health Observatory"),
@@ -117,9 +129,11 @@ def references(text):
 
 def main():
     text = (PAPER / "paper.template.md").read_text()
-    for name, make in (("data", data_table), ("main", main_table), ("strain", strain_table)):
+    for name, make in (("data", data_table), ("main", main_table), ("strain", strain_table), ("where", where_table)):
         text = text.replace("{{TABLE " + name + "}}", make())
-    text = text.replace("{{REMOVED}}", str(len(pd.read_csv(ROOT / "data" / "REMOVED.csv"))))
+    removed = pd.read_csv(ROOT / "data" / "REMOVED.csv").groupby("reason").size()
+    for tag, reason in (("REMOVED", "impossible value"), ("FORECASTS", "UN forecast"), ("GUESSED", "no survey in or around this year")):
+        text = text.replace("{{" + tag + "}}", f"{removed[reason]:,}")
     text = references(re.sub(r"\{\{([^}]+)\}\}", fill, text))
     (PAPER / "paper.md").write_text(text)
     common = ["pandoc", "paper.md", "--citeproc", "--number-sections", "-s"]
