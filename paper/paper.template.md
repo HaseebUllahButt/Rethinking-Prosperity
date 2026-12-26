@@ -2,7 +2,7 @@
 title: "Rethinking prosperity: income growth and rising distress in 154 countries"
 author:
   - Haseeb Ullah Butt
-  - Salar Khan
+  - Jameel Anwar
   - Huda Noor Ahmad
   - Ahmed Roshan
 # The date field prints under the authors in the PDF, Word and LaTeX versions.
